@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ôn tập Tài chính – Tiền tệ</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem("tctt_nen");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="dau"><div>
+  <button class="hieu" data-viec="ve-dau">Ôn tập Tài chính – Tiền tệ<small>Tự lưu tiến độ, có đáp án và giải thích</small></button>
+  <nav class="the" id="the" aria-label="Phần ôn tập">
+    <button data-tab="ly">Lý thuyết</button>
+    <button data-tab="tn">Trắc nghiệm</button>
+    <button data-tab="on">Ôn thi</button>
+  </nav>
+  <button class="nut vuong" id="nut-am" data-viec="doi-am" aria-label="Bật/tắt âm thanh"></button>
+  <button class="nut vuong" id="nut-nen" data-viec="doi-nen" aria-label="Đổi nền sáng/tối"></button>
+</div></header>
+<section id="thanh" aria-label="Tiến độ làm bài"></section>
+<main id="man"></main>
+<div class="an" aria-live="polite" id="bao"></div>
+<dialog id="hop" aria-labelledby="hop-t"><form method="dialog"><h2 id="hop-t"></h2><p id="hop-n"></p><div class="hang"><button class="nut" value="khong">Quay lại</button><button class="nut dam" value="co" id="hop-co"></button></div></form></dialog>
+<dialog id="bang-nho" aria-label="Bảng câu hỏi"><div class="bang"></div><form method="dialog"><button class="nut">Đóng</button></form></dialog>
+<dialog id="zoom" aria-label="Ảnh phóng to"><form method="dialog"><button class="nut vuong dong" aria-label="Đóng">✕</button></form><img alt=""></dialog>
+<script src="data.js"></script>
+<script src="data_extra.js"></script>
+<script src="meo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
