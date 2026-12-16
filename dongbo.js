@@ -10,7 +10,11 @@
   };
   const V = "12.7.0", CDN = (m) => `https://www.gstatic.com/firebasejs/${V}/firebase-${m}.js`;
   const nut = document.getElementById("nut-tk");
-  if (!nut || !window.TCTT) return;
+  if (!nut) return;
+  if (!window.TCTT) { // app.js cũ còn trong bộ nhớ đệm trình duyệt
+    nut.addEventListener("click", () => location.reload());
+    return;
+  }
   if (!/^https?:$/.test(location.protocol)) { nut.hidden = true; return; }
 
   const DEV = (() => { let d = localStorage.getItem("tctt_dev"); if (!d) { d = Math.random().toString(36).slice(2, 10); localStorage.setItem("tctt_dev", d); } return d; })();
@@ -112,7 +116,8 @@
       if (v === "ra") { await gui(); await Au.signOut(auth); hop.close(); loi("Đã đăng xuất. Tiến độ vẫn còn trên máy này."); }
       if (v === "gui") { daGui = ""; await gui(); moHop(); }
     } catch (er) {
-      if (er.code === "auth/popup-closed-by-user" || er.code === "auth/cancelled-popup-request") return;
+      if (er.code === "auth/popup-closed-by-user" || er.code === "auth/cancelled-popup-request") return loi("Chưa đăng nhập: cửa sổ Google đã bị đóng.");
+      if (er.code === "auth/popup-blocked") { const { Au, auth } = await nap(); return Au.signInWithRedirect(auth, new Au.GoogleAuthProvider()); }
       loi(er.code === "auth/popup-blocked" ? "Trình duyệt chặn cửa sổ đăng nhập, hãy cho phép popup." : "Lỗi: " + (er.code || er.message));
     }
   });
