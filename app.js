@@ -166,7 +166,18 @@
     if (S.tab === "ly" && S.view === "sodo") requestAnimationFrame(() => veDay(true));
     sauKhiVe();
   }
+  function keoHoa() { // tách từng chữ cái của tiêu đề "kẹo" để xoay/nảy lệch như vẽ tay
+    const LECH = [[-5, 2], [4, -2], [-3, 3], [5, -3], [-4, 1], [3, -2], [-2, 3], [4, 2]];
+    document.querySelectorAll(".bia h1,.tt-bia h2,.thanh-con h1").forEach((h) => {
+      if (h.dataset.keo) return; h.dataset.keo = "1"; h.setAttribute("aria-label", h.textContent);
+      let k = 0;
+      h.innerHTML = h.textContent.split(/(\s+)/).map((tu) => /^\s+$/.test(tu) ? tu :
+        `<span class="keo-t" aria-hidden="true">${Array.from(tu).map((c) => { const [r, y] = LECH[k++ % LECH.length];
+          return `<span class="keo-c" style="--r:${r * .7}deg;--y:${y * .02}em">${esc(c)}</span>`; }).join("")}</span>`).join("");
+    });
+  }
   function sauKhiVe() {
+    keoHoa();
     const t = $("#thanh .tien i");
     if (t) { const moi = +t.dataset.v; t.style.transform = `scaleX(${tienCu})`; requestAnimationFrame(() => requestAnimationFrame(() => (t.style.transform = `scaleX(${moi})`))); tienCu = moi; }
     if (vuaChon !== null) {

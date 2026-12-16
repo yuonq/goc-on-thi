@@ -1,0 +1,28 @@
+/* Chữ "kẹo kính 3D" – cùng phong cách logo, dùng cho tiêu đề lớn và con số nổi bật.
+   Nét Baloo 2, ruột trắng–xanh nhạt, viền chàm vẽ phía ngoài, khối nổi đổ xuống phải.
+   Từng chữ cái được app.js tách thành <span> và xoay/nảy lệch nhẹ cho giống vẽ tay. */
+:root{--keo-vien:#4f46e5;--keo-khoi:#1e1b4b;--keo-ruot:#ffffff;--keo-ruot2:#dbeafe}
+:root[data-theme=dark]{--keo-khoi:#0b0a2a}
+.bia h1,.tt-bia h2,.thanh-con h1,.kq .so b,.tq-o b,.tq-goi b,.td-goc{
+  font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;
+  color:var(--keo-ruot);-webkit-text-stroke:.16em var(--keo-vien);paint-order:stroke fill;
+  text-shadow:.02em .03em 0 var(--keo-khoi),.04em .06em 0 var(--keo-khoi),.06em .09em 0 var(--keo-khoi),.08em .12em 0 var(--keo-khoi),0 .2em .3em rgba(2,6,23,.35)}
+.bia h1{font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.05;padding:.08em 0 .12em}
+.tt-bia h2,.kq h1{line-height:1.1}
+.thanh-con h1{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.15;-webkit-text-stroke-width:.14em;padding-bottom:.1em}
+.tq-o b{font-size:2.3rem;line-height:1;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-stroke-width:.13em;margin-bottom:6px}
+.tq-o:nth-child(2) b{--keo-vien:#0891b2}.tq-o:nth-child(3) b{--keo-vien:#ea580c}.tq-o:nth-child(4) b{--keo-vien:#16a34a}.tq-o:nth-child(5) b{--keo-vien:#c026d3}
+.tq-goi b{font-size:1.8rem;-webkit-text-stroke-width:.12em}
+.kq .so b{font-size:clamp(3.6rem,8vw,5rem);-webkit-text-stroke-width:.12em}
+.td-goc{-webkit-text-stroke:0;text-shadow:0 2px 0 var(--keo-khoi);font-size:1.15rem}
+.td-goc span{font-family:"Space Grotesk",sans-serif;font-weight:500;text-shadow:none}
+/* chữ cái nảy lệch */
+.keo-c{display:inline-block;transform:translateY(var(--y,0)) rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.bia:hover .keo-c,.thanh-con h1:hover .keo-c{transform:translateY(calc(var(--y,0) * -1)) rotate(calc(var(--r,0deg) * -1))}
+.keo-t{display:inline-block;white-space:nowrap}
+@media(max-width:720px){.bia h1{font-size:2.1rem}.thanh-con h1{font-size:1.35rem}.tq-o b{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){.keo-c{transition:none}.bia:hover .keo-c,.thanh-con h1:hover .keo-c{transform:translateY(var(--y,0)) rotate(var(--r,0deg))}}
+/* tiêu đề mục: cùng nét Baloo 2 nhưng nhẹ hơn – ruột chàm, bóng nổi mỏng */
+.tq-khoi h2,.chon h2,.tt-khoi h2,.bang-so h3,main>h2,.kq~h2,.giay>h2{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.45rem;letter-spacing:-.005em;line-height:1.2;
+  color:#3730a3;text-shadow:0 .07em 0 rgba(79,70,229,.22)}
+:root[data-theme=dark] :is(.tq-khoi h2,.chon h2,.tt-khoi h2,.bang-so h3,main>h2,.kq~h2,.giay>h2){color:#c7d2fe;text-shadow:0 .07em 0 rgba(0,0,0,.5)}
