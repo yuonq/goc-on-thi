@@ -125,6 +125,7 @@
   const QS = () => quizOf(chap(), S.set);
   const K = () => chap().id + "|" + S.set;
   const bai = () => S.bai[K()];
+  const tenC = (c) => { const t = c.title.toLocaleLowerCase("vi"); return t.charAt(0).toLocaleUpperCase("vi") + t.slice(1); }; // tên chương dạng câu thường
   const tenBo = (id = S.set) => SETS.find((x) => x.id === id).name;
   const tenDup = (d) => `${d.set === "pdf" ? "Đề cương PDF" : (SETS.find((x) => x.id === d.set) || { name: d.set }).name} – Ch.${d.chap} câu ${d.n}`;
   const chamDuoc = (q) => q.opts.length > 0 && q.ans.length > 0 && !q.memo && !q.open;
@@ -187,7 +188,7 @@
   }
   function hangChuong() {
     return `<nav class="chuong" aria-label="Chọn chương">${D.chapters.map((c, i) =>
-      `<button class="nut" data-chuong="${i}" aria-pressed="${i === S.chap}" title="${esc(c.title)}">Chương ${esc(c.id)}</button>`).join("")}</nav>`;
+      `<button class="nut" data-chuong="${i}" aria-pressed="${i === S.chap}" title="${esc(tenC(c))}">Chương ${esc(c.id)}</button>`).join("")}</nav>`;
   }
 
   /* ---------------- TỔNG QUAN + TÌM KIẾM ---------------- */
@@ -218,7 +219,7 @@
     const chuoi = chuoiNgay();
     const o = (so, nhan, phu) => `<div class="tq-o"><b>${so}</b><span>${nhan}</span>${phu ? `<small>${phu}</small>` : ""}</div>`;
     const cot = tk.map((x) => `<button class="tq-cot" data-on-chuong="${x.i}" style="--m:var(--m${x.i % 8})">
-        <span class="tq-ten">Chương ${esc(x.c.id)}<small>${esc(x.c.title)}</small></span>
+        <span class="tq-ten">Chương ${esc(x.c.id)}<small>${esc(tenC(x.c))}</small></span>
         <span class="tq-thanh"><i style="--p:${x.pt === null ? 0 : x.pt / 100}"></i><i class="lam" style="--p:${x.tong ? x.lam / x.tong : 0}"></i></span>
         <span class="tq-so">${x.pt === null ? "–" : x.pt + "%"}<small>${x.lam}/${x.tong} câu</small></span></button>`).join("");
     return `<div class="tq">
@@ -270,7 +271,7 @@
   /* ---------------- LÝ THUYẾT ---------------- */
   function veLy() {
     const c = chap();
-    const dau = `${hangChuong()}<div class="thanh-con"><h1>Chương ${esc(c.id)}: ${esc(c.title)}</h1>
+    const dau = `${hangChuong()}<div class="thanh-con"><h1>Chương ${esc(c.id)}: ${esc(tenC(c))}</h1>
       <div class="loc" style="margin:0"><button class="nut" data-view="trang" aria-pressed="${S.view === "trang"}">Trang gốc</button>
       <button class="nut" data-view="sodo" aria-pressed="${S.view === "sodo"}">Sơ đồ tư duy</button>
       <button class="nut" data-view="meo" aria-pressed="${S.view === "meo"}">Trọng tâm &amp; mẹo</button></div></div>`;
@@ -295,7 +296,7 @@
         <span class="nho" style="margin:0 0 0 auto">Bấm vào một nhánh để mở / thu gọn</span></div>
       <div class="td" id="td"><svg class="td-day" aria-hidden="true"></svg>
         <div class="td-ben trai">${trai.map(([m, k]) => nhom(m, k)).join("")}</div>
-        <div class="td-giua"><div class="td-goc"><span>Chương ${esc(c.id)}</span>${esc(c.title)}</div></div>
+        <div class="td-giua"><div class="td-goc"><span>Chương ${esc(c.id)}</span>${esc(tenC(c))}</div></div>
         <div class="td-ben phai">${phai.map(([m, k]) => nhom(m, k)).join("")}</div>
       </div>
       <p class="nho">Sơ đồ soạn theo các đề mục phần lý thuyết của file PDF; số trang ghi trên mỗi nhánh – đối chiếu "Trang gốc" khi cần.</p></section>`;
@@ -315,7 +316,7 @@
         <tbody>${b.dong.map((r) => `<tr>${r.map((x, k) => k ? `<td>${esc(x)}</td>` : `<th scope="row">${esc(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div></div>`).join("");
     const chung = (window.MEO.chung || []).map(([t, g]) => `<li><b>${esc(t)}.</b> ${dam(g)}</li>`).join("");
     return `<div class="tt">
-      <section class="bia tt-bia"><div><span class="ten-bo">Chương ${esc(c.id)} · Trọng tâm</span><h2>${esc(c.title)}</h2><p>${esc(M.tom)}</p></div>
+      <section class="bia tt-bia"><div><span class="ten-bo">Chương ${esc(c.id)} · Trọng tâm</span><h2>${esc(tenC(c))}</h2><p>${esc(M.tom)}</p></div>
         <div class="tt-tien"><b>${nam.size}/${n}</b><span>ý đã nắm</span><i style="--p:${n ? nam.size / n : 0}"></i></div></section>
       <section class="giay tt-khoi"><h2>⭐ Điểm quan trọng nhất cần nhớ</h2><p class="nho" style="margin:0 0 12px">Bấm vào một ý khi bạn đã tự nhắc lại được nó mà không cần nhìn.</p><ol class="tt-ds">${diem}</ol></section>
       <section class="giay tt-khoi"><h2>🧠 Mẹo ghi nhớ</h2><div class="meo-luoi">${meo}</div></section>
@@ -373,7 +374,7 @@
     return `${hangChuong()}${bo}
       <div class="mo-dau">
         <div class="bia" data-set="${esc(S.set)}"><span class="ten-bo">Chương ${esc(c.id)} · ${esc(tenBo())}</span>
-          <h1>${esc(c.title)}</h1><span class="so">${qs.length} câu · ${cham} câu chấm điểm</span></div>
+          <h1>${esc(tenC(c))}</h1><span class="so">${qs.length} câu · ${cham} câu chấm điểm</span></div>
         <form class="giay chon" id="chon"><h2>Bạn muốn làm thế nào?</h2>
           <div class="che-do">
             <label><input type="radio" name="kieu" value="luyen" ${S.chon.kieu !== "thi" ? "checked" : ""}><span><b>Luyện tập</b><small>Chọn xong hiện ngay đáp án và lời giải. Gồm cả câu tự luận ngắn, mệnh đề ghi nhớ.</small></span></label>
@@ -546,7 +547,7 @@
     const ds = loc[locKq] || b.ds;
     const nut = (k, t) => `<button class="nut" data-loc="${k}" aria-pressed="${locKq === k}">${t} (${loc[k].length})</button>`;
     return `<section class="bia kq" data-set="${esc(S.set)}"><div class="so"><b>${soDem !== null && !itDong() ? "0" : String(diem).replace(".", ",")}</b><small>/10</small></div>
-      <div><h1>Chương ${esc(c.id)} · ${esc(tenBo())}</h1><p>${b.kieu === "thi" ? "Thi thử" : "Luyện tập"} – ${esc(c.title)}</p>
+      <div><h1>Chương ${esc(c.id)} · ${esc(tenBo())}</h1><p>${b.kieu === "thi" ? "Thi thử" : "Luyện tập"} – ${esc(tenC(c))}</p>
       <dl><div><dt>Đúng</dt><dd>${d.dung}</dd></div><div><dt>Sai</dt><dd>${d.sai}</dd></div><div><dt>Chưa làm</dt><dd>${d.chua}</dd></div><div><dt>Câu chấm điểm</dt><dd>${d.cham}</dd></div></dl></div></section>
       <div class="sau"><button class="nut dam" data-viec="lam-lai">Làm lại</button>
         <button class="nut" data-viec="luyen-sai" ${sai.length ? "" : "disabled"}>Luyện lại ${sai.length} câu sai</button>

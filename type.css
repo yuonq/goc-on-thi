@@ -1,0 +1,69 @@
+/* Hệ chữ – nạp sau glass.css.
+   Tiêu đề, số liệu, nhãn điều hướng: Space Grotesk (hình học, gọn, hợp chất "công nghệ").
+   Nội dung đọc (câu hỏi, đáp án, lý thuyết): Be Vietnam Pro (vẽ riêng cho dấu tiếng Việt).
+   Thang tỉ lệ 1.25 trên nền 16px: 13 · 14 · 16 · 20 · 25 · 31 · 39. */
+:root{
+  --f-doc:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;
+  --f-tieu:"Space Grotesk","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;
+  --t-xs:.8125rem; --t-sm:.875rem; --t-md:1rem; --t-lg:1.25rem; --t-xl:1.5625rem; --t-2xl:1.953rem; --t-3xl:2.441rem;
+}
+body{font:400 var(--t-md)/1.65 var(--f-doc);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+p,li,dd{text-wrap:pretty}
+h1,h2,h3{font-family:var(--f-tieu);text-wrap:balance;font-feature-settings:"ss01"}
+
+/* ---- tiêu đề ---- */
+h1{font-size:var(--t-xl);font-weight:700;line-height:1.18;letter-spacing:-.022em}
+h2{font-size:var(--t-lg);font-weight:600;line-height:1.25;letter-spacing:-.015em}
+h3{font-size:var(--t-md);font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.bia h1{font-size:clamp(var(--t-2xl),4.2vw,var(--t-3xl));font-weight:700;line-height:1.08;letter-spacing:-.03em}
+.tt-bia h2,.kq h1{font-size:var(--t-2xl);font-weight:700;letter-spacing:-.025em;line-height:1.12}
+.thanh-con h1{font-size:var(--t-xl)}
+.bia .ten-bo{font:500 var(--t-sm)/1.4 var(--f-tieu);letter-spacing:.01em;opacity:.85}
+.bia p{font-size:var(--t-md);line-height:1.55;max-width:56ch}
+
+/* ---- thương hiệu & điều hướng ---- */
+.hieu{font:700 1.1875rem/1.15 var(--f-tieu);letter-spacing:-.02em}
+.hieu small{font:400 var(--t-xs)/1.3 var(--f-doc);letter-spacing:0;opacity:.8}
+.the button{font:600 .9375rem/1 var(--f-tieu);letter-spacing:-.005em}
+.nut{font-family:var(--f-tieu);font-weight:600;font-size:.9375rem;letter-spacing:-.005em}
+.chuong .nut{font-variant-numeric:lining-nums}
+
+/* ---- số liệu: cùng độ rộng chữ số để cột không nhảy ---- */
+.tq-o b,.tq-so,.kq .so b,.tq-goi b,.tt-tien b,.tc,.tt-so,.s,#thanh,.diem,.tq-thanh,.dem{font-family:var(--f-tieu);font-variant-numeric:tabular-nums lining-nums}
+.tq-o b{font-size:var(--t-2xl);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.tq-o span{font:600 var(--t-sm)/1.3 var(--f-doc);margin-top:4px}
+.tq-o small,.tq-so small,.tq-ten small{font-size:var(--t-xs)}
+.tq-so{font-size:var(--t-lg);font-weight:700;letter-spacing:-.02em}
+.tq-ten{font:600 var(--t-md)/1.3 var(--f-tieu);letter-spacing:-.01em}
+.tq-goi b{font-size:var(--t-xl);letter-spacing:-.02em}
+.kq .so b{letter-spacing:-.04em}
+
+/* ---- câu hỏi: phần đọc nhiều nhất ---- */
+.hoi{font:600 1.0625rem/1.6 var(--f-doc);max-width:72ch;letter-spacing:-.003em}
+.o>span{font-size:var(--t-md);line-height:1.5}
+.o>b{font:700 var(--t-sm)/1 var(--f-tieu)}
+.o>em{font:600 var(--t-xs)/1.2 var(--f-tieu);font-style:normal}
+.giai{font-size:.9375rem;line-height:1.6}.giai .tg{font:600 var(--t-md)/1.4 var(--f-tieu);letter-spacing:-.01em}
+.cau-dau .tc{font-weight:700}
+.nguon,.loai,.trung-voi,.nho,.tim-nguon{font-size:var(--t-xs);letter-spacing:.005em}
+.ghi-chu-dap{font-size:var(--t-sm)}
+
+/* ---- sơ đồ, trọng tâm, thẻ ---- */
+.td-goc{font:700 var(--t-md)/1.3 var(--f-tieu);letter-spacing:-.01em}
+.td-goc span{text-transform:none;letter-spacing:0;font:500 var(--t-xs)/1.3 var(--f-tieu);opacity:.85}
+.td-nhanh{font:600 var(--t-sm)/1.35 var(--f-tieu);letter-spacing:-.005em}
+.td-nhanh small{font:500 .75rem/1.3 var(--f-tieu);font-variant-numeric:tabular-nums}
+.td-la li{font-size:var(--t-sm);line-height:1.5}
+.tt-t{font-weight:600}.tt-g{font-size:.9375rem;line-height:1.6}
+.meo-t{font:700 var(--t-md)/1.35 var(--f-tieu);letter-spacing:-.01em}
+.mat{font:600 1.1875rem/1.55 var(--f-doc);letter-spacing:-.005em;text-wrap:pretty}
+.mat .tc{font-size:var(--t-xs)}
+.tim-loai{text-transform:none;letter-spacing:0;font:600 var(--t-xs)/1.2 var(--f-tieu)}
+.tim-kq p{font-size:.9375rem;line-height:1.55}
+.trang .nguon,.nguon{font-family:var(--f-tieu);font-weight:500}
+
+@media(max-width:720px){
+  .hoi{font-size:1rem}.mat{font-size:1.0625rem}
+  .bia h1{font-size:var(--t-2xl)}.thanh-con h1{font-size:var(--t-lg)}
+  .tq-o b{font-size:var(--t-xl)}
+}
