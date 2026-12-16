@@ -115,7 +115,7 @@
   try { S = JSON.parse(localStorage.getItem(LS)); } catch {}
   if (!S) { S = moi(); chuyenDuLieuCu(); }
   S = Object.assign(moi(), S);
-  if (!D.chapters[S.chap]) S.chap = 0;
+  if (S.chap !== -1 && !D.chapters[S.chap]) S.chap = 0;
   if (!SETS.some((x) => x.id === S.set)) S.set = "main";
   const luu = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} };
 
@@ -135,11 +135,26 @@
 
   /* ---------------- tiện ích dữ liệu ---------------- */
   function quizOf(c, set) {
+    if (c.id === "TH") return c.quiz;
     if (set === "main") return c.quiz;
     const x = SETS.find((s) => s.id === set);
     return (x && x.chapters[c.id]) || [];
   }
-  const chap = () => D.chapters[S.chap];
+  // "Ôn thi tổng hợp": chương ảo gom câu chấm điểm của mọi chương (Đề cương PDF + câu của file Tùng không trùng với PDF)
+  let TH = null;
+  function thChuong() {
+    if (TH) return TH;
+    const quiz = [];
+    D.chapters.forEach((c) => SETS.forEach((st) => quizOf(c, st.id).forEach((q, i) => {
+      if (!chamDuoc(q)) return;
+      if (st.id !== "main" && (q.dup || []).some((d) => d.set === "pdf")) return;
+      quiz.push(Object.assign({}, q, { ch: c.id, os: st.id, oi: i }));
+    })));
+    return (TH = { id: "TH", title: "Ôn thi tổng hợp", quiz, theory: [], map: [] });
+  }
+  const laTH = () => S.chap === -1;
+  const chap = () => (laTH() ? thChuong() : D.chapters[S.chap]);
+  const tenCh = (c) => (c.id === "TH" ? "Tổng hợp 8 chương" : "Chương " + c.id);
   const QS = () => quizOf(chap(), S.set);
   const K = () => chap().id + "|" + S.set;
   const bai = () => S.bai[K()];
@@ -163,6 +178,7 @@
 
   /* ---------------- khung chung ---------------- */
   function ve() {
+    if (S.tab !== "tn" && laTH()) S.chap = 0;
     { const b = S.tab === "tn" ? bai() : null;
       if (b && b.kieu === "thi" && !b.xong && b.het && Date.now() >= b.het) { b.xong = true; b.conLai = 0; S.man = "kq"; locKq = "het"; setTimeout(() => { ketThuc(b); bao("Hết giờ khi bạn đi vắng, bài đã được nộp"); }); } }
     document.querySelectorAll("#the button").forEach((b) => b.toggleAttribute("aria-current", b.dataset.tab === S.tab));
@@ -221,7 +237,8 @@
   }
   function hangChuong() {
     return `<nav class="chuong" aria-label="Chọn chương">${D.chapters.map((c, i) =>
-      `<button class="nut" data-chuong="${i}" aria-pressed="${i === S.chap}" title="${esc(tenC(c))}">Chương ${esc(c.id)}</button>`).join("")}</nav>`;
+      `<button class="nut" data-chuong="${i}" aria-pressed="${i === S.chap}" title="${esc(tenC(c))}">Chương ${esc(c.id)}</button>`).join("")}${S.tab === "tn"
+      ? `<button class="nut chip-th" data-chuong="-1" aria-pressed="${laTH()}" title="Đề trộn câu của cả 8 chương">Ôn thi tổng hợp</button>` : ""}</nav>`;
   }
 
   /* ---------------- TỔNG QUAN + TÌM KIẾM ---------------- */
@@ -283,7 +300,7 @@
     const loi = con === 0 ? "Hôm nay thi. Bình tĩnh, đọc kỹ đề!" : con === 1 ? "Mai thi. Ôn câu sai và trọng tâm, ngủ sớm." :
       `Mỗi ngày nên làm khoảng <b>${Math.ceil(tong / con)}</b> câu để kịp lượt hết đề cương.`;
     return `<div class="dem-nguoc"><span class="dn-so">${con === 0 ? "Hôm nay" : con}</span><span>${con === 0 ? "" : "ngày nữa thi"} · ${d}/${m}<small>${loi}</small></span>
-      <label class="dn-doi">Đổi ngày<input type="date" id="ngay-thi" value="${nt}"></label></div>`;
+      <button class="nut dn-th" data-on-th>Thi thử tổng hợp 60 câu</button><label class="dn-doi">Đổi ngày<input type="date" id="ngay-thi" value="${nt}"></label></div>`;
   }
   const tk_tongChua = () => D.chapters.reduce((a, c) => { const x = thongKeChuong(c); return a + Math.max(0, x.tong - x.lam); }, 0);
   let tuTim = "";
@@ -389,7 +406,7 @@
     const luoi = [0, 5, 10].map((v) => `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" class="bd-luoi"/><text x="${l - 8}" y="${y(v) + 4}" class="bd-truc" text-anchor="end">${v}</text>`).join("");
     const duong = L.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.d).toFixed(1)}`).join(" ");
     const ngayS = (p) => { const d = new Date(p.t); return d.getDate() + "/" + (d.getMonth() + 1); };
-    const diem = L.map((p, i) => `<g class="bd-o" tabindex="0" data-goi="Ch.${esc(p.c)} · ${p.k === "thi" ? "Thi thử" : "Luyện tập"} · ${ngayS(p)}: ${String(p.d).replace(".", ",")} điểm (${p.dung}/${p.n} câu)">
+    const diem = L.map((p, i) => `<g class="bd-o" tabindex="0" data-goi="${p.c === "TH" ? "Tổng hợp" : "Ch." + esc(p.c)} · ${p.k === "thi" ? "Thi thử" : "Luyện tập"} · ${ngayS(p)}: ${String(p.d).replace(".", ",")} điểm (${p.dung}/${p.n} câu)">
       <rect x="${x(i) - 14}" y="${t}" width="28" height="${ph}" fill="transparent"/><circle cx="${x(i)}" cy="${y(p.d)}" r="5" class="${p.k === "thi" ? "thi" : ""}"/></g>`).join("");
     const nhan = L.map((p, i) => (i === 0 || i === L.length - 1 || L.length <= 8) ? `<text x="${x(i)}" y="${H - 8}" class="bd-truc" text-anchor="middle">${ngayS(p)}</text>` : "").join("");
     const cuoi = L[L.length - 1], tb = L.reduce((a, p) => a + p.d, 0) / L.length;
@@ -398,7 +415,7 @@
       <svg class="bd" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ điểm ${L.length} lượt gần nhất, trung bình ${tb.toFixed(1)}">${luoi}
         <path d="${duong} L${x(L.length - 1)} ${y(0)} L${x(0)} ${y(0)}Z" class="bd-nen"/><path d="${duong}" class="bd-duong"/>${diem}${nhan}</svg>
       <details class="bd-bang"><summary>Xem dạng bảng</summary><table><thead><tr><th>Ngày</th><th>Chương</th><th>Chế độ</th><th>Đúng</th><th>Điểm</th></tr></thead><tbody>
-        ${L.slice().reverse().map((p) => `<tr><td>${ngayS(p)}</td><td>${esc(p.c)}</td><td>${p.k === "thi" ? "Thi thử" : "Luyện tập"}</td><td>${p.dung}/${p.n}</td><td>${String(p.d).replace(".", ",")}</td></tr>`).join("")}</tbody></table></details></section>`;
+        ${L.slice().reverse().map((p) => `<tr><td>${ngayS(p)}</td><td>${p.c === "TH" ? "Tổng hợp" : esc(p.c)}</td><td>${p.k === "thi" ? "Thi thử" : "Luyện tập"}</td><td>${p.dung}/${p.n}</td><td>${String(p.d).replace(".", ",")}</td></tr>`).join("")}</tbody></table></details></section>`;
   }
 
   /* ---------------- LÝ THUYẾT ---------------- */
@@ -499,41 +516,49 @@
     const c = chap(), qs = QS(), cham = qs.filter(chamDuoc).length, b = bai();
     const soCau = soChon() === "het" ? cham : Math.min(cham, +soChon());
     const phut = S.chon.phut[K()] || soCau, tt = demTrangThai();
+    if (S.chon.kieu === "sua" && !tt.sai) S.chon.kieu = laTH() ? "thi" : "luyen";
+    if (laTH() && S.chon.kieu === "luyen") S.chon.kieu = "thi";
+    const kieu = S.chon.kieu;
     const bo = `<div class="loc" aria-label="Bộ đề">${SETS.map((x) => {
       const n = quizOf(c, x.id).length;
       return `<button class="nut" data-bo="${x.id}" aria-pressed="${x.id === S.set}" ${n ? "" : "disabled"}>${esc(x.name)} (${n})</button>`;
     }).join("")}</div>`;
     const dang = b && !b.xong ? `<button type="button" class="nut" data-viec="tiep-tuc">Tiếp tục bài đang làm (${daLam(b)}/${b.ds.length})</button>` : "";
     const cu = b && b.xong ? `<button type="button" class="nut" data-viec="xem-kq">Xem kết quả lần trước</button>` : "";
-    return `${hangChuong()}${bo}
+    return `${hangChuong()}${laTH() ? "" : bo}
       <div class="mo-dau">
-        <div class="bia" data-set="${esc(S.set)}"><span class="ten-bo">Chương ${esc(c.id)} · ${esc(tenBo())}</span>
+        <div class="bia" data-set="${esc(S.set)}"><span class="ten-bo">${laTH() ? "Đề trộn từ cả 8 chương · không lặp câu trùng giữa hai bộ đề" : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</span>
           <h1>${esc(tenC(c))}</h1><span class="so">${qs.length} câu · ${cham} câu chấm điểm</span></div>
         <form class="giay chon" id="chon"><h2>Bạn muốn làm thế nào?</h2>
           <div class="che-do">
-            <label><input type="radio" name="kieu" value="luyen" ${S.chon.kieu !== "thi" ? "checked" : ""}><span><b>Luyện tập</b><small>Chọn xong hiện ngay đáp án và lời giải. Gồm cả câu tự luận ngắn, mệnh đề ghi nhớ.</small></span></label>
-            <label><input type="radio" name="kieu" value="thi" ${S.chon.kieu === "thi" ? "checked" : ""}><span><b>Thi thử</b><small>Chọn số câu (mini test đến 60 câu/60 phút), ưu tiên câu sai, đồng hồ chạy như phòng thi, nộp bài mới xem đáp án.</small></span></label>
+            <label ${laTH() ? "hidden" : ""}><input type="radio" name="kieu" value="luyen" ${kieu === "luyen" ? "checked" : ""}><span><b>Luyện tập</b><small>Chọn xong hiện ngay đáp án và lời giải. Gồm cả câu tự luận ngắn, mệnh đề ghi nhớ.</small></span></label>
+            <label class="${tt.sai ? "" : "tat"}"><input type="radio" name="kieu" value="sua" ${kieu === "sua" ? "checked" : ""} ${tt.sai ? "" : "disabled"}><span><b>Chữa câu sai (${tt.sai})</b><small>${tt.sai
+              ? `Làm lại những câu bạn làm sai ở lần gần nhất mà chưa chữa lại${laTH() ? " (gom từ mọi chương)" : ""}. Làm đúng thì câu đó được gỡ khỏi danh sách.`
+              : "Chưa có câu sai nào cần chữa. Câu bạn làm sai sẽ hiện ở đây."}</small></span></label>
+            <label><input type="radio" name="kieu" value="thi" ${kieu === "thi" ? "checked" : ""}><span><b>Thi thử</b><small>Chọn số câu (mini test đến 60 câu/60 phút), ưu tiên câu sai, đồng hồ chạy như phòng thi, nộp bài mới xem đáp án.</small></span></label>
           </div>
           <div class="tuy">
             <label><input type="checkbox" name="xaoCau" ${S.chon.xaoCau ? "checked" : ""}> Xáo trộn thứ tự câu hỏi</label>
             <label><input type="checkbox" name="xaoDap" ${S.chon.xaoDap ? "checked" : ""}> Xáo trộn thứ tự đáp án</label>
           </div>
           <fieldset class="o-thi" id="o-thi" ${S.chon.kieu === "thi" ? "" : "hidden"}><legend>Đề thi thử</legend>
-            <div class="so-cau">${[["15", "Mini test", "15 câu · 15 phút"], ["30", "Vừa", "30 câu · 30 phút"], ["60", "Như thi thật", "60 câu · 60 phút"], ["het", "Cả chương", `${cham} câu · ${cham} phút`]].map(([v, t, m]) =>
+            <div class="so-cau">${[["15", "Mini test", "15 câu · 15 phút"], ["30", "Vừa", "30 câu · 30 phút"], ["60", "Như thi thật", "60 câu · 60 phút"], ["het", "Cả chương", `${cham} câu · ${cham} phút`]].filter(([v]) => !(laTH() && v === "het")).map(([v, t, m]) =>
               `<label><input type="radio" name="so" value="${v}" ${soChon() === v ? "checked" : ""} ${v !== "het" && +v > cham ? "disabled" : ""}><span><b>${t}</b><small>${m}</small></span></label>`).join("")}</div>
             <label class="uu"><input type="checkbox" name="uuTien" ${S.chon.uuTien !== false ? "checked" : ""}> Ưu tiên câu từng làm sai, rồi tới câu chưa làm
               <small>Hiện có ${tt.sai} câu sai · ${tt.chua} câu chưa làm · ${tt.dung} câu đã đúng</small></label>
             <label>Thời gian <input type="number" name="phut" min="1" max="300" value="${phut}"> phút</label>
             <p class="nho">Đồng hồ chạy liên tục như phòng thi, kể cả khi bạn rời trang hay đóng máy. Hết giờ, bài tự nộp.</p>
           </fieldset>
-          <div class="hang"><button class="nut dam" type="submit">${b ? "Bắt đầu lượt mới" : "Bắt đầu"}</button>${dang}${cu}</div>
+          <div class="hang"><button class="nut dam" type="submit">${kieu === "sua" ? "Bắt đầu chữa câu sai" : b ? "Bắt đầu lượt mới" : "Bắt đầu"}</button>${dang}${cu}</div>
           <p class="nho">Bài làm tự lưu trên máy này.</p>
         </form>
       </div>`;
   }
-  function soChon() { return S.chon.so || "60"; }
+  function soChon() { return laTH() ? S.chon.soTH || "60" : S.chon.so || "60"; }
   function trangThaiCau() { // qi -> 1 đúng / 0 sai ở lần làm gần nhất; không có = chưa làm
-    const m = Object.assign({}, (S.kq || {})[K()]), b = bai(), qs = QS();
+    const b = bai(), qs = QS(); let m;
+    if (laTH()) { m = {}; qs.forEach((q, i) => { const x = ((S.kq || {})[q.ch + "|" + q.os] || {})[q.oi]; if (x !== undefined) m[i] = x; }); }
+    else m = Object.assign({}, (S.kq || {})[K()]);
     if (b && (b.kieu === "luyen" || b.xong)) for (const qi in b.tl) { const q = qs[qi]; if (q && chamDuoc(q) && b.tl[qi] !== "R") m[qi] = dungKhong(q, b.tl[qi]) ? 1 : 0; }
     return m;
   }
@@ -542,9 +567,21 @@
     qs.forEach((q, i) => { if (!chamDuoc(q)) return; m[i] === 0 ? sai++ : m[i] === 1 ? dung++ : chua++; });
     return { sai, chua, dung };
   }
+  function luuKq(m) { // ghi trạng thái đúng/sai; câu của đề tổng hợp ghi ngược về chương gốc
+    S.kq = S.kq || {};
+    if (!laTH()) { S.kq[K()] = m; return; }
+    const qs = QS(); for (const i in m) { const q = qs[i]; if (!q) continue; const k = q.ch + "|" + q.os; (S.kq[k] = S.kq[k] || {})[q.oi] = m[i]; }
+  }
+  function kqTheoChuong(b) {
+    const qs = QS(), g = {};
+    b.ds.forEach((qi) => { const q = qs[qi], x = (g[q.ch] = g[q.ch] || { n: 0, d: 0 }); x.n++; if (b.tl[qi] && dungKhong(q, b.tl[qi])) x.d++; });
+    return `<section class="giay tq-khoi kq-ch"><h2>Kết quả theo chương</h2><div class="kq-ch-luoi">${D.chapters.filter((c) => g[c.id]).map((c) => { const x = g[c.id];
+      return `<div><b>Chương ${esc(c.id)}</b><span>${x.d}/${x.n} đúng</span><i style="--p:${x.d / x.n}"></i></div>`; }).join("")}</div></section>`;
+  }
   function batDau(ds) {
-    const qs = QS(), kieu = ds ? "luyen" : S.chon.kieu;
-    const m = trangThaiCau(); S.kq = S.kq || {}; S.kq[K()] = m; // giữ kết quả lượt cũ trước khi thay
+    const qs = QS(); let kieu = ds ? "luyen" : S.chon.kieu;
+    const m = trangThaiCau(); luuKq(m); // giữ kết quả lượt cũ trước khi thay
+    if (!ds && kieu === "sua") { ds = qs.map((_, i) => i).filter((i) => m[i] === 0); kieu = "luyen"; }
     if (!ds) {
       ds = qs.map((_, i) => i);
       if (kieu === "thi") {
@@ -610,7 +647,8 @@
     const q = QS()[qi], v = b.tl[qi];
     const hien = b.xong || (b.kieu === "luyen" && !!v);
     const loai = q.multi ? "Chọn nhiều đáp án" : q.tf ? "Đúng / Sai" : q.open ? "Tự luận ngắn" : q.memo ? "Mệnh đề ghi nhớ" : "";
-    const nguon = q.img ? `Đề cương PDF, trang ${q.page}` : q.src || tenBo();
+    let nguon = q.img ? `Đề cương PDF, trang ${q.page}` : q.src || tenBo();
+    if (q.ch) nguon = `Chương ${q.ch} · ${nguon}`;
     let cls = "";
     if (hien && chamDuoc(q) && v) cls = dungKhong(q, v) ? " c-dung" : " c-sai";
     const fx = ngucanh === "lam" && vuaChon === qi;
@@ -700,7 +738,7 @@
   }
 
   function ketThuc(b) {
-    ghiLuot(b); S.kq = S.kq || {}; S.kq[K()] = trangThaiCau();
+    ghiLuot(b); luuKq(trangThaiCau());
     const d = demDiem(b), diem = d.cham ? Math.round((d.dung / d.cham) * 100) / 10 : 0;
     soDem = diem; ve(); scrollTo(0, 0); AM("ketQua", diem);
   }
@@ -713,12 +751,12 @@
     const ds = loc[locKq] || b.ds;
     const nut = (k, t) => `<button class="nut" data-loc="${k}" aria-pressed="${locKq === k}">${t} (${loc[k].length})</button>`;
     return `${hangChuong()}<section class="bia kq" data-set="${esc(S.set)}"><div class="so"><b>${soDem !== null && !itDong() ? "0" : String(diem).replace(".", ",")}</b><small>/10</small></div>
-      <div><h1>Chương ${esc(c.id)} · ${esc(tenBo())}</h1><p>${b.kieu === "thi" ? "Thi thử" : "Luyện tập"} – ${esc(tenC(c))}</p>
+      <div><h1>${laTH() ? "Ôn thi tổng hợp" : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</h1><p>${b.kieu === "thi" ? "Thi thử" : "Luyện tập"} – ${esc(tenC(c))}</p>
       <dl><div><dt>Đúng</dt><dd>${d.dung}</dd></div><div><dt>Sai</dt><dd>${d.sai}</dd></div><div><dt>Chưa làm</dt><dd>${d.chua}</dd></div><div><dt>Câu chấm điểm</dt><dd>${d.cham}</dd></div></dl></div></section>
       <div class="sau"><button class="nut dam" data-viec="lam-lai">Làm lại</button>
         <button class="nut" data-viec="luyen-sai" ${sai.length ? "" : "disabled"}>Luyện lại ${sai.length} câu sai</button>
         <button class="nut" data-viec="chon-lai">Chọn chế độ khác</button>
-        <button class="nut" data-viec="ve-meo">Ôn trọng tâm chương ${esc(c.id)}</button></div>
+        ${laTH() ? "" : `<button class="nut" data-viec="ve-meo">Ôn trọng tâm chương ${esc(c.id)}</button>`}</div>${laTH() ? kqTheoChuong(b) : ""}
       <section class="xem"><h2>Xem lại bài</h2><div class="loc">${nut("het", "Tất cả")}${nut("sai", "Câu sai")}${nut("chua", "Chưa làm")}${nut("co", "Đánh dấu")}</div>
       ${ds.length ? ds.map((qi) => theCau(b, qi, "xem")).join("") : `<p class="giay trong">Không có câu nào.</p>`}</section>`;
   }
@@ -781,7 +819,8 @@
     if (d.onChuong || d.onNgay) { S.tab = "tn"; S.chap = +(d.onChuong || d.onNgay); S.set = d.onBo || "main"; S.man = "dau"; AM("bam"); ve(); scrollTo(0, 0); return; }
     if (d.diLy) { S.tab = "ly"; S.chap = +d.diLy; S.view = d.diView; AM("bam"); ve(); scrollTo(0, 0); return; }
     if (d.tab) { S.tab = d.tab; theThuTu = null; ve(); scrollTo(0, 0); return; }
-    if (d.chuong) { S.chap = +d.chuong; S.man = "dau"; anhMo = null; ve(); return; }
+    if (d.chuong) { S.chap = +d.chuong; if (laTH()) { S.set = "main"; if (S.chon.kieu === "luyen") S.chon.kieu = "thi"; } S.man = "dau"; anhMo = null; ve(); return; }
+    if (d.onTh !== undefined) { S.tab = "tn"; S.chap = -1; S.set = "main"; S.chon.kieu = "thi"; S.man = "dau"; AM("bam"); ve(); scrollTo(0, 0); return; }
     if (d.bo) { S.set = d.bo; S.man = "dau"; ve(); return; }
     if (d.view) { S.view = d.view; ve(); return; }
     if (d.loc) { locKq = d.loc; veLai(); return; }
@@ -832,10 +871,11 @@
   document.addEventListener("change", (e) => {
     const f = e.target.form; if (!f || f.id !== "chon") return;
     S.chon.kieu = f.kieu.value; S.chon.xaoCau = f.xaoCau.checked; S.chon.xaoDap = f.xaoDap.checked;
-    S.chon.so = f.so.value; S.chon.uuTien = f.uuTien.checked;
+    if (laTH()) S.chon.soTH = f.so.value; else S.chon.so = f.so.value; S.chon.uuTien = f.uuTien.checked;
     if (e.target.name === "so") { const c = QS().filter(chamDuoc).length; f.phut.value = S.chon.so === "het" ? c : Math.min(c, +S.chon.so); }
     const p = Math.round(+f.phut.value); if (p >= 1 && p <= 300) S.chon.phut[K()] = p;
     $("#o-thi").hidden = S.chon.kieu !== "thi"; luu();
+    const nb = f.querySelector("[type=submit]"); if (nb) nb.textContent = S.chon.kieu === "sua" ? "Bắt đầu chữa câu sai" : bai() ? "Bắt đầu lượt mới" : "Bắt đầu";
   });
   document.addEventListener("submit", async (e) => {
     if (e.target.id !== "chon") return; e.preventDefault();

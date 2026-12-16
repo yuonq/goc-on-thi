@@ -230,3 +230,13 @@ button.o:hover:not(:disabled){transform:translateY(-2px);border-color:color-mix(
 /* bỏ kính mờ lồng trong kính mờ (gây nháy đen trên Chrome/Edge khi có hiệu ứng) */
 .meo-o,.td-nhanh{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .tt-y,.tt-ds li{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* ===== Chữa câu sai, Ôn thi tổng hợp ===== */
+.che-do label.tat{opacity:.55;cursor:not-allowed}
+.chip-th{background:linear-gradient(135deg,#f59e0b,#ea580c)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 18px -10px #ea580c!important}
+.chip-th[aria-pressed=true]{outline:3px solid #fde68a;outline-offset:1px}
+.dn-th{min-height:40px;padding:6px 14px;background:#fff;color:#1e3a8a;border:0;font-weight:700}
+.kq-ch{margin:0 0 18px}
+.kq-ch-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kq-ch-luoi div{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:var(--kinh-dam);border:1px solid var(--kinh-vien)}
+.kq-ch-luoi span{color:var(--phu);font-size:.85rem;font-variant-numeric:tabular-nums}
+.kq-ch-luoi i{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--bd) calc(var(--p)*100%),var(--n0) 0)}
