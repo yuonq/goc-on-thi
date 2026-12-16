@@ -80,3 +80,11 @@ h3{font-size:var(--t-md);font-weight:600;line-height:1.3;letter-spacing:-.01em}
 .hieu small{display:block;margin-top:4px;font:500 .75rem/1 var(--f-tieu);letter-spacing:.01em;color:#cfe0ff;opacity:1}
 @media(max-width:720px){.hieu .logo{width:32px;height:32px}.hieu .ten{font-size:1.125rem}.hieu small{display:none}}
 @media(prefers-reduced-motion:reduce){.hieu:hover .logo{transform:none}}
+
+/* ---- chữ vẽ "Góc Ôn Thi" (logo-chu.svg: chữ dựng từ nét Baloo 2, từng chữ xoay/nảy riêng, viền xanh–tím, khối nổi) ---- */
+.hieu .chu-ve{display:block;height:62px;width:auto;margin:-4px 0 -2px -6px;filter:drop-shadow(0 6px 10px rgba(2,6,23,.35));
+  transform-origin:20% 60%;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.hieu:hover .chu-ve{transform:rotate(-2deg) scale(1.04)}
+.hieu small{margin-top:0;padding-left:2px}
+@media(max-width:720px){.hieu .chu-ve{height:46px;margin:-2px 0 -2px -4px}}
+@media(prefers-reduced-motion:reduce){.hieu:hover .chu-ve{transform:none}}
