@@ -612,16 +612,16 @@
     const dong = (i) => {
       const q = qs[i], dung = new Set(q.ans || []);
       const dap = q.open || q.memo ? `<p class="dn-a">${esc(q.note || "")}</p>`
-        : S.dapDu ? `<ul class="dn-o">${q.opts.map((o) => `<li class="${dung.has(o[0]) ? "d" : ""}"><b>${esc(o[0] === "Đ" ? "Đúng" : o[0] === "S" ? "Sai" : o[0])}</b> ${esc(o[1] || "")}</li>`).join("")}</ul>`
+        : S.dapDu !== false ? `<ul class="dn-o">${q.opts.map((o) => `<li class="${dung.has(o[0]) ? "d" : ""}"><b>${esc(o[0] === "Đ" ? "Đúng" : o[0] === "S" ? "Sai" : o[0])}</b> ${esc(o[1] || "")}</li>`).join("")}</ul>`
         : `<p class="dn-a">${q.ans.map((k) => { const o = q.opts.find((x) => x[0] === k); return `<b>${esc(k === "Đ" ? "Đúng" : k === "S" ? "Sai" : k)}</b> ${esc(o && !q.tf ? o[1] : "")}`; }).join("<br>")}</p>`;
       const nhan = [q.ch ? "Ch." + q.ch : "", m[i] === 0 ? "bạn từng sai" : "", q.aiAns ? "trợ lý chọn" : "", (window.GIAI || {})[(q.os || S.set) + "|" + (q.ch || c.id) + "|" + q.idx]?.nghi ? "cần kiểm tra" : ""].filter(Boolean);
       return `<li class="dn${m[i] === 0 ? " sai" : ""}"><p class="dn-q"><span class="dn-n">${esc(q.n)}</span>${esc(q.q)}${nhan.length ? ` <small>${nhan.map(esc).join(" · ")}</small>` : ""}</p>${dap}</li>`;
     };
     return `${hangChuong()}<div class="dap-an">
       <section class="bia dn-bia"><span class="ten-bo">${laTH() ? "Tổng hợp 8 chương" : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</span><h1>Xem nhanh đáp án</h1>
-        <p>${ds.length} câu, chỉ hiện đáp án đúng để lướt lại lần cuối trước giờ thi.</p></section>
+        <p>${ds.length} câu, đủ các phương án, đáp án đúng tô xanh để lướt lại lần cuối trước giờ thi.</p></section>
       <div class="hang dn-loc"><button class="nut" data-viec="chon-lai">Quay lại</button>
-        <button class="nut" data-viec="dap-du" aria-pressed="${!!S.dapDu}">Hiện cả phương án sai</button>
+        <button class="nut" data-viec="dap-du" aria-pressed="${S.dapDu === false}">Chỉ hiện đáp án đúng</button>
         <button class="nut" data-viec="dap-sai" aria-pressed="${!!S.dapSai}" ${soSai ? "" : "disabled"}>Chỉ câu tôi từng sai (${soSai})</button>
         <button class="nut" data-viec="in-dap">In / lưu PDF</button></div>
       ${ds.length ? `<ol class="dn-ds giay">${ds.map(dong).join("")}</ol>` : `<p class="giay trong">Không có câu nào.</p>`}</div>`;
@@ -893,7 +893,7 @@
       case "tiep-tuc": S.man = "lam"; ve(); break;
       case "xem-kq": S.man = "kq"; locKq = "het"; ve(); break;
       case "xem-dap": S.man = "dap"; ve(); scrollTo(0, 0); break;
-      case "dap-du": S.dapDu = !S.dapDu; veLai(); break;
+      case "dap-du": S.dapDu = S.dapDu === false; veLai(); break;
       case "in-dap": print(); break;
       case "dap-sai": S.dapSai = !S.dapSai; veLai(); break;
       case "truoc": toiCau(bai().i - 1); break;
