@@ -67,3 +67,16 @@ h3{font-size:var(--t-md);font-weight:600;line-height:1.3;letter-spacing:-.01em}
   .bia h1{font-size:var(--t-2xl)}.thanh-con h1{font-size:var(--t-lg)}
   .tq-o b{font-size:var(--t-xl)}
 }
+
+/* ---- logo chữ "Góc Ôn Thi" ----
+   Dấu hiệu: ô kính xanh, nét góc vuông (chữ "Góc") ôm dấu tích (ôn đúng).
+   Chữ: Space Grotesk 700, khít, hai dòng thẳng mép trái với dấu hiệu. */
+.hieu{display:flex!important;align-items:center;gap:11px;padding:4px 0}
+.hieu .chu{display:flex;flex-direction:column;justify-content:center}
+.hieu .logo{width:38px;height:38px;flex:none;filter:drop-shadow(0 6px 12px rgba(15,23,42,.45));transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.hieu:hover .logo{transform:rotate(-6deg) scale(1.06)}
+.hieu .ten{display:block;font:700 1.3125rem/1 var(--f-tieu);letter-spacing:-.035em;
+  background:linear-gradient(180deg,#fff 30%,#c7dcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hieu small{display:block;margin-top:4px;font:500 .75rem/1 var(--f-tieu);letter-spacing:.01em;color:#cfe0ff;opacity:1}
+@media(max-width:720px){.hieu .logo{width:32px;height:32px}.hieu .ten{font-size:1.125rem}.hieu small{display:none}}
+@media(prefers-reduced-motion:reduce){.hieu:hover .logo{transform:none}}
