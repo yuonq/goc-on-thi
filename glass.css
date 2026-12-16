@@ -225,3 +225,8 @@ button.o:hover:not(:disabled){transform:translateY(-2px);border-color:color-mix(
 @keyframes tick-nay{0%{transform:scale(.4) rotate(-30deg)}60%{transform:scale(1.25) rotate(8deg)}100%{transform:none}}
 .tt-tien{transition:background .4s}
 @media(prefers-reduced-motion:reduce){.tt-y.vua .tt-ok{animation:none}}
+/* lớp pháo giấy dùng chung */
+.phao-cv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:99}
+/* bỏ kính mờ lồng trong kính mờ (gây nháy đen trên Chrome/Edge khi có hiệu ứng) */
+.meo-o,.td-nhanh{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tt-y,.tt-ds li{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

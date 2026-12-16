@@ -72,16 +72,34 @@
     return (ten, ...x) => { if (localStorage.getItem("tctt_am") === "tat") return; try { P[ten] && P[ten](...x); } catch {} };
   })();
   const itDong = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // pháo giấy vẽ trên MỘT canvas cố định dùng chung: không thêm/bớt phần tử DOM mỗi lần bắn,
+  // tránh trình duyệt dựng lại lớp kính mờ (backdrop-filter) gây nháy đen/giật màn hình
+  let phaoCv = null, phaoDs = [], phaoChay = false;
   function phaoGiay(x, y, so = 14, rong = 1) { // pháo giấy nhỏ tại (x, y)
     if (itDong()) return;
-    const mau = ["#f59e0b", "#22c55e", "#3b82f6", "#ec4899", "#a855f7", "#14b8a6"];
+    if (!phaoCv) { phaoCv = document.createElement("canvas"); phaoCv.className = "phao-cv"; phaoCv.setAttribute("aria-hidden", "true"); document.body.appendChild(phaoCv); }
+    const mau = ["#f59e0b", "#22c55e", "#3b82f6", "#ec4899", "#a855f7", "#14b8a6"], t0 = performance.now();
     for (let i = 0; i < so; i++) {
-      const e = document.createElement("i"); e.className = "phao";
       const goc = Math.random() * Math.PI * 2, xa = (40 + Math.random() * 90) * rong;
-      e.style.cssText = `left:${x}px;top:${y}px;background:${mau[i % mau.length]};--x:${Math.cos(goc) * xa}px;--y:${Math.sin(goc) * xa - 40 * rong}px;--r:${Math.random() * 720 - 360}deg;animation-delay:${Math.random() * 60}ms`;
-      document.body.appendChild(e); setTimeout(() => e.remove(), 1300);
+      phaoDs.push({ x, y, dx: Math.cos(goc) * xa, dy: Math.sin(goc) * xa - 40 * rong, r: Math.random() * 12 - 6, mau: mau[i % mau.length], t0: t0 + Math.random() * 60 });
     }
+    if (!phaoChay) { phaoChay = true; requestAnimationFrame(vePhao); }
   }
+  function vePhao(now) {
+    const cv = phaoCv, dpr = devicePixelRatio || 1, W = innerWidth, H = innerHeight;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const D = 1100, de = (k) => 1 - Math.pow(1 - k, 3);
+    phaoDs = phaoDs.filter((p) => now - p.t0 < D);
+    for (const p of phaoDs) {
+      const k = Math.max(0, (now - p.t0) / D), e = de(k);
+      g.save(); g.globalAlpha = k < .7 ? 1 : 1 - (k - .7) / .3;
+      g.translate(p.x + p.dx * e, p.y + (p.dy + 140) * e - 140 * e * (1 - k)); g.rotate(p.r * k);
+      g.fillStyle = p.mau; g.fillRect(-4, -6, 8, 12); g.restore();
+    }
+    if (phaoDs.length) requestAnimationFrame(vePhao); else { phaoChay = false; g.clearRect(0, 0, W, H); }
+  }
+
   let huong = 0;          // hướng chuyển câu / thẻ: 1 tới, -1 lùi
   let vuaChon = null;     // câu vừa trả lời (để chạy hiệu ứng đúng/sai)
   let manCu = "";         // để biết lúc nào đổi màn (chạy hiệu ứng vào màn)
