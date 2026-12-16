@@ -313,3 +313,13 @@ svg.ic{overflow:visible;filter:drop-shadow(0 2px 3px rgba(30,27,75,.18))}
 /* hai mục tổng hợp nằm chung một hàng riêng dưới hàng chương */
 .chuong .xuong-dong{flex-basis:100%;height:0;margin:0;padding:0}
 @media(max-width:720px){.chuong .xuong-dong{display:none}} /* điện thoại: hàng chương cuộn ngang, hai mục tổng hợp nối tiếp ngay sau */
+/* thanh kéo đổi độ rộng khung câu hỏi (máy tính) */
+.lam{grid-template-columns:minmax(0,1fr) 14px var(--ben-rong,336px);column-gap:6px}
+:root[data-ben=an] .lam .ben{display:none}
+.lam .cau{zoom:var(--co,1)}
+.keo-chia{align-self:stretch;min-height:240px;cursor:col-resize;border-radius:8px;display:grid;place-items:center;touch-action:none;transition:background .15s}
+.keo-chia i{width:4px;height:56px;border-radius:4px;background:color-mix(in srgb,var(--chinh,#3b5bdb) 35%,transparent);position:sticky;top:45vh;transition:height .15s,background .15s}
+.keo-chia:hover,.keo-chia:focus-visible,.dang-keo .keo-chia{background:color-mix(in srgb,var(--chinh,#3b5bdb) 10%,transparent);outline:none}
+.keo-chia:hover i,.keo-chia:focus-visible i,.dang-keo .keo-chia i{height:88px;background:var(--chinh,#3b5bdb)}
+.dang-keo,.dang-keo *{cursor:col-resize!important;user-select:none}
+@media(max-width:960px){.lam{grid-template-columns:minmax(0,1fr)}.keo-chia{display:none}.lam .cau{zoom:1}}

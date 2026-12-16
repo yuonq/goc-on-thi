@@ -702,6 +702,7 @@
       <div class="dieu"><button class="nut" data-viec="truoc" ${b.i ? "" : "disabled"}>Câu trước</button>
       <button class="nut mo-bang" data-viec="mo-bang">${IC.luoi}${b.i + 1}/${n}</button>
       <button class="nut dam tiep" data-viec="tiep" ${b.i < n - 1 ? "" : "disabled"}>Câu tiếp</button></div></div>
+      <div class="keo-chia" role="separator" aria-orientation="vertical" aria-label="Kéo để đổi độ rộng khung câu hỏi" tabindex="0" title="Kéo để phóng to / thu nhỏ khung câu hỏi · bấm đúp để về mặc định"><i></i></div>
       <aside class="giay ben"><div class="bang">${veBang(b)}</div></aside></div>`;
   }
   function veBang(b) {
@@ -1043,5 +1044,43 @@
   if (!S.huy || !Object.keys(S.huy).length) { // lần đầu có huy hiệu: mở khóa lặng lẽ theo tiến độ sẵn có, không bắn thông báo dồn
     S.huy = {}; for (const h of HUY) { const [a, b] = h.tien(); if (a >= b) S.huy[h.id] = homNay(); }
   }
+  /* kéo thanh chia giữa khung câu hỏi và bảng câu hỏi: đổi độ rộng, chữ trong khung to/nhỏ theo */
+  (() => {
+    const R = document.documentElement, MAC = 336, MIN = 200, MAX = 560, AN = 150;
+    const ap = (w) => {
+      const lam = document.querySelector(".lam"), tong = lam ? lam.clientWidth : 1100;
+      if (w === null) { R.style.removeProperty("--ben-rong"); R.style.removeProperty("--co"); delete R.dataset.ben; return; }
+      R.style.setProperty("--ben-rong", w + "px");
+      if (w === 0) R.dataset.ben = "an"; else delete R.dataset.ben;
+      const goc = tong - MAC - 20, rong = tong - w - 20;   // độ rộng khung câu hỏi mặc định / hiện tại
+      R.style.setProperty("--co", Math.min(1.3, Math.max(0.9, rong / goc)).toFixed(3));
+    };
+    const luuB = (w) => { try { w === null ? localStorage.removeItem("tctt_ben") : localStorage.setItem("tctt_ben", w); } catch {} };
+    let w0 = null; try { const v = localStorage.getItem("tctt_ben"); if (v !== null) w0 = +v; } catch {}
+    if (w0 !== null && !isNaN(w0)) requestAnimationFrame(() => ap(w0));
+    let keo = null;
+    document.addEventListener("pointerdown", (e) => {
+      const h = e.target.closest(".keo-chia"); if (!h || e.button !== 0) return;
+      e.preventDefault(); h.setPointerCapture(e.pointerId); keo = h; R.classList.add("dang-keo");
+    });
+    document.addEventListener("pointermove", (e) => {
+      if (!keo) return;
+      const r = keo.parentElement.getBoundingClientRect();
+      let w = Math.round(r.right - e.clientX - 7);
+      w = w < AN ? 0 : Math.min(MAX, Math.max(MIN, w));
+      ap(w); w0 = w;
+    });
+    const tha = () => { if (!keo) return; keo = null; R.classList.remove("dang-keo"); luuB(w0); };
+    document.addEventListener("pointerup", tha); document.addEventListener("pointercancel", tha);
+    document.addEventListener("dblclick", (e) => { if (e.target.closest(".keo-chia")) { w0 = null; ap(null); luuB(null); } });
+    document.addEventListener("keydown", (e) => {
+      if (!e.target.closest || !e.target.closest(".keo-chia") || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      e.preventDefault(); const cu = w0 === null ? MAC : w0;
+      let w = cu + (e.key === "ArrowLeft" ? 24 : -24); w = w < AN ? 0 : Math.min(MAX, Math.max(cu === 0 ? MIN : MIN, w));
+      if (cu === 0 && e.key === "ArrowLeft") w = MIN;
+      w0 = w; ap(w); luuB(w);
+    });
+    addEventListener("resize", () => { if (w0 !== null) ap(w0); });
+  })();
   ve();
 })();
