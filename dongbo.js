@@ -100,11 +100,11 @@
     hop.innerHTML = nguoi ? `<h2>Tài khoản</h2>
       <p class="tk-ai">${nguoi.photoURL ? `<img src="${esc(nguoi.photoURL)}" alt="" referrerpolicy="no-referrer">` : ""}<span><b>${esc(nguoi.displayName)}</b><br>${esc(nguoi.email)}</span></p>
       <p>Tiến độ tự đồng bộ giữa mọi thiết bị đăng nhập tài khoản này. Lần đồng bộ gần nhất: <b>${tg(lanCuoi)}</b>.</p>
-      <div class="hang"><button class="nut" data-tk="gui">Đồng bộ ngay</button><button class="nut" data-tk="ra">Đăng xuất</button><button class="nut chinh" data-tk="dong">Đóng</button></div>`
+      <div class="hang"><button class="nut" data-tk="gui">Đồng bộ ngay</button><button class="nut" data-tk="ra">Đăng xuất</button><button class="nut dam" data-tk="dong">Đóng</button></div>`
       : `<h2>Đồng bộ tiến độ</h2>
       <p>Đăng nhập Google để mang tiến độ (câu đã làm, điểm, huy hiệu, thẻ đã thuộc) sang điện thoại và máy khác.</p>
       <p class="tk-nho">Chỉ bạn xem được dữ liệu của mình. Tiến độ đang có trên máy này sẽ được gộp vào tài khoản, không bị mất.</p>
-      <div class="hang"><button class="nut chinh" data-tk="vao">Đăng nhập bằng Google</button><button class="nut" data-tk="dong">Để sau</button></div>`;
+      <div class="hang"><button class="nut dam" data-tk="vao">Đăng nhập bằng Google</button><button class="nut" data-tk="dong">Để sau</button></div>`;
     if (!hop.open) hop.showModal();
   }
   hop.addEventListener("click", async (e) => {
