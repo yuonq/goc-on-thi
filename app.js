@@ -671,6 +671,19 @@
     const n = e.target; if (!n.classList || !n.classList.contains("chuong")) return;
     n.classList.toggle("het", n.scrollLeft + n.clientWidth >= n.scrollWidth - 4);
   }, true);
+  /* khối bìa nghiêng 3D theo con trỏ (chỉ chuột/bút, tắt khi giảm chuyển động) */
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch" || itDong()) return;
+    const el = e.target.closest && e.target.closest(".bia"); if (!el) return;
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.classList.add("nghieng");
+    el.style.setProperty("--ry", ((x - .5) * 7).toFixed(2) + "deg"); el.style.setProperty("--rx", ((.5 - y) * 6).toFixed(2) + "deg");
+    el.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); el.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+  });
+  document.addEventListener("pointerout", (e) => {
+    const el = e.target.closest && e.target.closest(".bia"); if (!el || el.contains(e.relatedTarget)) return;
+    el.classList.remove("nghieng"); ["--rx", "--ry", "--mx", "--my"].forEach((k) => el.style.removeProperty(k));
+  });
   document.addEventListener("input", (e) => {
     if (e.target.id !== "tim") return;
     tuTim = e.target.value; clearTimeout(veTim.h);

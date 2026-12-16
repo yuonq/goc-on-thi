@@ -1,0 +1,122 @@
+/* Lớp giao diện "kính 3D" – nạp sau style.css. Gỡ file này là về giao diện cũ. */
+:root{
+  --nen:#e9eff8; --giay:#ffffff;
+  --kinh:rgba(255,255,255,.58); --kinh-dam:rgba(255,255,255,.78); --kinh-vien:rgba(255,255,255,.85); --kinh-ke:rgba(148,163,184,.35);
+  --sang:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(15,23,42,.04);
+  --bong:0 1px 2px rgba(15,23,42,.06), 0 22px 44px -22px rgba(30,58,138,.35);
+  --bong-nho:0 1px 1px rgba(15,23,42,.05), 0 8px 18px -10px rgba(30,58,138,.35);
+  --xanh-1:#2563eb; --xanh-2:#06b6d4; --tim:#7c3aed;
+  --nut-dam:linear-gradient(135deg,#2563eb,#4f46e5);
+  --hao:0 10px 24px -10px rgba(37,99,235,.65);
+  --qua1:rgba(37,99,235,.30); --qua2:rgba(6,182,212,.28); --qua3:rgba(124,58,237,.22);
+}
+:root[data-theme=dark]{
+  --nen:#070d1a; --giay:#0f1b30;
+  --kinh:rgba(17,30,52,.55); --kinh-dam:rgba(20,36,62,.78); --kinh-vien:rgba(148,197,255,.16); --kinh-ke:rgba(148,197,255,.14);
+  --sang:inset 0 1px 0 rgba(255,255,255,.08), inset 0 -1px 0 rgba(0,0,0,.3);
+  --bong:0 1px 2px rgba(0,0,0,.4), 0 24px 48px -24px rgba(0,0,0,.8);
+  --bong-nho:0 1px 1px rgba(0,0,0,.4), 0 8px 18px -10px rgba(0,0,0,.7);
+  --nut-dam:linear-gradient(135deg,#3b82f6,#6366f1);
+  --hao:0 10px 28px -10px rgba(59,130,246,.7);
+  --qua1:rgba(37,99,235,.32); --qua2:rgba(6,182,212,.18); --qua3:rgba(124,58,237,.24);
+}
+
+/* ---- nền: lưới mảnh + ba quầng sáng trôi chậm ---- */
+body{background:var(--nen)}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{
+  background:
+    radial-gradient(38vmax 38vmax at 12% 8%,var(--qua1),transparent 70%),
+    radial-gradient(34vmax 34vmax at 92% 22%,var(--qua2),transparent 70%),
+    radial-gradient(40vmax 40vmax at 60% 105%,var(--qua3),transparent 70%);
+  filter:blur(10px);animation:troi 26s ease-in-out infinite alternate}
+body::after{
+  background:linear-gradient(var(--kinh-ke) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--kinh-ke) 1px,transparent 1px) 0 0/44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 75%);opacity:.55}
+@keyframes troi{to{transform:translate3d(-3vw,4vh,0) scale(1.08)}}
+
+/* ---- đầu trang & thanh làm bài: kính tối ---- */
+.dau{background:linear-gradient(90deg,rgba(15,40,90,.82),rgba(30,58,170,.78));-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px -18px rgba(15,23,42,.8)}
+#thanh{background:linear-gradient(90deg,rgba(12,32,74,.86),rgba(28,52,160,.82));-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  border-bottom:1px solid rgba(255,255,255,.14)}
+.the button{border-radius:12px}
+.the button[aria-current]{background:rgba(255,255,255,.95);color:#1d4ed8;box-shadow:0 6px 16px -8px rgba(0,0,0,.6),inset 0 -2px 0 rgba(37,99,235,.25)}
+.dau .vuong{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hieu .logo{filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+
+/* ---- khung kính ---- */
+.giay,.tq-o,.tq-mon-o,.tim-o{background:var(--kinh);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  border:1px solid var(--kinh-vien);border-bottom:1px solid var(--kinh-vien);box-shadow:var(--sang),var(--bong)}
+.giay{border-radius:20px}
+.tq-o{border-radius:16px;box-shadow:var(--sang),var(--bong-nho)}
+.tq-o b{background:linear-gradient(135deg,var(--xanh-1),var(--xanh-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tq-mon-o.dang{border-color:color-mix(in srgb,var(--xanh-1) 55%,transparent);box-shadow:var(--sang),var(--hao)}
+.tq-mon-o.them{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border:1.5px dashed var(--kinh-ke)}
+.tim-kq li{background:var(--kinh-dam);border-color:var(--kinh-vien)}
+.dieu{background:transparent}
+
+/* ---- nút: viên kính nổi ---- */
+.nut{background:var(--kinh-dam);border:1px solid var(--kinh-vien);border-radius:12px;box-shadow:var(--sang),var(--bong-nho);
+  transition:transform .18s cubic-bezier(.3,1.4,.6,1),box-shadow .2s,background-color .2s,border-color .2s}
+.nut:hover:not(:disabled){background:var(--kinh-dam);border-color:color-mix(in srgb,var(--xanh-1) 45%,transparent);transform:translateY(-2px);box-shadow:var(--sang),0 12px 22px -12px rgba(37,99,235,.55)}
+.nut:active:not(:disabled){transform:translateY(0) scale(.98);box-shadow:var(--sang)}
+.nut.dam,.loc .nut[aria-pressed=true],.chuong .nut[aria-pressed=true]{background:var(--nut-dam);border-color:transparent;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.18),var(--hao)}
+.nut.dam:hover:not(:disabled){background:var(--nut-dam);filter:brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.18),0 16px 30px -12px rgba(37,99,235,.8)}
+
+/* ---- phương án trả lời ---- */
+.o{background:var(--kinh-dam);border:1px solid var(--kinh-vien);border-radius:14px;box-shadow:var(--sang),var(--bong-nho);
+  transition:transform .18s cubic-bezier(.3,1.4,.6,1),box-shadow .2s,background-color .2s,border-color .2s}
+button.o:hover:not(:disabled){transform:translateY(-2px);border-color:color-mix(in srgb,var(--xanh-1) 50%,transparent);box-shadow:var(--sang),0 14px 26px -14px rgba(37,99,235,.6)}
+.o>b{border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 6px -2px rgba(15,23,42,.25)}
+.o.chon-roi,button.o.chon-roi:hover:not(:disabled){background:var(--nut-dam);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),var(--hao)}
+.o.dung{background:linear-gradient(135deg,#16a34a,#0d9488);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 26px -12px rgba(22,163,74,.75)}
+.o.sai{background:linear-gradient(135deg,#dc2626,#db2777);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 26px -12px rgba(220,38,38,.7)}
+.o.mo{background:var(--kinh);box-shadow:none;opacity:.8}
+.cau.c-dung{box-shadow:var(--sang),0 0 0 1px rgba(22,163,74,.35),0 24px 48px -24px rgba(22,163,74,.55)}
+.cau.c-sai{box-shadow:var(--sang),0 0 0 1px rgba(220,38,38,.3),0 24px 48px -24px rgba(220,38,38,.5)}
+
+/* ---- khối bìa: tấm kính 3D nghiêng theo con trỏ ---- */
+.bia{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22);border-radius:22px;
+  background:radial-gradient(120% 140% at 0% 0%,#3b82f6 0%,#1d4ed8 38%,#312e81 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 30px 60px -28px rgba(30,64,175,.75),0 2px 0 rgba(255,255,255,.05);
+  transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.bia[data-set=tung]{background:radial-gradient(120% 140% at 0% 0%,#22d3ee 0%,#0891b2 40%,#1e3a8a 100%)}
+.bia::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(var(--kinh-ke) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/28px 28px;
+  -webkit-mask-image:linear-gradient(120deg,transparent 30%,#000);mask-image:linear-gradient(120deg,transparent 30%,#000);opacity:.6}
+.bia::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.28),transparent 45%);transition:opacity .3s}
+.bia>*{position:relative;z-index:1}
+.bia.nghieng{transition:transform .12s linear}
+.tq-goi{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 30px -18px rgba(0,0,0,.6);transform:translateZ(40px)}
+.tq-goi .nut.dam{background:#fff;color:#1d4ed8;box-shadow:0 10px 20px -10px rgba(0,0,0,.6)}
+
+/* ---- thanh tiến độ chương ---- */
+.tq-thanh{background:color-mix(in srgb,var(--kinh-ke) 70%,transparent);box-shadow:inset 0 1px 2px rgba(15,23,42,.15)}
+.tq-thanh i{background:linear-gradient(90deg,color-mix(in srgb,var(--m) 70%,#fff),var(--m));box-shadow:0 0 12px -2px var(--m)}
+.tq-cot:hover{background:var(--kinh-dam);border-color:var(--kinh-vien)}
+
+/* ---- sơ đồ tư duy ---- */
+.td-goc{background:radial-gradient(120% 140% at 0% 0%,#3b82f6,#1d4ed8 45%,#312e81);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 6px rgba(59,130,246,.15),0 20px 40px -16px rgba(37,99,235,.8)}
+.td-nhanh{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-width:1.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 22px -14px var(--m)}
+.td-nhanh:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 28px -14px var(--m)}
+
+/* ---- trọng tâm, thẻ lật ---- */
+.tt-y{background:var(--kinh-dam);border:1px solid var(--kinh-vien);box-shadow:var(--sang),var(--bong-nho)}
+.tt-y:hover{border-color:color-mix(in srgb,var(--xanh-1) 45%,transparent)}
+.meo-o{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-width:1.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 26px -16px var(--m)}
+.mat{background:var(--kinh-dam);border:1px solid var(--kinh-vien);border-radius:22px;box-shadow:var(--sang),var(--bong)}
+.mat-sau{background:linear-gradient(160deg,color-mix(in srgb,var(--xanh-1) 14%,var(--kinh-dam)),var(--kinh-dam))}
+.trang img{border-radius:14px}
+
+:focus-visible{outline-color:var(--xanh-1)}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}.bia{transform:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--kinh:rgba(255,255,255,.92);--kinh-dam:#fff}:root[data-theme=dark]{--kinh:rgba(17,30,52,.95);--kinh-dam:#13233a}}
+.dau{border-bottom:1px solid rgba(255,255,255,.14)!important}
+#thanh{border-bottom:1px solid rgba(255,255,255,.14)!important}
+@media(max-width:720px){.the{gap:2px}.the button{padding:8px 6px;font-size:.82rem;flex:1 1 auto}}
+#thanh:empty{height:0;background:none;border:0!important}
