@@ -216,7 +216,11 @@
     else if (S.tab === "on") m.innerHTML = veThe();
     else {
       const b = bai();
-      if (S.man === "lam" && b && !b.xong) { m.innerHTML = veLam(); veThanh(); }
+      if (S.man === "lam" && b && !b.xong) {
+        const l0 = $(".ben .luoi", m), cuon = l0 ? l0.scrollTop : 0;   // giữ vị trí cuộn của bảng câu hỏi khi vẽ lại
+        m.innerHTML = veLam(); veThanh();
+        const l1 = $(".ben .luoi", m); if (l1 && cuon) l1.scrollTop = cuon;
+      }
       else if (S.man === "kq" && b && b.xong) m.innerHTML = veKq();
       else if (S.man === "dap") m.innerHTML = veDapAn();
       else { S.man = "dau"; m.innerHTML = veDau(); }
