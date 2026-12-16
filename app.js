@@ -133,7 +133,7 @@
     const quiz = [];
     D.chapters.forEach((c) => SETS.forEach((st) => quizOf(c, st.id).forEach((q, i) => {
       if (!chamDuoc(q)) return;
-      if (st.id !== "main" && (q.dup || []).some((d) => d.set === "pdf")) return;
+      if (st.id !== "main" && (q.dup || []).some((d) => d.set === "pdf" || (st.id === "leak" && d.set !== "leak"))) return; // bỏ câu đã có ở bộ khác
       quiz.push(Object.assign({}, q, { ch: c.id, os: st.id, oi: i }));
     })));
     return (TH = { id: "TH", title: "Ôn thi tổng hợp", quiz, theory: [], map: [] });
@@ -737,7 +737,8 @@
   function viSao(q, b, qi, v) {
     const G = window.GIAI || {}, set = q.os || S.set, ch = q.ch || chap().id;
     let g = G[set + "|" + ch + "|" + q.idx], chiDung = false;
-    if (!g) { const d = (q.dup || []).find((x) => x.set === "pdf" && G["main|" + x.chap + "|" + x.idx]); if (d) { g = G["main|" + d.chap + "|" + d.idx]; chiDung = true; } }
+    const kd = (x) => (x.set === "pdf" ? "main" : x.set) + "|" + x.chap + "|" + x.idx; // câu trùng ở bộ khác đã có giải thích -> mượn phần "vì sao đúng"
+    if (!g) { const d = (q.dup || []).find((x) => G[kd(x)]); if (d) { g = G[kd(d)]; chiDung = true; } }
     if (!g) return "";
     const chon = new Set(v ? v.split(",") : []);
     const sai = chiDung ? [] : Object.keys(g.s || {}).filter((k) => q.opts.some((o) => o[0] === k) && !q.ans.includes(k))
