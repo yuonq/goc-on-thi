@@ -254,3 +254,21 @@ html,body{overflow-x:clip}
 .vi-sao li em{font-style:normal;color:var(--phu);font-size:.85em}
 .vs-nghi{display:flex;gap:6px;color:#b45309!important}.vs-nghi svg{width:16px;height:16px;flex:none;margin-top:3px}
 .vi-sao small{display:block;margin-top:6px;color:var(--phu);font-size:.75rem}
+/* ===== Xem nhanh đáp án ===== */
+.nut-dap{border-color:#22c55e!important}
+.dn-bia{padding:22px 26px;margin-bottom:14px}.dn-bia h1{margin:4px 0}.dn-bia p{margin:0;opacity:.9}
+.dn-loc{margin:0 0 14px;flex-wrap:wrap}
+.dn-ds{list-style:none;margin:0;padding:6px 20px}
+.dn{padding:12px 0;border-bottom:1px solid var(--kinh-ke);break-inside:avoid}.dn:last-child{border:0}
+.dn-q{margin:0 0 4px;font-weight:600;line-height:1.5}
+.dn-n{display:inline-block;min-width:34px;margin-right:8px;padding:1px 6px;border-radius:6px;background:var(--chinh-nhat);color:var(--chinh);font:700 .8rem "Space Grotesk",sans-serif;text-align:center}
+.dn-q small{font-weight:500;color:#b45309;font-size:.75rem}
+.dn-a{margin:0 0 0 42px;color:#15803d;line-height:1.5}.dn-a b{display:inline-block;min-width:16px}
+:root[data-theme=dark] .dn-a{color:#4ade80}
+.dn-o{list-style:none;margin:0 0 0 42px;padding:0}.dn-o li{color:var(--phu);line-height:1.5}
+.dn-o li.d{color:#15803d;font-weight:600}:root[data-theme=dark] .dn-o li.d{color:#4ade80}
+.dn.sai .dn-n{background:#fee2e2;color:#b91c1c}
+@media(max-width:720px){.dn-ds{padding:4px 12px}.dn-a,.dn-o{margin-left:0}}
+@media print{.dau,#thanh,.chuong,.dn-loc,.dn-bia,.loc,.phao-cv,.goi-y,body::before,body::after{display:none!important}
+  body{background:#fff!important}.giay{box-shadow:none!important;background:#fff!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .dn{padding:4px 0;font-size:11px}.dn-a{color:#000}.dn-o li.d{color:#000;text-decoration:underline}}

@@ -194,6 +194,7 @@
       const b = bai();
       if (S.man === "lam" && b && !b.xong) { m.innerHTML = veLam(); veThanh(); }
       else if (S.man === "kq" && b && b.xong) m.innerHTML = veKq();
+      else if (S.man === "dap") m.innerHTML = veDapAn();
       else { S.man = "dau"; m.innerHTML = veDau(); }
     }
     luu();
@@ -524,7 +525,8 @@
       return `<button class="nut" data-bo="${x.id}" aria-pressed="${x.id === S.set}" ${n ? "" : "disabled"}>${esc(x.name)} (${n})</button>`;
     }).join("")}</div>`;
     const dang = b && !b.xong ? `<button type="button" class="nut" data-viec="tiep-tuc">Tiếp tục bài đang làm (${daLam(b)}/${b.ds.length})</button>` : "";
-    const cu = b && b.xong ? `<button type="button" class="nut" data-viec="xem-kq">Xem kết quả lần trước</button>` : "";
+    const cu = (b && b.xong ? `<button type="button" class="nut" data-viec="xem-kq">Xem kết quả lần trước</button>` : "")
+      + `<button type="button" class="nut nut-dap" data-viec="xem-dap">Xem nhanh đáp án</button>`;
     return `${hangChuong()}${laTH() ? "" : bo}
       <div class="mo-dau">
         <div class="bia" data-set="${esc(S.set)}"><span class="ten-bo">${laTH() ? "Đề trộn từ cả 8 chương · không lặp câu trùng giữa hai bộ đề" : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</span>
@@ -599,6 +601,30 @@
     const phut = S.chon.phut[K()] || ds.length;
     S.bai[K()] = { kieu, ds, tron: t, tl: {}, co: {}, i: 0, xong: false, conLai: kieu === "thi" ? phut * 60 : null, het: kieu === "thi" ? Date.now() + phut * 60000 : null };
     S.man = "lam"; tam = new Set(); anhMo = null; tienCu = 0; AM("mo"); ve(); scrollTo(0, 0);
+  }
+
+  /* ---------------- TRẮC NGHIỆM: xem nhanh đáp án (ôn lướt trước giờ thi) ---------------- */
+  function veDapAn() {
+    const c = chap(), qs = QS(), m = trangThaiCau();
+    let ds = qs.map((q, i) => i).filter((i) => qs[i].ans && qs[i].ans.length || qs[i].open || qs[i].memo);
+    const soSai = ds.filter((i) => m[i] === 0).length;
+    if (S.dapSai) ds = ds.filter((i) => m[i] === 0);
+    const dong = (i) => {
+      const q = qs[i], dung = new Set(q.ans || []);
+      const dap = q.open || q.memo ? `<p class="dn-a">${esc(q.note || "")}</p>`
+        : S.dapDu ? `<ul class="dn-o">${q.opts.map((o) => `<li class="${dung.has(o[0]) ? "d" : ""}"><b>${esc(o[0] === "Đ" ? "Đúng" : o[0] === "S" ? "Sai" : o[0])}</b> ${esc(o[1] || "")}</li>`).join("")}</ul>`
+        : `<p class="dn-a">${q.ans.map((k) => { const o = q.opts.find((x) => x[0] === k); return `<b>${esc(k === "Đ" ? "Đúng" : k === "S" ? "Sai" : k)}</b> ${esc(o && !q.tf ? o[1] : "")}`; }).join("<br>")}</p>`;
+      const nhan = [q.ch ? "Ch." + q.ch : "", m[i] === 0 ? "bạn từng sai" : "", q.aiAns ? "trợ lý chọn" : "", (window.GIAI || {})[(q.os || S.set) + "|" + (q.ch || c.id) + "|" + q.idx]?.nghi ? "cần kiểm tra" : ""].filter(Boolean);
+      return `<li class="dn${m[i] === 0 ? " sai" : ""}"><p class="dn-q"><span class="dn-n">${esc(q.n)}</span>${esc(q.q)}${nhan.length ? ` <small>${nhan.map(esc).join(" · ")}</small>` : ""}</p>${dap}</li>`;
+    };
+    return `${hangChuong()}<div class="dap-an">
+      <section class="bia dn-bia"><span class="ten-bo">${laTH() ? "Tổng hợp 8 chương" : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</span><h1>Xem nhanh đáp án</h1>
+        <p>${ds.length} câu, chỉ hiện đáp án đúng để lướt lại lần cuối trước giờ thi.</p></section>
+      <div class="hang dn-loc"><button class="nut" data-viec="chon-lai">Quay lại</button>
+        <button class="nut" data-viec="dap-du" aria-pressed="${!!S.dapDu}">Hiện cả phương án sai</button>
+        <button class="nut" data-viec="dap-sai" aria-pressed="${!!S.dapSai}" ${soSai ? "" : "disabled"}>Chỉ câu tôi từng sai (${soSai})</button>
+        <button class="nut" data-viec="in-dap">In / lưu PDF</button></div>
+      ${ds.length ? `<ol class="dn-ds giay">${ds.map(dong).join("")}</ol>` : `<p class="giay trong">Không có câu nào.</p>`}</div>`;
   }
 
   /* ---------------- TRẮC NGHIỆM: làm bài ---------------- */
@@ -866,6 +892,10 @@
       case "ve-meo": S.tab = "ly"; S.view = "meo"; ve(); scrollTo(0, 0); break;
       case "tiep-tuc": S.man = "lam"; ve(); break;
       case "xem-kq": S.man = "kq"; locKq = "het"; ve(); break;
+      case "xem-dap": S.man = "dap"; ve(); scrollTo(0, 0); break;
+      case "dap-du": S.dapDu = !S.dapDu; veLai(); break;
+      case "in-dap": print(); break;
+      case "dap-sai": S.dapSai = !S.dapSai; veLai(); break;
       case "truoc": toiCau(bai().i - 1); break;
       case "tiep": toiCau(bai().i + 1); break;
       case "mo-bang": { const m = $("#bang-nho"); $(".bang", m).innerHTML = veBang(bai()); m.showModal(); break; }
