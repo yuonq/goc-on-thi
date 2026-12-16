@@ -193,3 +193,7 @@ button.o:hover:not(:disabled){transform:translateY(-2px);border-color:color-mix(
 @media(min-width:721px){.nhiet,.nhiet-thang{grid-template-columns:repeat(18,minmax(14px,24px))}.nhiet-thu{grid-template-rows:repeat(7,minmax(14px,24px))}}
 .tq{grid-template-columns:minmax(0,1fr)}.tq>*{min-width:0}
 @media(max-width:720px){.bd-truc{font-size:20px}}
+.dem-nguoc{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.dn-so{font:800 2.2rem/1 "Baloo 2",sans-serif;color:#fde68a;-webkit-text-stroke:.1em #b45309;paint-order:stroke fill;text-shadow:.05em .08em 0 #451a03}
+.dem-nguoc>span:nth-child(2){font-weight:700}.dem-nguoc small{display:block;font-weight:400;opacity:.92}
+.dn-doi{margin-left:auto;font-size:.8rem;display:grid;gap:2px;opacity:.9}.dn-doi input{font:inherit;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);color:#fff;padding:3px 6px}

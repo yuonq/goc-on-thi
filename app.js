@@ -235,7 +235,7 @@
         <span class="tq-so">${x.pt === null ? "–" : x.pt + "%"}<small>${x.lam}/${x.tong} câu</small></span></button>`).join("");
     return `<div class="tq">
       <section class="bia tq-bia"><div><span class="ten-bo">Góc Ôn Thi · Môn đang học</span><h1>Tài chính – Tiền tệ</h1>
-        <p>${chuoi ? `🔥 Bạn đã học <b>${chuoi} ngày liên tục</b>. Giữ chuỗi nhé!` : "Hôm nay chưa học. Làm vài câu để bắt đầu chuỗi ngày học."}</p></div>
+        <p>${chuoi ? `🔥 Bạn đã học <b>${chuoi} ngày liên tục</b>. Giữ chuỗi nhé!` : "Hôm nay chưa học. Làm vài câu để bắt đầu chuỗi ngày học."}</p>${veDemNguoc()}</div>
         <div class="tq-goi"><span>Nên ôn tiếp</span><b>Chương ${esc(yeu.c.id)}</b><small>${yeu.pt === null ? "chưa làm câu nào" : "đúng " + yeu.pt + "%"}</small>
         <button class="nut dam" data-on-ngay="${yeu.i}">Ôn ngay</button></div></section>
       <div class="tim-o giay"><label for="tim" class="an">Tìm kiếm</label>${IC.tim}
@@ -252,6 +252,18 @@
         <button class="tq-mon-o dang" data-tab="ly"><b>Tài chính – Tiền tệ</b><span>${D.chapters.length} chương · ${tong} câu · ${D.cards.length} thẻ</span></button>
         <div class="tq-mon-o them"><b>+ Môn mới</b><span>Gửi file đề cương / trắc nghiệm của môn khác để thêm vào đây.</span></div></div></section></div>`;
   }
+  function veDemNguoc() { // đếm ngược tới ngày thi (S.ngayThi, mặc định 19/12/2026)
+    const nt = S.ngayThi || "2026-12-19", [y, m, d] = nt.split("-").map(Number);
+    const hom = new Date(); hom.setHours(0, 0, 0, 0);
+    const con = Math.round((new Date(y, m - 1, d) - hom) / 86400000);
+    if (con < 0) return "";
+    const tong = tk_tongChua();
+    const loi = con === 0 ? "Hôm nay thi. Bình tĩnh, đọc kỹ đề!" : con === 1 ? "Mai thi. Ôn câu sai và trọng tâm, ngủ sớm." :
+      `Mỗi ngày nên làm khoảng <b>${Math.ceil(tong / con)}</b> câu để kịp lượt hết đề cương.`;
+    return `<div class="dem-nguoc"><span class="dn-so">${con === 0 ? "Hôm nay" : con}</span><span>${con === 0 ? "" : "ngày nữa thi"} · ${d}/${m}<small>${loi}</small></span>
+      <label class="dn-doi">Đổi ngày<input type="date" id="ngay-thi" value="${nt}"></label></div>`;
+  }
+  const tk_tongChua = () => D.chapters.reduce((a, c) => { const x = thongKeChuong(c); return a + Math.max(0, x.tong - x.lam); }, 0);
   let tuTim = "";
   const boDau = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
   function veTim(tu) {
@@ -794,6 +806,7 @@
   document.addEventListener("pointerout", (e) => { const el = e.target.closest && e.target.closest("[data-goi]"); if (el && !el.contains(e.relatedTarget)) goiY.classList.remove("hien"); });
   document.addEventListener("focusin", (e) => { const el = e.target.closest && e.target.closest("[data-goi]"); if (el) { const r = el.getBoundingClientRect(); hienGoi(el, r.left + r.width / 2, r.top); } else goiY.classList.remove("hien"); });
   addEventListener("scroll", () => goiY.classList.remove("hien"), { passive: true });
+  document.addEventListener("change", (e) => { if (e.target.id === "ngay-thi" && e.target.value) { S.ngayThi = e.target.value; ve(); } });
   document.addEventListener("input", (e) => {
     if (e.target.id !== "tim") return;
     tuTim = e.target.value; clearTimeout(veTim.h);
