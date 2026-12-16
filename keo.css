@@ -26,3 +26,9 @@
 .tq-khoi h2,.chon h2,.tt-khoi h2,.bang-so h3,main>h2,.kq~h2,.giay>h2{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.45rem;letter-spacing:-.005em;line-height:1.2;
   color:#3730a3;text-shadow:0 .07em 0 rgba(79,70,229,.22)}
 :root[data-theme=dark] :is(.tq-khoi h2,.chon h2,.tt-khoi h2,.bang-so h3,main>h2,.kq~h2,.giay>h2){color:#c7d2fe;text-shadow:0 .07em 0 rgba(0,0,0,.5)}
+/* câu trích dẫn dưới logo */
+.hieu small.trich{display:block;max-width:300px;margin-top:2px;font:italic 500 .74rem/1.35 "Be Vietnam Pro",sans-serif;color:#dbe7ff;opacity:.92;
+  white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;animation:trich-vao .8s .3s both}
+@keyframes trich-vao{from{opacity:0;transform:translateY(4px)}}
+@media(max-width:720px){.hieu small.trich{display:none}}
+@media(prefers-reduced-motion:reduce){.hieu small.trich{animation:none}}
