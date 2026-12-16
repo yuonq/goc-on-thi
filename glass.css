@@ -293,3 +293,17 @@ html,body{overflow-x:clip}
 .tk-ai{display:flex;gap:12px;align-items:center}.tk-ai img{width:44px;height:44px;border-radius:50%}
 .tk-nho{font-size:.85rem;opacity:.8}.hop-tk .hang{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .tk-toast{z-index:70;padding:12px 18px;font-weight:600}
+/* ===== Biểu tượng kẹo (icons.js) ===== */
+svg.ic{overflow:visible;filter:drop-shadow(0 2px 3px rgba(30,27,75,.18))}
+.dau .nut svg.ic,#nut-tk svg.ic{width:24px;height:24px}
+.nut:hover svg.ic{transform:rotate(-6deg) scale(1.08);transition:transform .2s}
+.tt-khoi h2 svg.ic,.tt-chung summary svg.ic{width:28px;height:28px;vertical-align:-6px;margin-right:4px}
+.tq-bia p svg.ic{width:22px;height:22px;vertical-align:-5px}
+.tt-ok svg.ic{width:18px;height:18px;opacity:0;filter:none}.nam .tt-ok svg.ic{opacity:1}
+.ic-huy{overflow:visible}
+.ic-huy path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ic-huy .b0{stroke:#1e1b4b;stroke-width:4.4;transform:translate(.8px,1.1px)}
+.ic-huy .b1{stroke:#1e1b4b;stroke-width:3.6}
+.ic-huy .b2{stroke:#fff;stroke-width:1.7}
+.huy:not(.mo) .ic-huy .b0,.huy:not(.mo) .ic-huy .b1{stroke:#64748b}
+.huy:not(.mo) .ic-huy .b2{stroke:#e2e8f0}

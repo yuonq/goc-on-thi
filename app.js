@@ -6,23 +6,7 @@
   const CHU = "ABCDEFGH";
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const IC = {
-    trang: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
-    toi: '<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
-    co: '<svg viewBox="0 0 24 24"><path d="M4 22V4h12l-2 4 2 4H4"/></svg>',
-    gio: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-    luoi: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
-    dung: '<svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>',
-    sai: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    loa: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
-    cam: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
-    anh: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 5 5 3-3 5 5"/></svg>',
-    trung: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
-    ai: '<svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>',
-    canh: '<svg viewBox="0 0 24 24"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg>',
-    tim: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
-    nha: '<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
-  };
+  const IC = window.IC, IC_HUY = window.IC_HUY; // bộ biểu tượng kẹo: icons.js
 
   /* ---------------- âm thanh (Web Audio, tự tổng hợp, không cần file) ---------------- */
   const AM = (() => {
@@ -277,7 +261,7 @@
         <span class="tq-so">${x.pt === null ? "–" : x.pt + "%"}<small>${x.lam}/${x.tong} câu</small></span></button>`).join("");
     return `<div class="tq">
       <section class="bia tq-bia"><div><span class="ten-bo">Góc Ôn Thi · Môn đang học</span><h1>Tài chính – Tiền tệ</h1>
-        <p>${chuoi ? `🔥 Bạn đã học <b>${chuoi} ngày liên tục</b>. Giữ chuỗi nhé!` : "Hôm nay chưa học. Làm vài câu để bắt đầu chuỗi ngày học."}</p>${veDemNguoc()}</div>
+        <p>${chuoi ? `${IC.lua} Bạn đã học <b>${chuoi} ngày liên tục</b>. Giữ chuỗi nhé!` : "Hôm nay chưa học. Làm vài câu để bắt đầu chuỗi ngày học."}</p>${veDemNguoc()}</div>
         <div class="tq-goi"><span>Nên ôn tiếp</span><b>Chương ${esc(yeu.c.id)}</b><small>${yeu.pt === null ? "chưa làm câu nào" : "đúng " + yeu.pt + "%"}</small>
         <button class="nut dam" data-on-ngay="${yeu.i}">Ôn ngay</button></div></section>
       <div class="tim-o giay"><label for="tim" class="an">Tìm kiếm</label>${IC.tim}
@@ -366,7 +350,7 @@
   }
   function thongBaoHuy(h) {
     const t = document.createElement("div"); t.className = "huy-bao"; t.setAttribute("role", "status");
-    t.innerHTML = `<span class="huy-o" style="--h:${h.mau}"><svg viewBox="0 0 24 24"><path d="${h.hinh}"/></svg></span><span><b>Mở khóa huy hiệu: ${esc(h.ten)}</b><small>${esc(h.mo)}</small></span>`;
+    t.innerHTML = `<span class="huy-o" style="--h:${h.mau}">${IC_HUY(h.hinh)}</span><span><b>Mở khóa huy hiệu: ${esc(h.ten)}</b><small>${esc(h.mo)}</small></span>`;
     document.body.appendChild(t); AM("thuoc");
     const r = t.getBoundingClientRect(); phaoGiay(r.left + 40, r.top + r.height / 2, 30, 1.6);
     setTimeout(() => t.classList.add("di"), 3200); setTimeout(() => t.remove(), 3800);
@@ -376,7 +360,7 @@
     return `<section class="giay tq-khoi"><h2>Huy hiệu</h2><p class="nho">Đã mở ${co}/${HUY.length}. Rê chuột hoặc chạm vào huy hiệu để xem điều kiện.</p><div class="huy-luoi">${HUY.map((h) => {
       const [a, b] = h.tien(), mo = !!(S.huy || {})[h.id];
       return `<div class="huy${mo ? " mo" : ""}" tabindex="0" style="--h:${h.mau}" data-goi="${esc(h.ten)}: ${esc(h.mo)}${mo ? " · đạt " + esc(S.huy[h.id].split("-").reverse().join("/")) : ` · ${a}/${b}`}">
-        <span class="huy-o"><svg viewBox="0 0 24 24"><path d="${h.hinh}"/></svg></span><b>${esc(h.ten)}</b>
+        <span class="huy-o">${IC_HUY(h.hinh)}</span><b>${esc(h.ten)}</b>
         ${mo ? `<small>Đã đạt</small>` : `<span class="huy-tien"><i style="--p:${Math.min(1, a / b)}"></i></span><small>${a}/${b}</small>`}</div>`;
     }).join("")}</div></section>`;
   }
@@ -461,7 +445,7 @@
     if (!M) return `<p class="giay trong">Chưa có nội dung trọng tâm cho chương này.</p>`;
     const nam = new Set(S.nam[c.id] || []), n = M.diem.length;
     const diem = M.diem.map(([t, g], i) => `<li class="${nam.has(i) ? "nam" : ""}"><button class="tt-y" data-nam="${i}" aria-pressed="${nam.has(i)}">
-        <span class="tt-so">${i + 1}</span><span><b class="tt-t">${esc(t)}</b><span class="tt-g">${dam(g)}</span></span><i class="tt-ok" aria-hidden="true">✓</i></button></li>`).join("");
+        <span class="tt-so">${i + 1}</span><span><b class="tt-t">${esc(t)}</b><span class="tt-g">${dam(g)}</span></span><i class="tt-ok" aria-hidden="true">${IC.dung}</i></button></li>`).join("");
     const meo = M.meo.map(([t, g], i) => `<div class="meo-o" style="--m:var(--m${i % 8})"><p class="meo-t">${esc(t)}</p><p>${dam(g)}</p></div>`).join("");
     const bay = M.bay.map((t) => `<li>${dam(t)}</li>`).join("");
     const so = (M.so || []).map((b) => `<div class="bang-so"><h3>${esc(b.ten)}</h3><div class="cuon"><table>
@@ -471,12 +455,12 @@
     return `<div class="tt">
       <section class="bia tt-bia"><div><span class="ten-bo">Chương ${esc(c.id)} · Trọng tâm</span><h2>${esc(tenC(c))}</h2><p>${esc(M.tom)}</p></div>
         <div class="tt-tien" style="--p:${n ? nam.size / n : 0}"><b>${nam.size}/${n}</b><span>ý đã nắm</span><i style="--p:${n ? nam.size / n : 0}"></i></div></section>
-      <section class="giay tt-khoi"><h2>⭐ Điểm quan trọng nhất cần nhớ</h2><p class="nho" style="margin:0 0 12px">Bấm vào một ý khi bạn đã tự nhắc lại được nó mà không cần nhìn.</p><ol class="tt-ds">${diem}</ol></section>
-      <section class="giay tt-khoi"><h2>🧠 Mẹo ghi nhớ</h2><div class="meo-luoi">${meo}</div></section>
-      ${so ? `<section class="giay tt-khoi"><h2>⚖️ Bảng so sánh dễ nhầm</h2>${so}</section>` : ""}
-      <section class="giay tt-khoi tt-bay"><h2>⚠️ Bẫy hay gặp khi làm trắc nghiệm</h2><ul>${bay}</ul></section>
+      <section class="giay tt-khoi"><h2>${IC.sao} Điểm quan trọng nhất cần nhớ</h2><p class="nho" style="margin:0 0 12px">Bấm vào một ý khi bạn đã tự nhắc lại được nó mà không cần nhìn.</p><ol class="tt-ds">${diem}</ol></section>
+      <section class="giay tt-khoi"><h2>${IC.den} Mẹo ghi nhớ</h2><div class="meo-luoi">${meo}</div></section>
+      ${so ? `<section class="giay tt-khoi"><h2>${IC.can} Bảng so sánh dễ nhầm</h2>${so}</section>` : ""}
+      <section class="giay tt-khoi tt-bay"><h2>${IC.canh} Bẫy hay gặp khi làm trắc nghiệm</h2><ul>${bay}</ul></section>
       <div class="hang tt-di"><button class="nut dam" data-viec="sang-tn">Luyện trắc nghiệm chương ${esc(c.id)}</button><button class="nut" data-view="sodo">Xem sơ đồ tư duy</button></div>
-      <details class="giay tt-khoi tt-chung"><summary>📚 Cách học hiệu quả (áp dụng cho mọi chương)</summary><ol>${chung}</ol></details>
+      <details class="giay tt-khoi tt-chung"><summary>${IC.sach} Cách học hiệu quả (áp dụng cho mọi chương)</summary><ol>${chung}</ol></details>
     </div>`;
   }
   function lamSach(items) { // bỏ ký hiệu đầu dòng do OCR đọc ra ("0 ", "o "), tách các ý bị dính
