@@ -117,7 +117,9 @@
   S = Object.assign(moi(), S);
   if (S.chap !== -1 && !D.chapters[S.chap]) S.chap = 0;
   if (!SETS.some((x) => x.id === S.set)) S.set = "main";
-  const luu = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} };
+  const luu = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} if (window.__dongBo) window.__dongBo(); };
+  // cầu nối cho dongbo.js (đồng bộ tài khoản): đọc / thay toàn bộ trạng thái
+  window.TCTT = { lay: () => S, dat: (x) => { S = Object.assign(moi(), x); luu(); ve(); }, moi };
 
   function chuyenDuLieuCu() { // tiến độ của giao diện cũ
     try {

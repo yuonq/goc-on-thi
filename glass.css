@@ -282,3 +282,14 @@ html,body{overflow-x:clip}
 :root[data-theme=dark] .dn-o li.d{color:#bbf7d0;border-color:rgba(74,222,128,.5)}
 :root[data-theme=dark] .dn-o li.d::after{color:#4ade80}
 @media print{.dn-o li.d{background:none;border:1px solid #000;box-shadow:none;color:#000}.dn-o li.d b{background:#000}}
+/* ===== Tài khoản / đồng bộ ===== */
+#nut-tk{position:relative}
+#nut-tk .tk-anh{position:absolute;inset:3px;border-radius:50%;background:center/cover no-repeat;display:none}
+#nut-tk.co-tk .tk-anh[style*="url"]{display:block}
+#nut-tk.co-tk::after{content:"";position:absolute;right:3px;bottom:3px;width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2px #1e3a8a}
+.hop-tk{max-width:420px;width:calc(100% - 32px);padding:22px 24px;border-radius:18px;color:inherit}
+.hop-tk::backdrop{background:rgba(15,23,42,.5);backdrop-filter:blur(4px)}
+.hop-tk h2{margin:0 0 10px}.hop-tk p{line-height:1.55;margin:0 0 12px}
+.tk-ai{display:flex;gap:12px;align-items:center}.tk-ai img{width:44px;height:44px;border-radius:50%}
+.tk-nho{font-size:.85rem;opacity:.8}.hop-tk .hang{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tk-toast{z-index:70;padding:12px 18px;font-weight:600}
