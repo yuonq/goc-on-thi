@@ -240,3 +240,6 @@ button.o:hover:not(:disabled){transform:translateY(-2px);border-color:color-mix(
 .kq-ch-luoi div{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:var(--kinh-dam);border:1px solid var(--kinh-vien)}
 .kq-ch-luoi span{color:var(--phu);font-size:.85rem;font-variant-numeric:tabular-nums}
 .kq-ch-luoi i{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--bd) calc(var(--p)*100%),var(--n0) 0)}
+/* hiệu ứng trượt câu (translateX) không được làm trang rộng ra: trên điện thoại trang sẽ thu nhỏ rồi bật lại (giật) */
+html,body{overflow-x:clip}
+.phao-cv{width:100%;height:100%}
