@@ -90,7 +90,7 @@
 
   /* ---------------- trạng thái (tự lưu) ---------------- */
   const LS = "tctt2";
-  const moi = () => ({ tab: "tq", ngay: [], chap: 0, set: "main", view: "trang", man: "dau", bai: {}, dong: {}, nam: {},
+  const moi = () => ({ tab: "tq", ngay: [], dem: {}, lichSu: [], huy: {}, chap: 0, set: "main", view: "trang", man: "dau", bai: {}, dong: {}, nam: {},
     chon: { kieu: "luyen", xaoCau: false, xaoDap: false, phut: {} },
     the: { thuoc: [], tron: false, chua: false, i: 0 } });
   let S = null;
@@ -245,6 +245,7 @@
         ${o(lam, "câu đã làm", `${tong} câu chấm điểm`)}${o(lam ? Math.round((dung / lam) * 100) + "%" : "–", "tỉ lệ đúng", `${dung} câu đúng`)}
         ${o(chuoi, "ngày liên tục", `${(S.ngay || []).length} ngày đã học`)}${o(`${S.the.thuoc.length}/${D.cards.length}`, "thẻ đã thuộc", "tab Ôn thi")}
         ${o(`${namTong}/${meoTong}`, "ý trọng tâm đã nắm", "Lý thuyết › Trọng tâm")}</div>
+      ${veNhiet()}<div class="tq-hai">${veDiem()}${veHuy()}</div>
       <section class="giay tq-khoi"><h2>Kết quả theo chương</h2><p class="nho">Thanh đậm: tỉ lệ đúng. Thanh nhạt: phần đã làm. Tính cả hai bộ đề. Bấm một chương để luyện.</p>
         <div class="tq-ds">${cot}</div></section>
       <section class="giay tq-khoi"><h2>Các môn</h2><div class="tq-mon">
@@ -277,6 +278,93 @@
     return `<section class="giay tim-kq"><p class="nho">${kq.length} kết quả · ${Object.entries(dem).map(([a, b]) => a + " " + b).join(" · ")}${kq.length > 80 ? " · hiện 80 đầu tiên" : ""}</p><ol>
       ${kq.slice(0, 80).map((x) => `<li><span class="tim-loai">${x.loai}</span><span class="tim-nguon">${esc(x.nguon)}</span><p>${x.t}</p>${x.phu ? `<p class="tim-da">${x.phu}</p>` : ""}
         ${x.tab === "on" ? `<button class="nut nho-nut" data-tab="on">Mở Ôn thi</button>` : x.view ? `<button class="nut nho-nut" data-di-ly="${x.ci}" data-di-view="${x.view}">Mở chương</button>` : `<button class="nut nho-nut" data-on-chuong="${x.ci}" data-on-bo="${x.set}">Luyện chương này</button>`}</li>`).join("")}</ol></section>`;
+  }
+
+  /* ---------------- HOẠT ĐỘNG, LỊCH SỬ ĐIỂM, HUY HIỆU ---------------- */
+  function hoatDong(n = 1) { // ghi nhận một thao tác học (trả lời, lật thẻ đã thuộc, nắm ý...)
+    const d = homNay(); S.dem = S.dem || {}; S.dem[d] = (S.dem[d] || 0) + n;
+    if (!(S.ngay || []).includes(d)) S.ngay = (S.ngay || []).concat(d).slice(-400);
+    kiemHuyHieu();
+  }
+  function ghiLuot(b) { // lưu điểm một lượt đã nộp
+    const d = demDiem(b); if (!d.cham) return;
+    S.lichSu = (S.lichSu || []).concat({ t: Date.now(), c: chap().id, s: S.set, k: b.kieu, dung: d.dung, n: d.cham, d: Math.round((d.dung / d.cham) * 100) / 10 }).slice(-200);
+    kiemHuyHieu();
+  }
+  const tongLam = () => D.chapters.reduce((a, c) => a + thongKeChuong(c).lam, 0);
+  const HUY = [
+    { id: "dau", ten: "Khởi động", mo: "Làm câu đầu tiên", hinh: "M12 3l2.5 6 6.5.5-5 4.3 1.6 6.2L12 16.6 6.4 20l1.6-6.2-5-4.3 6.5-.5z", mau: "#2563eb", tien: () => [Math.min(tongLam(), 1), 1] },
+    { id: "c100", ten: "Chăm chỉ", mo: "Làm 100 câu", hinh: "M4 20V10M10 20V4M16 20v-8M22 20H2", mau: "#0891b2", tien: () => [Math.min(tongLam(), 100), 100] },
+    { id: "c500", ten: "Bền bỉ", mo: "Làm 500 câu", hinh: "M12 2l3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z", mau: "#7c3aed", tien: () => [Math.min(tongLam(), 500), 500] },
+    { id: "n3", ten: "Lửa nhỏ", mo: "Học 3 ngày liên tục", hinh: "M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z", mau: "#ea580c", tien: () => [Math.min(chuoiNgay(), 3), 3] },
+    { id: "n7", ten: "Lửa bền", mo: "Học 7 ngày liên tục", hinh: "M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7zM12 22c-2 0-3-1.5-3-3.5S11 15 12 13c1 2 3 3.5 3 5.5S14 22 12 22z", mau: "#dc2626", tien: () => [Math.min(chuoiNgay(), 7), 7] },
+    { id: "tron", ten: "Phủ sóng", mo: "Làm câu ở đủ 8 chương", hinh: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10z", mau: "#0d9488", tien: () => [D.chapters.filter((c) => thongKeChuong(c).lam).length, D.chapters.length] },
+    { id: "d10", ten: "Điểm 10", mo: "Đạt 10 điểm một lượt (từ 10 câu)", hinh: "M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6", mau: "#ca8a04", tien: () => [(S.lichSu || []).some((x) => x.d === 10 && x.n >= 10) ? 1 : 0, 1] },
+    { id: "thi8", ten: "Sẵn sàng thi", mo: "Thi thử đạt từ 8 điểm", hinh: "M9 12l2 2 4-4M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z", mau: "#16a34a", tien: () => [(S.lichSu || []).some((x) => x.k === "thi" && x.d >= 8) ? 1 : 0, 1] },
+    { id: "the50", ten: "Trí nhớ tốt", mo: "Thuộc 50 thẻ ôn thi", hinh: "M4 6h12v14H4zM8 2h12v14", mau: "#db2777", tien: () => [Math.min(S.the.thuoc.length, 50), 50] },
+    { id: "nam", ten: "Nắm chắc", mo: "Nắm hết ý trọng tâm một chương", hinh: "M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2zM9 21h6", mau: "#4f46e5",
+      tien: () => { const M = window.MEO ? window.MEO.chuong : {}; const tot = Math.max(0, ...D.chapters.map((c) => M[c.id] ? (S.nam[c.id] || []).length / M[c.id].diem.length : 0)); return [Math.round(tot * 100), 100]; } },
+  ];
+  function kiemHuyHieu() {
+    S.huy = S.huy || {}; const moi = [];
+    for (const h of HUY) { const [a, b] = h.tien(); if (a >= b && !S.huy[h.id]) { S.huy[h.id] = homNay(); moi.push(h); } }
+    if (moi.length) setTimeout(() => moi.forEach((h, i) => setTimeout(() => thongBaoHuy(h), i * 1400)), 400);
+  }
+  function thongBaoHuy(h) {
+    const t = document.createElement("div"); t.className = "huy-bao"; t.setAttribute("role", "status");
+    t.innerHTML = `<span class="huy-o" style="--h:${h.mau}"><svg viewBox="0 0 24 24"><path d="${h.hinh}"/></svg></span><span><b>Mở khóa huy hiệu: ${esc(h.ten)}</b><small>${esc(h.mo)}</small></span>`;
+    document.body.appendChild(t); AM("thuoc");
+    const r = t.getBoundingClientRect(); phaoGiay(r.left + 40, r.top + r.height / 2, 30, 1.6);
+    setTimeout(() => t.classList.add("di"), 3200); setTimeout(() => t.remove(), 3800);
+  }
+  function veHuy() {
+    const co = HUY.filter((h) => (S.huy || {})[h.id]).length;
+    return `<section class="giay tq-khoi"><h2>Huy hiệu</h2><p class="nho">Đã mở ${co}/${HUY.length}. Rê chuột hoặc chạm vào huy hiệu để xem điều kiện.</p><div class="huy-luoi">${HUY.map((h) => {
+      const [a, b] = h.tien(), mo = !!(S.huy || {})[h.id];
+      return `<div class="huy${mo ? " mo" : ""}" tabindex="0" style="--h:${h.mau}" data-goi="${esc(h.ten)}: ${esc(h.mo)}${mo ? " · đạt " + esc(S.huy[h.id].split("-").reverse().join("/")) : ` · ${a}/${b}`}">
+        <span class="huy-o"><svg viewBox="0 0 24 24"><path d="${h.hinh}"/></svg></span><b>${esc(h.ten)}</b>
+        ${mo ? `<small>Đã đạt</small>` : `<span class="huy-tien"><i style="--p:${Math.min(1, a / b)}"></i></span><small>${a}/${b}</small>`}</div>`;
+    }).join("")}</div></section>`;
+  }
+  function veNhiet() { // lịch các ngày học (18 tuần gần nhất), đậm = nhiều thao tác
+    const dem = S.dem || {}, ngay = new Set(S.ngay || []), TUAN = 18;
+    const k = (x) => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+    const hom = new Date(); hom.setHours(0, 0, 0, 0);
+    const dau = new Date(hom); dau.setDate(dau.getDate() - ((hom.getDay() + 6) % 7) - (TUAN - 1) * 7); // thứ Hai đầu tiên
+    const muc = (n) => (n === 0 ? 0 : n < 10 ? 1 : n < 25 ? 2 : n < 50 ? 3 : 4);
+    let o = "", thang = "", tong = 0, soNgay = 0;
+    for (let w = 0; w < TUAN; w++) {
+      const d0 = new Date(dau); d0.setDate(d0.getDate() + w * 7);
+      if (d0.getDate() <= 7) thang += `<span style="grid-column:${w + 1}">Th${d0.getMonth() + 1}</span>`;
+      for (let r = 0; r < 7; r++) {
+        const d = new Date(d0); d.setDate(d.getDate() + r); if (d > hom) continue;
+        const kk = k(d), n = dem[kk] || (ngay.has(kk) ? 1 : 0); tong += n; if (n) soNgay++;
+        o += `<i class="m${muc(n)}" style="grid-column:${w + 1};grid-row:${r + 1}" tabindex="-1" data-goi="${d.getDate()}/${d.getMonth() + 1}: ${n ? n + " thao tác" : "chưa học"}"></i>`;
+      }
+    }
+    return `<section class="giay tq-khoi"><h2>Lịch học</h2><p class="nho">${soNgay} ngày có học trong 18 tuần qua · ${tong} thao tác (trả lời câu, thuộc thẻ, nắm ý).</p>
+      <div class="nhiet-khung"><div class="nhiet-thu"><span style="grid-row:1">T2</span><span style="grid-row:3">T4</span><span style="grid-row:5">T6</span><span style="grid-row:7">CN</span></div>
+      <div><div class="nhiet-thang">${thang}</div><div class="nhiet" role="img" aria-label="Lịch học 18 tuần: ${soNgay} ngày có học">${o}</div></div></div>
+      <div class="nhiet-cg"><span>Ít</span><i class="m0"></i><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="m4"></i><span>Nhiều</span></div></section>`;
+  }
+  function veDiem() { // biểu đồ điểm các lượt gần đây (một chuỗi, trục 0–10)
+    const L = (S.lichSu || []).slice(-20);
+    if (!L.length) return `<section class="giay tq-khoi"><h2>Điểm các lượt gần đây</h2><p class="trong" style="margin-top:10px">Hoàn thành một lượt luyện tập hoặc thi thử (bấm "Kết thúc" / "Nộp bài") để thấy biểu đồ điểm.</p></section>`;
+    const W = 640, H = 220, l = 34, r = 14, t = 14, bt = 30, pw = W - l - r, ph = H - t - bt;
+    const x = (i) => l + (L.length === 1 ? pw / 2 : (i * pw) / (L.length - 1)), y = (v) => t + ph - (v / 10) * ph;
+    const luoi = [0, 5, 10].map((v) => `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" class="bd-luoi"/><text x="${l - 8}" y="${y(v) + 4}" class="bd-truc" text-anchor="end">${v}</text>`).join("");
+    const duong = L.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.d).toFixed(1)}`).join(" ");
+    const ngayS = (p) => { const d = new Date(p.t); return d.getDate() + "/" + (d.getMonth() + 1); };
+    const diem = L.map((p, i) => `<g class="bd-o" tabindex="0" data-goi="Ch.${esc(p.c)} · ${p.k === "thi" ? "Thi thử" : "Luyện tập"} · ${ngayS(p)}: ${String(p.d).replace(".", ",")} điểm (${p.dung}/${p.n} câu)">
+      <rect x="${x(i) - 14}" y="${t}" width="28" height="${ph}" fill="transparent"/><circle cx="${x(i)}" cy="${y(p.d)}" r="5" class="${p.k === "thi" ? "thi" : ""}"/></g>`).join("");
+    const nhan = L.map((p, i) => (i === 0 || i === L.length - 1 || L.length <= 8) ? `<text x="${x(i)}" y="${H - 8}" class="bd-truc" text-anchor="middle">${ngayS(p)}</text>` : "").join("");
+    const cuoi = L[L.length - 1], tb = L.reduce((a, p) => a + p.d, 0) / L.length;
+    return `<section class="giay tq-khoi"><h2>Điểm các lượt gần đây</h2>
+      <p class="nho">${L.length} lượt gần nhất · trung bình ${tb.toFixed(1).replace(".", ",")} · lượt mới nhất ${String(cuoi.d).replace(".", ",")} điểm. Chấm tròn đặc: thi thử, rỗng: luyện tập.</p>
+      <svg class="bd" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ điểm ${L.length} lượt gần nhất, trung bình ${tb.toFixed(1)}">${luoi}
+        <path d="${duong} L${x(L.length - 1)} ${y(0)} L${x(0)} ${y(0)}Z" class="bd-nen"/><path d="${duong}" class="bd-duong"/>${diem}${nhan}</svg>
+      <details class="bd-bang"><summary>Xem dạng bảng</summary><table><thead><tr><th>Ngày</th><th>Chương</th><th>Chế độ</th><th>Đúng</th><th>Điểm</th></tr></thead><tbody>
+        ${L.slice().reverse().map((p) => `<tr><td>${ngayS(p)}</td><td>${esc(p.c)}</td><td>${p.k === "thi" ? "Thi thử" : "Luyện tập"}</td><td>${p.dung}/${p.n}</td><td>${String(p.d).replace(".", ",")}</td></tr>`).join("")}</tbody></table></details></section>`;
   }
 
   /* ---------------- LÝ THUYẾT ---------------- */
@@ -517,7 +605,8 @@
         AM("chon");
       }
     } else {
-      b.tl[qi] = key;
+      const moiLam = !b.tl[qi];
+      b.tl[qi] = key; if (moiLam) hoatDong();
       if (b.kieu === "luyen") AM(dungKhong(q, key) ? "dung" : "sai"); else AM("chon");
       if (b.kieu === "luyen") bao(dungKhong(q, key) ? "Chính xác" : "Chưa đúng, đáp án " + q.ans.map((k) => chuHien(q, b, qi, k)).join(", "));
     }
@@ -525,7 +614,7 @@
   }
   function kiemNhieu(qi) { // chấm câu nhiều đáp án (chế độ luyện tập)
     const b = bai(), q = QS()[qi]; if (!tam.size) return;
-    b.tl[qi] = [...tam].sort().join(","); tam = new Set();
+    b.tl[qi] = [...tam].sort().join(","); tam = new Set(); hoatDong();
     AM(dungKhong(q, b.tl[qi]) ? "dung" : "sai"); vuaChon = +qi; veLai();
   }
   function veLai() { const y = scrollY; ve(); scrollTo(0, y); }
@@ -546,6 +635,7 @@
   }
 
   function ketThuc(b) {
+    ghiLuot(b);
     const d = demDiem(b), diem = d.cham ? Math.round((d.dung / d.cham) * 100) / 10 : 0;
     soDem = diem; ve(); scrollTo(0, 0); AM("ketQua", diem);
   }
@@ -601,7 +691,7 @@
   function danhDauThe(co) {
     if (!theThuTu.length) return;
     const n = D.cards[theThuTu[S.the.i]].n, s = new Set(S.the.thuoc);
-    co ? s.add(n) : s.delete(n); S.the.thuoc = [...s];
+    co ? s.add(n) : s.delete(n); S.the.thuoc = [...s]; if (co) hoatDong();
     AM(co ? "thuoc" : "chua");
     if (co && !itDong()) { const r = $(".lat").getBoundingClientRect(); phaoGiay(r.left + r.width / 2, r.top + r.height / 2, 18); }
     if (S.the.i < theThuTu.length - 1) { S.the.i++; huong = 1; }
@@ -637,7 +727,7 @@
       t.setAttribute("aria-expanded", !S.dong[k]); const ul = t.nextElementSibling; if (ul) ul.hidden = !!S.dong[k]; AM(S.dong[k] ? "dong" : "mo"); luu(); veDay(); return; }
     if (d.nam) { const id = chap().id, s = new Set(S.nam[id] || []), i = +d.nam;
       if (s.has(i)) { s.delete(i); AM("chua"); } else { s.add(i); AM("thuoc"); const r = t.getBoundingClientRect(); phaoGiay(r.right - 30, r.top + r.height / 2, 10); }
-      S.nam[id] = [...s]; veLai(); return; }
+      S.nam[id] = [...s]; if (s.has(i)) hoatDong(); veLai(); return; }
     if (d.anh) { anhMo = anhMo === +d.anh ? null : +d.anh; veLai(); return; }
     switch (d.viec) {
       case "ve-dau": S.tab = "tq"; ve(); scrollTo(0, 0); break;
@@ -655,7 +745,7 @@
       case "mo-bang": { const m = $("#bang-nho"); $(".bang", m).innerHTML = veBang(bai()); m.showModal(); break; }
       case "nop": nop(); break;
       case "kiem": kiemNhieu(+d.q); break;
-      case "doc": bai().tl[d.q] = "R"; AM("lat"); vuaChon = +d.q; veLai(); break;
+      case "doc": bai().tl[d.q] = "R"; hoatDong(); AM("lat"); vuaChon = +d.q; veLai(); break;
       case "lam-lai": batDau(); break;
       case "luyen-sai": { const b = bai(), qs = QS(); batDau(b.ds.filter((qi) => chamDuoc(qs[qi]) && b.tl[qi] && !dungKhong(qs[qi], b.tl[qi]))); break; }
       case "chon-lai": S.man = "dau"; ve(); break;
@@ -696,6 +786,14 @@
     const el = e.target.closest && e.target.closest(".bia"); if (!el || el.contains(e.relatedTarget)) return;
     el.classList.remove("nghieng"); ["--rx", "--ry", "--mx", "--my"].forEach((k) => el.style.removeProperty(k));
   });
+  /* gợi ý nổi cho biểu đồ / lịch / huy hiệu (chuột, bàn phím, chạm) */
+  const goiY = document.createElement("div"); goiY.className = "goi-y"; goiY.setAttribute("role", "tooltip"); document.body.appendChild(goiY);
+  function hienGoi(el, x, y) { goiY.textContent = el.dataset.goi; goiY.classList.add("hien");
+    const w = goiY.offsetWidth; goiY.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + "px"; goiY.style.top = Math.max(8, y - goiY.offsetHeight - 14) + "px"; }
+  document.addEventListener("pointerover", (e) => { const el = e.target.closest && e.target.closest("[data-goi]"); if (el) { const r = el.getBoundingClientRect(); hienGoi(el, r.left + r.width / 2, r.top); } });
+  document.addEventListener("pointerout", (e) => { const el = e.target.closest && e.target.closest("[data-goi]"); if (el && !el.contains(e.relatedTarget)) goiY.classList.remove("hien"); });
+  document.addEventListener("focusin", (e) => { const el = e.target.closest && e.target.closest("[data-goi]"); if (el) { const r = el.getBoundingClientRect(); hienGoi(el, r.left + r.width / 2, r.top); } else goiY.classList.remove("hien"); });
+  addEventListener("scroll", () => goiY.classList.remove("hien"), { passive: true });
   document.addEventListener("input", (e) => {
     if (e.target.id !== "tim") return;
     tuTim = e.target.value; clearTimeout(veTim.h);
@@ -731,5 +829,8 @@
   }, 1000);
   addEventListener("pagehide", luu);
 
+  if (!S.huy || !Object.keys(S.huy).length) { // lần đầu có huy hiệu: mở khóa lặng lẽ theo tiến độ sẵn có, không bắn thông báo dồn
+    S.huy = {}; for (const h of HUY) { const [a, b] = h.tien(); if (a >= b) S.huy[h.id] = homNay(); }
+  }
   ve();
 })();
