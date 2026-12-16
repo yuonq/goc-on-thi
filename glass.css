@@ -307,3 +307,6 @@ svg.ic{overflow:visible;filter:drop-shadow(0 2px 3px rgba(30,27,75,.18))}
 .ic-huy .b2{stroke:#fff;stroke-width:1.7}
 .huy:not(.mo) .ic-huy .b0,.huy:not(.mo) .ic-huy .b1{stroke:#64748b}
 .huy:not(.mo) .ic-huy .b2{stroke:#e2e8f0}
+/* chip "Tổng hợp đề leak": tông hồng–tím để tách khỏi "Ôn thi tổng hợp" */
+.chip-tl{background:linear-gradient(135deg,#ec4899,#8b5cf6)!important;box-shadow:0 8px 18px -10px #8b5cf6!important}
+.chip-tl[aria-pressed=true]{outline-color:#f9a8d4}

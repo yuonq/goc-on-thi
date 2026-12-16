@@ -115,7 +115,7 @@
     };
     const doi = (o, m) => { const r = {}; for (const k in o || {}) if (m[k] !== undefined) r[m[k]] = o[k]; return r; };
     for (const k of Object.keys(x.bai || {})) {
-      if (k.startsWith("TH|")) { if (!x.bai[k].xong) delete x.bai[k]; continue; }
+      if (k.startsWith("TH|") || k.startsWith("TL|")) { if (k.startsWith("TH|") && !x.bai[k].xong) delete x.bai[k]; continue; }
       const m = bang(k); if (!m) continue;
       const b = x.bai[k], cu = (b.ds || [])[b.i];
       b.ds = (b.ds || []).map((i) => m[i]).filter((i) => i !== undefined);
@@ -123,7 +123,7 @@
       const moiI = cu !== undefined && m[cu] !== undefined ? b.ds.indexOf(m[cu]) : Math.min(b.i || 0, b.ds.length - 1);
       b.i = Math.max(0, moiI);
     }
-    for (const k of Object.keys(x.kq || {})) { if (k.startsWith("TH|")) continue; const m = bang(k); if (m) x.kq[k] = doi(x.kq[k], m); }
+    for (const k of Object.keys(x.kq || {})) { if (k.startsWith("TH|") || k.startsWith("TL|")) continue; const m = bang(k); if (m) x.kq[k] = doi(x.kq[k], m); }
     x.vIdx = PHIEN_IDX;
     return x;
   }
@@ -148,7 +148,7 @@
 
   /* ---------------- tiện ích dữ liệu ---------------- */
   function quizOf(c, set) {
-    if (c.id === "TH") return c.quiz;
+    if (c.id === "TH" || c.id === "TL") return c.quiz;
     if (set === "main") return c.quiz;
     const x = SETS.find((s) => s.id === set);
     return (x && x.chapters[c.id]) || [];
@@ -165,9 +165,20 @@
     })));
     return (TH = { id: "TH", title: "Ôn thi tổng hợp", quiz, theory: [], map: [] });
   }
-  const laTH = () => S.chap === -1;
-  const chap = () => (laTH() ? thChuong() : D.chapters[S.chap]);
-  const tenCh = (c) => (c.id === "TH" ? "Tổng hợp 8 chương" : "Chương " + c.id);
+  // "Tổng hợp đề leak": chương ảo gom nguyên bộ Đề leak của mọi chương (kể cả câu trùng với bộ khác)
+  let TL = null;
+  function tlChuong() {
+    if (TL) return TL;
+    const quiz = [];
+    D.chapters.forEach((c) => quizOf(c, "leak").forEach((q, i) => { if (chamDuoc(q)) quiz.push(Object.assign({}, q, { ch: c.id, os: "leak", oi: i })); }));
+    return (TL = { id: "TL", title: "Tổng hợp đề leak", quiz, theory: [], map: [] });
+  }
+  const coLeak = SETS.some((x) => x.id === "leak");
+  const laTH = () => S.chap < 0;            // chương ảo (tổng hợp 8 chương hoặc tổng hợp đề leak)
+  const laTL = () => S.chap === -2 && coLeak;
+  const chap = () => (laTL() ? tlChuong() : laTH() ? thChuong() : D.chapters[S.chap]);
+  const tenCh = (c) => (c.id === "TH" ? "Tổng hợp 8 chương" : c.id === "TL" ? "Tổng hợp đề leak" : "Chương " + c.id);
+  const tenAo = () => (laTL() ? "Tổng hợp đề leak" : "Tổng hợp 8 chương");
   const QS = () => quizOf(chap(), S.set);
   const K = () => chap().id + "|" + S.set;
   const bai = () => S.bai[K()];
@@ -252,7 +263,8 @@
   function hangChuong() {
     return `<nav class="chuong" aria-label="Chọn chương">${D.chapters.map((c, i) =>
       `<button class="nut" data-chuong="${i}" aria-pressed="${i === S.chap}" title="${esc(tenC(c))}">Chương ${esc(c.id)}</button>`).join("")}${S.tab === "tn"
-      ? `<button class="nut chip-th" data-chuong="-1" aria-pressed="${laTH()}" title="Đề trộn câu của cả 8 chương">Ôn thi tổng hợp</button>` : ""}</nav>`;
+      ? `<button class="nut chip-th" data-chuong="-1" aria-pressed="${S.chap === -1}" title="Đề trộn câu của cả 8 chương">Ôn thi tổng hợp</button>`
+        + (coLeak ? `<button class="nut chip-th chip-tl" data-chuong="-2" aria-pressed="${laTL()}" title="Toàn bộ câu Đề leak của 8 chương">Tổng hợp đề leak</button>` : "") : ""}</nav>`;
   }
 
   /* ---------------- TỔNG QUAN + TÌM KIẾM ---------------- */
@@ -420,7 +432,7 @@
     const luoi = [0, 5, 10].map((v) => `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" class="bd-luoi"/><text x="${l - 8}" y="${y(v) + 4}" class="bd-truc" text-anchor="end">${v}</text>`).join("");
     const duong = L.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.d).toFixed(1)}`).join(" ");
     const ngayS = (p) => { const d = new Date(p.t); return d.getDate() + "/" + (d.getMonth() + 1); };
-    const diem = L.map((p, i) => `<g class="bd-o" tabindex="0" data-goi="${p.c === "TH" ? "Tổng hợp" : "Ch." + esc(p.c)} · ${p.k === "thi" ? "Thi thử" : "Luyện tập"} · ${ngayS(p)}: ${String(p.d).replace(".", ",")} điểm (${p.dung}/${p.n} câu)">
+    const diem = L.map((p, i) => `<g class="bd-o" tabindex="0" data-goi="${p.c === "TH" ? "Tổng hợp" : p.c === "TL" ? "Đề leak" : "Ch." + esc(p.c)} · ${p.k === "thi" ? "Thi thử" : "Luyện tập"} · ${ngayS(p)}: ${String(p.d).replace(".", ",")} điểm (${p.dung}/${p.n} câu)">
       <rect x="${x(i) - 14}" y="${t}" width="28" height="${ph}" fill="transparent"/><circle cx="${x(i)}" cy="${y(p.d)}" r="5" class="${p.k === "thi" ? "thi" : ""}"/></g>`).join("");
     const nhan = L.map((p, i) => (i === 0 || i === L.length - 1 || L.length <= 8) ? `<text x="${x(i)}" y="${H - 8}" class="bd-truc" text-anchor="middle">${ngayS(p)}</text>` : "").join("");
     const cuoi = L[L.length - 1], tb = L.reduce((a, p) => a + p.d, 0) / L.length;
@@ -429,7 +441,7 @@
       <svg class="bd" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ điểm ${L.length} lượt gần nhất, trung bình ${tb.toFixed(1)}">${luoi}
         <path d="${duong} L${x(L.length - 1)} ${y(0)} L${x(0)} ${y(0)}Z" class="bd-nen"/><path d="${duong}" class="bd-duong"/>${diem}${nhan}</svg>
       <details class="bd-bang"><summary>Xem dạng bảng</summary><table><thead><tr><th>Ngày</th><th>Chương</th><th>Chế độ</th><th>Đúng</th><th>Điểm</th></tr></thead><tbody>
-        ${L.slice().reverse().map((p) => `<tr><td>${ngayS(p)}</td><td>${p.c === "TH" ? "Tổng hợp" : esc(p.c)}</td><td>${p.k === "thi" ? "Thi thử" : "Luyện tập"}</td><td>${p.dung}/${p.n}</td><td>${String(p.d).replace(".", ",")}</td></tr>`).join("")}</tbody></table></details></section>`;
+        ${L.slice().reverse().map((p) => `<tr><td>${ngayS(p)}</td><td>${p.c === "TH" ? "Tổng hợp" : p.c === "TL" ? "Đề leak" : esc(p.c)}</td><td>${p.k === "thi" ? "Thi thử" : "Luyện tập"}</td><td>${p.dung}/${p.n}</td><td>${String(p.d).replace(".", ",")}</td></tr>`).join("")}</tbody></table></details></section>`;
   }
 
   /* ---------------- LÝ THUYẾT ---------------- */
@@ -530,8 +542,8 @@
     const c = chap(), qs = QS(), cham = qs.filter(chamDuoc).length, b = bai();
     const soCau = soChon() === "het" ? cham : Math.min(cham, +soChon());
     const phut = S.chon.phut[K()] || soCau, tt = demTrangThai();
-    if (S.chon.kieu === "sua" && !tt.sai) S.chon.kieu = laTH() ? "thi" : "luyen";
-    if (laTH() && S.chon.kieu === "luyen") S.chon.kieu = "thi";
+    if (S.chon.kieu === "sua" && !tt.sai) S.chon.kieu = S.chap === -1 ? "thi" : "luyen";
+    if (S.chap === -1 && S.chon.kieu === "luyen") S.chon.kieu = "thi";
     const kieu = S.chon.kieu;
     const bo = `<div class="loc" aria-label="Bộ đề">${SETS.map((x) => {
       const n = quizOf(c, x.id).length;
@@ -542,11 +554,11 @@
       + `<button type="button" class="nut nut-dap" data-viec="xem-dap">Xem nhanh đáp án</button>`;
     return `${hangChuong()}${laTH() ? "" : bo}
       <div class="mo-dau">
-        <div class="bia" data-set="${esc(S.set)}"><span class="ten-bo">${laTH() ? "Đề trộn từ cả 8 chương · không lặp câu trùng giữa hai bộ đề" : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</span>
+        <div class="bia" data-set="${esc(S.set)}"><span class="ten-bo">${laTL() ? "Nguyên bộ Đề leak của 8 chương · gồm cả câu trùng với đề cương" : laTH() ? "Đề trộn từ cả 8 chương · không lặp câu trùng giữa hai bộ đề" : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</span>
           <h1>${esc(tenC(c))}</h1><span class="so">${qs.length} câu · ${cham} câu chấm điểm</span></div>
         <form class="giay chon" id="chon"><h2>Bạn muốn làm thế nào?</h2>
           <div class="che-do">
-            <label ${laTH() ? "hidden" : ""}><input type="radio" name="kieu" value="luyen" ${kieu === "luyen" ? "checked" : ""}><span><b>Luyện tập</b><small>Chọn xong hiện ngay đáp án và lời giải. Gồm cả câu tự luận ngắn, mệnh đề ghi nhớ.</small></span></label>
+            <label ${S.chap === -1 ? "hidden" : ""}><input type="radio" name="kieu" value="luyen" ${kieu === "luyen" ? "checked" : ""}><span><b>Luyện tập</b><small>Chọn xong hiện ngay đáp án và lời giải. Gồm cả câu tự luận ngắn, mệnh đề ghi nhớ.</small></span></label>
             <label class="${tt.sai ? "" : "tat"}"><input type="radio" name="kieu" value="sua" ${kieu === "sua" ? "checked" : ""} ${tt.sai ? "" : "disabled"}><span><b>Chữa câu sai (${tt.sai})</b><small>${tt.sai
               ? `Làm lại những câu bạn làm sai ở lần gần nhất mà chưa chữa lại${laTH() ? " (gom từ mọi chương)" : ""}. Làm đúng thì câu đó được gỡ khỏi danh sách.`
               : "Chưa có câu sai nào cần chữa. Câu bạn làm sai sẽ hiện ở đây."}</small></span></label>
@@ -655,7 +667,7 @@
       return `<li class="dn${m[i] === 0 ? " sai" : ""}"><p class="dn-q"><span class="dn-n">${esc(q.n)}</span>${esc(q.q)}${nhan.length ? ` <small>${nhan.map(esc).join(" · ")}</small>` : ""}</p>${dap}</li>`;
     };
     return `${hangChuong()}<div class="dap-an">
-      <section class="bia dn-bia"><span class="ten-bo">${laTH() ? "Tổng hợp 8 chương" : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</span><h1>Xem nhanh đáp án</h1>
+      <section class="bia dn-bia"><span class="ten-bo">${laTH() ? tenAo() : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</span><h1>Xem nhanh đáp án</h1>
         <p>${ds.length} câu, đủ các phương án, đáp án đúng tô xanh để lướt lại lần cuối trước giờ thi.</p></section>
       <div class="hang dn-loc"><button class="nut" data-viec="chon-lai">Quay lại</button>
         <button class="nut" data-viec="dap-du" aria-pressed="${S.dapDu === false}">Chỉ hiện đáp án đúng</button>
@@ -831,7 +843,7 @@
     const ds = loc[locKq] || b.ds;
     const nut = (k, t) => `<button class="nut" data-loc="${k}" aria-pressed="${locKq === k}">${t} (${loc[k].length})</button>`;
     return `${hangChuong()}<section class="bia kq" data-set="${esc(S.set)}"><div class="so"><b>${soDem !== null && !itDong() ? "0" : String(diem).replace(".", ",")}</b><small>/10</small></div>
-      <div><h1>${laTH() ? "Ôn thi tổng hợp" : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</h1><p>${b.kieu === "thi" ? "Thi thử" : "Luyện tập"} – ${esc(tenC(c))}</p>
+      <div><h1>${laTH() ? esc(tenC(c)) : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</h1><p>${b.kieu === "thi" ? "Thi thử" : "Luyện tập"} – ${esc(tenC(c))}</p>
       <dl><div><dt>Đúng</dt><dd>${d.dung}</dd></div><div><dt>Sai</dt><dd>${d.sai}</dd></div><div><dt>Chưa làm</dt><dd>${d.chua}</dd></div><div><dt>Câu chấm điểm</dt><dd>${d.cham}</dd></div></dl></div></section>
       <div class="sau"><button class="nut dam" data-viec="lam-lai">Làm lại</button>
         <button class="nut" data-viec="luyen-sai" ${sai.length ? "" : "disabled"}>Luyện lại ${sai.length} câu sai</button>
@@ -899,7 +911,7 @@
     if (d.onChuong || d.onNgay) { S.tab = "tn"; S.chap = +(d.onChuong || d.onNgay); S.set = d.onBo || "main"; S.man = "dau"; AM("bam"); ve(); scrollTo(0, 0); return; }
     if (d.diLy) { S.tab = "ly"; S.chap = +d.diLy; S.view = d.diView; AM("bam"); ve(); scrollTo(0, 0); return; }
     if (d.tab) { S.tab = d.tab; theThuTu = null; ve(); scrollTo(0, 0); return; }
-    if (d.chuong) { S.chap = +d.chuong; if (laTH()) { S.set = "main"; if (S.chon.kieu === "luyen") S.chon.kieu = "thi"; } S.man = "dau"; anhMo = null; ve(); return; }
+    if (d.chuong) { S.chap = +d.chuong; if (laTH()) { S.set = "main"; if (S.chap === -1 && S.chon.kieu === "luyen") S.chon.kieu = "thi"; } S.man = "dau"; anhMo = null; ve(); return; }
     if (d.onTh !== undefined) { S.tab = "tn"; S.chap = -1; S.set = "main"; S.chon.kieu = "thi"; S.man = "dau"; AM("bam"); ve(); scrollTo(0, 0); return; }
     if (d.bo) { S.set = d.bo; S.man = "dau"; ve(); return; }
     if (d.view) { S.view = d.view; ve(); return; }
