@@ -1,0 +1,31 @@
+/* Tông nền sáng dịu mắt: chọn bằng data-tone trên <html>. Chỉ áp cho nền sáng. */
+:root[data-tone]:not([data-theme=dark]){--chu:#2a3547;--phu:#5b6678}
+/* Ngà: giấy kem ấm, như sách in */
+:root[data-tone=nga]:not([data-theme=dark]){
+  --nen:#efe9dc; --kinh:rgba(250,246,236,.62); --kinh-dam:rgba(251,248,240,.82); --kinh-vien:rgba(255,252,244,.7); --kinh-ke:rgba(150,130,100,.22);
+  --sang:inset 0 1px 0 rgba(255,253,247,.8),inset 0 -1px 0 rgba(60,40,10,.04);
+  --bong:0 1px 2px rgba(60,40,10,.06),0 22px 44px -24px rgba(90,60,20,.28); --bong-nho:0 1px 1px rgba(60,40,10,.05),0 8px 18px -10px rgba(90,60,20,.26);
+  --qua1:rgba(37,99,235,.13); --qua2:rgba(245,158,11,.14); --qua3:rgba(124,58,237,.10);
+  --ly:rgba(150,130,100,.12); --o-ly:rgba(150,130,100,.18); --chinh-nhat:#e8e3f3}
+/* Trà: xanh lá xám nhạt, mát mắt */
+:root[data-tone=tra]:not([data-theme=dark]){
+  --nen:#e3ebe4; --kinh:rgba(242,247,242,.6); --kinh-dam:rgba(246,250,246,.8); --kinh-vien:rgba(250,253,250,.7); --kinh-ke:rgba(90,120,100,.2);
+  --sang:inset 0 1px 0 rgba(252,255,252,.8),inset 0 -1px 0 rgba(10,40,20,.04);
+  --bong:0 1px 2px rgba(10,40,20,.06),0 22px 44px -24px rgba(20,70,50,.28); --bong-nho:0 1px 1px rgba(10,40,20,.05),0 8px 18px -10px rgba(20,70,50,.26);
+  --qua1:rgba(37,99,235,.12); --qua2:rgba(16,185,129,.14); --qua3:rgba(124,58,237,.09);
+  --ly:rgba(90,120,100,.12); --o-ly:rgba(90,120,100,.18)}
+/* Sương: xanh xám dịu, giữ tông cũ nhưng bớt trắng */
+:root[data-tone=suong]:not([data-theme=dark]){
+  --nen:#dfe5ee; --kinh:rgba(238,243,249,.6); --kinh-dam:rgba(243,246,251,.8); --kinh-vien:rgba(248,250,253,.65); --kinh-ke:rgba(100,116,139,.22);
+  --sang:inset 0 1px 0 rgba(250,252,255,.75),inset 0 -1px 0 rgba(15,23,42,.05);
+  --bong:0 1px 2px rgba(15,23,42,.07),0 22px 44px -24px rgba(30,58,138,.3); --bong-nho:0 1px 1px rgba(15,23,42,.06),0 8px 18px -10px rgba(30,58,138,.28);
+  --qua1:rgba(37,99,235,.16); --qua2:rgba(6,182,212,.12); --qua3:rgba(124,58,237,.12)}
+:root[data-tone]:not([data-theme=dark]) .o:not(.dung):not(.sai):not(.chon-roi)>b{background:rgba(255,255,255,.55)}
+/* menu chọn tông */
+.menu-tong{position:fixed;z-index:80;display:grid;gap:2px;min-width:190px;padding:10px;border-radius:16px;color:var(--chu)}
+.menu-tong>b{font:700 .8rem "Space Grotesk",sans-serif;opacity:.7;padding:2px 8px 6px}
+.menu-tong button{display:flex;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:10px;background:none;text-align:left;font-weight:600}
+.menu-tong button:hover,.menu-tong button:focus-visible{background:var(--kinh-dam)}
+.menu-tong button[aria-checked=true]{background:var(--chinh-nhat);color:var(--chinh)}
+.menu-tong i{width:22px;height:22px;border-radius:7px;border:2px solid rgba(30,27,75,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.menu-tong small{margin-left:auto;font-weight:500;font-size:.72rem;opacity:.7}

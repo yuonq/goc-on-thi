@@ -589,6 +589,30 @@
     S.man = "lam"; tam = new Set(); anhMo = null; tienCu = 0; AM("mo"); ve(); scrollTo(0, 0);
   }
 
+  /* ---------------- chọn tông nền: Tối / sáng Ngà, Trà, Sương, Trắng ---------------- */
+  const TONG = [["toi", "Tối", "#0f1b30"], ["nga", "Ngà", "#efe9dc"], ["tra", "Trà", "#e3ebe4"], ["suong", "Sương", "#dfe5ee"], ["trang", "Trắng", "#f4f7fc"]];
+  function tongHienTai() { const r = document.documentElement; return r.dataset.theme === "dark" ? "toi" : (r.dataset.tone || "trang"); }
+  function datTong(t) {
+    const r = document.documentElement;
+    r.dataset.theme = t === "toi" ? "dark" : "light";
+    if (t !== "toi") { if (t === "trang") delete r.dataset.tone; else r.dataset.tone = t; }
+    try { localStorage.setItem("tctt_nen", r.dataset.theme); if (t !== "toi") localStorage.setItem("tctt_tone", t); } catch {}
+  }
+  function moTong() {
+    let m = $("#menu-tong");
+    if (m) { m.remove(); return; }
+    m = document.createElement("div"); m.id = "menu-tong"; m.className = "menu-tong giay"; m.setAttribute("role", "menu");
+    const hien = tongHienTai();
+    m.innerHTML = `<b>Tông nền</b>` + TONG.map(([id, ten, mau]) => `<button role="menuitemradio" aria-checked="${id === hien}" data-tong="${id}"><i style="background:${mau}"></i>${ten}${id === "nga" ? "<small>dịu mắt nhất</small>" : ""}</button>`).join("");
+    const r = $("#nut-nen").getBoundingClientRect();
+    m.style.top = r.bottom + 8 + "px"; m.style.right = Math.max(8, innerWidth - r.right) + "px";
+    document.body.append(m); m.querySelector('[aria-checked="true"]')?.focus();
+    const dong = (e) => { if (!m.contains(e.target) && !e.target.closest("#nut-nen")) { m.remove(); removeEventListener("pointerdown", dong, true); } };
+    addEventListener("pointerdown", dong, true);
+    m.addEventListener("keydown", (e) => { if (e.key === "Escape") { m.remove(); $("#nut-nen").focus(); } });
+    m.addEventListener("click", (e) => { const t = e.target.closest("[data-tong]"); if (!t) return; datTong(t.dataset.tong); m.remove(); removeEventListener("pointerdown", dong, true); veLai(); });
+  }
+
   /* ---------------- TRẮC NGHIỆM: xem nhanh đáp án (ôn lướt trước giờ thi) ---------------- */
   function veDapAn() {
     const c = chap(), qs = QS(), m = trangThaiCau();
@@ -869,8 +893,7 @@
     if (d.anh) { anhMo = anhMo === +d.anh ? null : +d.anh; veLai(); return; }
     switch (d.viec) {
       case "ve-dau": S.tab = "tq"; ve(); scrollTo(0, 0); break;
-      case "doi-nen": { const toi = document.documentElement.dataset.theme !== "dark";
-        document.documentElement.dataset.theme = toi ? "dark" : "light"; try { localStorage.setItem("tctt_nen", toi ? "dark" : "light"); } catch {} ve(); break; }
+      case "doi-nen": moTong(); break;
       case "td-mo": soDo(chap()).forEach((_, k) => delete S.dong[chap().id + k]); ve(); break;
       case "td-dong": soDo(chap()).forEach((_, k) => (S.dong[chap().id + k] = true)); ve(); break;
       case "doi-am": { const tat = localStorage.getItem("tctt_am") !== "tat"; try { localStorage.setItem("tctt_am", tat ? "tat" : "bat"); } catch {} if (!tat) AM("thuoc"); ve(); break; }

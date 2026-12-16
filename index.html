@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="glass.css?v=1a289f6b">
 <link rel="stylesheet" href="type.css?v=afa3b188">
 <link rel="stylesheet" href="keo.css?v=42f92e23">
-<script>try{const t=localStorage.getItem("tctt_nen");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="tone.css?v=21de5dc9">
+<script>try{const r=document.documentElement,t=localStorage.getItem("tctt_nen"),o=localStorage.getItem("tctt_tone")||"nga";if(t)r.dataset.theme=t;if(o!=="trang")r.dataset.tone=o}catch(e){}</script>
 </head>
 <body>
 <header class="dau"><div>
@@ -24,7 +25,7 @@
   </nav>
   <button class="nut vuong" id="nut-am" data-viec="doi-am" aria-label="Bật/tắt âm thanh"></button>
   <button class="nut vuong" id="nut-tk" aria-label="Tài khoản và đồng bộ" title="Đăng nhập để đồng bộ tiến độ"><svg class="ic ic-nguoi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-nguoi"/></svg><span class="tk-anh"></span></button>
-  <button class="nut vuong" id="nut-nen" data-viec="doi-nen" aria-label="Đổi nền sáng/tối"></button>
+  <button class="nut vuong" id="nut-nen" data-viec="doi-nen" aria-label="Chọn tông nền" aria-haspopup="menu"></button>
 </div></header>
 <section id="thanh" aria-label="Tiến độ làm bài"></section>
 <main id="man"></main>
@@ -38,7 +39,7 @@
 <script src="sodo.js?v=ca9a2979"></script>
 <script src="giaithich.js?v=6e1050e3"></script>
 <script src="icons.js?v=deec365e"></script>
-<script src="app.js?v=6ce7602b"></script>
+<script src="app.js?v=57fdb62a"></script>
 <script src="dongbo.js?v=4be83526"></script>
 </body>
 </html>
