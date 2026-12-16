@@ -120,3 +120,19 @@ button.o:hover:not(:disabled){transform:translateY(-2px);border-color:color-mix(
 #thanh{border-bottom:1px solid rgba(255,255,255,.14)!important}
 @media(max-width:720px){.the{gap:2px}.the button{padding:8px 6px;font-size:.82rem;flex:1 1 auto}}
 #thanh:empty{height:0;background:none;border:0!important}
+
+/* ---- sửa sau kiểm thử 16/12 ---- */
+/* thanh nút dưới cùng trên điện thoại: phải có nền kính, không để chữ câu hỏi chồng lên */
+@media(max-width:960px){
+  .dieu{background:var(--kinh-dam);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+    border-top:1px solid var(--kinh-vien);box-shadow:0 -10px 24px -16px rgba(15,23,42,.45);margin:14px -14px 0;padding-left:14px;padding-right:14px}
+}
+/* bìa Trọng tâm không được tràn ngang trên điện thoại */
+.tt-bia>div{min-width:0}
+@media(max-width:720px){.tt-bia{align-items:stretch}.tt-bia .tt-tien{align-self:flex-start}}
+/* đầu thẻ câu hỏi trên điện thoại: nút Xem lại sau / Ảnh gốc nằm cùng hàng với số câu */
+@media(max-width:720px){
+  .cau-dau{gap:8px}.cau-dau .nguon{order:9;flex-basis:100%}
+  .cau-dau .nut.dau-nut{margin-left:auto}.cau-dau .nut{min-height:40px;width:40px}
+}
+.tt{grid-template-columns:minmax(0,1fr)}.tt>*{min-width:0}

@@ -433,7 +433,7 @@
     const b = bai(), n = b.ds.length;
     if (!n) return `<p class="giay trong">Không có câu nào. <button class="nut" data-viec="chon-lai">Quay lại</button></p>`;
     b.i = Math.min(b.i, n - 1);
-    return `<div class="lam"><div>${theCau(b, b.ds[b.i], "lam")}
+    return `${hangChuong()}<div class="lam"><div>${theCau(b, b.ds[b.i], "lam")}
       <div class="dieu"><button class="nut" data-viec="truoc" ${b.i ? "" : "disabled"}>Câu trước</button>
       <button class="nut mo-bang" data-viec="mo-bang">${IC.luoi}${b.i + 1}/${n}</button>
       <button class="nut dam tiep" data-viec="tiep" ${b.i < n - 1 ? "" : "disabled"}>Câu tiếp</button></div></div>
@@ -557,7 +557,7 @@
     const loc = { het: b.ds, sai, chua: b.ds.filter((qi) => !b.tl[qi]), co: b.ds.filter((qi) => b.co[qi]) };
     const ds = loc[locKq] || b.ds;
     const nut = (k, t) => `<button class="nut" data-loc="${k}" aria-pressed="${locKq === k}">${t} (${loc[k].length})</button>`;
-    return `<section class="bia kq" data-set="${esc(S.set)}"><div class="so"><b>${soDem !== null && !itDong() ? "0" : String(diem).replace(".", ",")}</b><small>/10</small></div>
+    return `${hangChuong()}<section class="bia kq" data-set="${esc(S.set)}"><div class="so"><b>${soDem !== null && !itDong() ? "0" : String(diem).replace(".", ",")}</b><small>/10</small></div>
       <div><h1>Chương ${esc(c.id)} · ${esc(tenBo())}</h1><p>${b.kieu === "thi" ? "Thi thử" : "Luyện tập"} – ${esc(tenC(c))}</p>
       <dl><div><dt>Đúng</dt><dd>${d.dung}</dd></div><div><dt>Sai</dt><dd>${d.sai}</dd></div><div><dt>Chưa làm</dt><dd>${d.chua}</dd></div><div><dt>Câu chấm điểm</dt><dd>${d.cham}</dd></div></dl></div></section>
       <div class="sau"><button class="nut dam" data-viec="lam-lai">Làm lại</button>
@@ -699,7 +699,7 @@
   document.addEventListener("input", (e) => {
     if (e.target.id !== "tim") return;
     tuTim = e.target.value; clearTimeout(veTim.h);
-    veTim.h = setTimeout(() => { const o = $("#kq-tim"); if (o) o.innerHTML = tuTim.trim().length >= 2 ? veTim(tuTim) : ""; }, 180);
+    veTim.h = setTimeout(() => { const o = $("#kq-tim"); if (o) o.innerHTML = tuTim.trim().length >= 2 ? veTim(tuTim) : tuTim.trim() ? `<p class="nho" style="margin:0 4px">Gõ ít nhất 2 ký tự để tìm.</p>` : ""; }, 180);
   });
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || $("dialog[open]") || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
