@@ -115,7 +115,7 @@
     };
     const doi = (o, m) => { const r = {}; for (const k in o || {}) if (m[k] !== undefined) r[m[k]] = o[k]; return r; };
     for (const k of Object.keys(x.bai || {})) {
-      if (k.startsWith("TH|") || k.startsWith("TL|")) { if (k.startsWith("TH|") && !x.bai[k].xong) delete x.bai[k]; continue; }
+      if (/^(TH|TL|HS)\|/.test(k)) { if (k.startsWith("TH|") && !x.bai[k].xong) delete x.bai[k]; continue; }
       const m = bang(k); if (!m) continue;
       const b = x.bai[k], cu = (b.ds || [])[b.i];
       b.ds = (b.ds || []).map((i) => m[i]).filter((i) => i !== undefined);
@@ -123,11 +123,19 @@
       const moiI = cu !== undefined && m[cu] !== undefined ? b.ds.indexOf(m[cu]) : Math.min(b.i || 0, b.ds.length - 1);
       b.i = Math.max(0, moiI);
     }
-    for (const k of Object.keys(x.kq || {})) { if (k.startsWith("TH|") || k.startsWith("TL|")) continue; const m = bang(k); if (m) x.kq[k] = doi(x.kq[k], m); }
+    for (const k of Object.keys(x.kq || {})) { if (/^(TH|TL|HS)\|/.test(k)) continue; const m = bang(k); if (m) x.kq[k] = doi(x.kq[k], m); }
     x.vIdx = PHIEN_IDX;
     return x;
   }
   chuyenChiSo(S);
+  if (!S.saiDem) { // lần đầu có bộ đếm: câu đang sai ở lần gần nhất tính là 1 lần sai
+    S.saiDem = {};
+    for (const [k, m] of Object.entries(S.kq || {})) {
+      const [cid, set] = k.split("|"), c = D.chapters.find((y) => y.id === cid); if (!c || !SETS.some((y) => y.id === set)) continue;
+      const qs = quizOf(c, set);
+      for (const [i, v] of Object.entries(m)) if (v === 0 && qs[i]) S.saiDem[set + "|" + cid + "|" + qs[i].idx] = { s: 1, l: 0 };
+    }
+  }
   const luu = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} if (window.__dongBo) window.__dongBo(); };
   // cầu nối cho dongbo.js (đồng bộ tài khoản): đọc / thay toàn bộ trạng thái
   window.TCTT = { lay: () => S, dat: (x) => { S = chuyenChiSo(Object.assign(moi(), x)); luu(); ve(); }, moi, chuyen: chuyenChiSo };
@@ -173,12 +181,42 @@
     D.chapters.forEach((c) => quizOf(c, "leak").forEach((q, i) => { if (chamDuoc(q)) quiz.push(Object.assign({}, q, { ch: c.id, os: "leak", oi: i })); }));
     return (TL = { id: "TL", title: "Tổng hợp đề leak", quiz, theory: [], map: [] });
   }
+  // "Câu hay sai": chương ảo gom các câu bạn đã làm sai từ 2 lần trở lên (S.saiDem), danh sách chốt trong S.hsKeys
+  const khoaCau = (q) => (q.os || S.set) + "|" + (q.ch || chap().id) + "|" + q.idx;
+  function cauTheoKhoa(k) { // "bộ|chương|idx" -> câu (null nếu câu không còn / không chấm điểm)
+    const [set, ch, idx] = k.split("|"), c = D.chapters.find((y) => y.id === ch);
+    if (!c || !SETS.some((y) => y.id === set)) return null;
+    const q = quizOf(c, set).find((y) => String(y.idx) === idx);
+    return q && chamDuoc(q) ? q : null;
+  }
+  function dsHaySai() {
+    return Object.entries(S.saiDem || {}).filter(([k, x]) => x.s >= 2 && cauTheoKhoa(k)).sort((a, b) => b[1].s - a[1].s || (a[1].l ?? 0) - (b[1].l ?? 0)).map(([k]) => k);
+  }
+  function hsChuong() {
+    const quiz = [];
+    for (const k of S.hsKeys || []) {
+      const [set, ch, idx] = k.split("|"), c = D.chapters.find((y) => y.id === ch);
+      if (!c || !SETS.some((y) => y.id === set)) continue;
+      const qs = quizOf(c, set), oi = qs.findIndex((q) => String(q.idx) === idx);
+      if (oi < 0 || !chamDuoc(qs[oi])) continue;
+      quiz.push(Object.assign({}, qs[oi], { ch, os: set, oi, soSai: ((S.saiDem || {})[k] || {}).s || 0 }));
+    }
+    return { id: "HS", title: "Câu hay sai", quiz, theory: [], map: [] };
+  }
+  let HS = null, hsKhoa = "";
+  const hsLay = () => { const k = (S.hsKeys || []).join(); if (!HS || k !== hsKhoa) { HS = hsChuong(); hsKhoa = k; } return HS; };
+  function lamMoiHs() { const b = S.bai["HS|" + S.set]; if (!b || b.xong) S.hsKeys = dsHaySai(); }
+  function ghiSai(q, dung) { // đếm số lần sai của từng câu (khóa theo bộ|chương|idx gốc)
+    const k = khoaCau(q), x = (S.saiDem = S.saiDem || {})[k] || { s: 0 };
+    if (!dung) x.s++; x.l = dung ? 1 : 0; S.saiDem[k] = x;
+  }
   const coLeak = SETS.some((x) => x.id === "leak");
   const laTH = () => S.chap < 0;            // chương ảo (tổng hợp 8 chương hoặc tổng hợp đề leak)
   const laTL = () => S.chap === -2 && coLeak;
-  const chap = () => (laTL() ? tlChuong() : laTH() ? thChuong() : D.chapters[S.chap]);
-  const tenCh = (c) => (c.id === "TH" ? "Tổng hợp 8 chương" : c.id === "TL" ? "Tổng hợp đề leak" : "Chương " + c.id);
-  const tenAo = () => (laTL() ? "Tổng hợp đề leak" : "Tổng hợp 8 chương");
+  const laHS = () => S.chap === -3;
+  const chap = () => (laHS() ? hsLay() : laTL() ? tlChuong() : laTH() ? thChuong() : D.chapters[S.chap]);
+  const tenCh = (c) => (c.id === "TH" ? "Tổng hợp 8 chương" : c.id === "TL" ? "Tổng hợp đề leak" : c.id === "HS" ? "Câu hay sai" : "Chương " + c.id);
+  const tenAo = () => (laHS() ? "Câu hay sai" : laTL() ? "Tổng hợp đề leak" : "Tổng hợp 8 chương");
   const QS = () => quizOf(chap(), S.set);
   const K = () => chap().id + "|" + S.set;
   const bai = () => S.bai[K()];
@@ -268,7 +306,8 @@
     return `<nav class="chuong" aria-label="Chọn chương">${D.chapters.map((c, i) =>
       `<button class="nut" data-chuong="${i}" aria-pressed="${i === S.chap}" title="${esc(tenC(c))}">Chương ${esc(c.id)}</button>`).join("")}${S.tab === "tn"
       ? `<i class="xuong-dong" aria-hidden="true"></i><button class="nut chip-th" data-chuong="-1" aria-pressed="${S.chap === -1}" title="Đề trộn câu của cả 8 chương">Ôn thi tổng hợp</button>`
-        + (coLeak ? `<button class="nut chip-th chip-tl" data-chuong="-2" aria-pressed="${laTL()}" title="Toàn bộ câu Đề leak của 8 chương">Tổng hợp đề leak</button>` : "") : ""}</nav>`;
+        + (coLeak ? `<button class="nut chip-th chip-tl" data-chuong="-2" aria-pressed="${laTL()}" title="Toàn bộ câu Đề leak của 8 chương">Tổng hợp đề leak</button>` : "")
+        + (dsHaySai().length || laHS() ? `<button class="nut chip-th chip-hs" data-chuong="-3" aria-pressed="${laHS()}" title="Các câu bạn đã làm sai từ 2 lần trở lên">Câu hay sai (${dsHaySai().length})</button>` : "") : ""}</nav>`;
   }
 
   /* ---------------- TỔNG QUAN + TÌM KIẾM ---------------- */
@@ -314,12 +353,22 @@
         ${o(lam, "câu đã làm", `${tong} câu chấm điểm`)}${o(lam ? Math.round((dung / lam) * 100) + "%" : "–", "tỉ lệ đúng", `${dung} câu đúng`)}
         ${o(chuoi, "ngày liên tục", `${(S.ngay || []).length} ngày đã học`)}${o(`${S.the.thuoc.length}/${D.cards.length}`, "thẻ đã thuộc", "tab Ôn thi")}
         ${o(`${namTong}/${meoTong}`, "ý trọng tâm đã nắm", "Lý thuyết › Trọng tâm")}</div>
-      ${veNhiet()}<div class="tq-hai">${veDiem()}${veHuy()}</div>
+      ${veHaySai()}${veNhiet()}<div class="tq-hai">${veDiem()}${veHuy()}</div>
       <section class="giay tq-khoi"><h2>Kết quả theo chương</h2><p class="nho">Thanh đậm: tỉ lệ đúng. Thanh nhạt: phần đã làm. Tính cả hai bộ đề. Bấm một chương để luyện.</p>
         <div class="tq-ds">${cot}</div></section>
       <section class="giay tq-khoi"><h2>Các môn</h2><div class="tq-mon">
         <button class="tq-mon-o dang" data-tab="ly"><b>Tài chính – Tiền tệ</b><span>${D.chapters.length} chương · ${tong} câu · ${D.cards.length} thẻ</span></button>
         <div class="tq-mon-o them"><b>+ Môn mới</b><span>Gửi file đề cương / trắc nghiệm của môn khác để thêm vào đây.</span></div></div></section></div>`;
+  }
+  function veHaySai() { // Tổng quan: các câu sai từ 2 lần trở lên
+    const ds = dsHaySai(); if (!ds.length) return "";
+    const dong = ds.slice(0, 8).map((k) => {
+      const [set, ch, idx] = k.split("|"), c = D.chapters.find((y) => y.id === ch), x = S.saiDem[k];
+      const q = c && SETS.some((y) => y.id === set) ? quizOf(c, set).find((y) => String(y.idx) === idx) : null; if (!q) return "";
+      return `<li><span class="hs-so">${x.s}×</span><span class="hs-de">${esc(q.q.length > 140 ? q.q.slice(0, 140) + "…" : q.q)}<small>Ch.${esc(ch)} · ${esc(tenBo(set === "pdf" ? "main" : set))}${x.l ? " · lần gần nhất đã đúng" : ""}</small></span></li>`;
+    }).join("");
+    return `<section class="giay tq-khoi tq-hs"><div class="hs-dau"><div><h2>Câu hay sai nhất</h2><p class="nho">${ds.length} câu bạn đã làm sai từ 2 lần trở lên. Ôn kỹ trước giờ thi.</p></div>
+      <button class="nut dam" data-on-hs>Làm lại ${ds.length} câu này</button></div><ol class="hs-ds">${dong}</ol></section>`;
   }
   function veDemNguoc() { // đếm ngược tới ngày thi (S.ngayThi, mặc định 19/12/2026)
     const nt = S.ngayThi || "2026-12-19", [y, m, d] = nt.split("-").map(Number);
@@ -436,7 +485,7 @@
     const luoi = [0, 5, 10].map((v) => `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" class="bd-luoi"/><text x="${l - 8}" y="${y(v) + 4}" class="bd-truc" text-anchor="end">${v}</text>`).join("");
     const duong = L.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.d).toFixed(1)}`).join(" ");
     const ngayS = (p) => { const d = new Date(p.t); return d.getDate() + "/" + (d.getMonth() + 1); };
-    const diem = L.map((p, i) => `<g class="bd-o" tabindex="0" data-goi="${p.c === "TH" ? "Tổng hợp" : p.c === "TL" ? "Đề leak" : "Ch." + esc(p.c)} · ${p.k === "thi" ? "Thi thử" : "Luyện tập"} · ${ngayS(p)}: ${String(p.d).replace(".", ",")} điểm (${p.dung}/${p.n} câu)">
+    const diem = L.map((p, i) => `<g class="bd-o" tabindex="0" data-goi="${p.c === "TH" ? "Tổng hợp" : p.c === "TL" ? "Đề leak" : p.c === "HS" ? "Câu hay sai" : "Ch." + esc(p.c)} · ${p.k === "thi" ? "Thi thử" : "Luyện tập"} · ${ngayS(p)}: ${String(p.d).replace(".", ",")} điểm (${p.dung}/${p.n} câu)">
       <rect x="${x(i) - 14}" y="${t}" width="28" height="${ph}" fill="transparent"/><circle cx="${x(i)}" cy="${y(p.d)}" r="5" class="${p.k === "thi" ? "thi" : ""}"/></g>`).join("");
     const nhan = L.map((p, i) => (i === 0 || i === L.length - 1 || L.length <= 8) ? `<text x="${x(i)}" y="${H - 8}" class="bd-truc" text-anchor="middle">${ngayS(p)}</text>` : "").join("");
     const cuoi = L[L.length - 1], tb = L.reduce((a, p) => a + p.d, 0) / L.length;
@@ -445,7 +494,7 @@
       <svg class="bd" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ điểm ${L.length} lượt gần nhất, trung bình ${tb.toFixed(1)}">${luoi}
         <path d="${duong} L${x(L.length - 1)} ${y(0)} L${x(0)} ${y(0)}Z" class="bd-nen"/><path d="${duong}" class="bd-duong"/>${diem}${nhan}</svg>
       <details class="bd-bang"><summary>Xem dạng bảng</summary><table><thead><tr><th>Ngày</th><th>Chương</th><th>Chế độ</th><th>Đúng</th><th>Điểm</th></tr></thead><tbody>
-        ${L.slice().reverse().map((p) => `<tr><td>${ngayS(p)}</td><td>${p.c === "TH" ? "Tổng hợp" : p.c === "TL" ? "Đề leak" : esc(p.c)}</td><td>${p.k === "thi" ? "Thi thử" : "Luyện tập"}</td><td>${p.dung}/${p.n}</td><td>${String(p.d).replace(".", ",")}</td></tr>`).join("")}</tbody></table></details></section>`;
+        ${L.slice().reverse().map((p) => `<tr><td>${ngayS(p)}</td><td>${p.c === "TH" ? "Tổng hợp" : p.c === "TL" ? "Đề leak" : p.c === "HS" ? "Câu hay sai" : esc(p.c)}</td><td>${p.k === "thi" ? "Thi thử" : "Luyện tập"}</td><td>${p.dung}/${p.n}</td><td>${String(p.d).replace(".", ",")}</td></tr>`).join("")}</tbody></table></details></section>`;
   }
 
   /* ---------------- LÝ THUYẾT ---------------- */
@@ -558,7 +607,7 @@
       + `<button type="button" class="nut nut-dap" data-viec="xem-dap">Xem nhanh đáp án</button>`;
     return `${hangChuong()}${laTH() ? "" : bo}
       <div class="mo-dau">
-        <div class="bia" data-set="${esc(S.set)}"><span class="ten-bo">${laTL() ? "Nguyên bộ Đề leak của 8 chương · gồm cả câu trùng với đề cương" : laTH() ? "Đề trộn từ cả 8 chương · không lặp câu trùng giữa hai bộ đề" : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</span>
+        <div class="bia" data-set="${esc(S.set)}"><span class="ten-bo">${laHS() ? "Các câu bạn đã làm sai từ 2 lần trở lên, câu sai nhiều nhất lên đầu" : laTL() ? "Nguyên bộ Đề leak của 8 chương · gồm cả câu trùng với đề cương" : laTH() ? "Đề trộn từ cả 8 chương · không lặp câu trùng giữa hai bộ đề" : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</span>
           <h1>${esc(tenC(c))}</h1><span class="so">${qs.length} câu · ${cham} câu chấm điểm</span></div>
         <form class="giay chon" id="chon"><h2>Bạn muốn làm thế nào?</h2>
           <div class="che-do">
@@ -705,7 +754,8 @@
     return `${hangChuong()}<div class="lam"><div>${theCau(b, b.ds[b.i], "lam")}
       <div class="dieu"><button class="nut" data-viec="truoc" ${b.i ? "" : "disabled"}>Câu trước</button>
       <button class="nut mo-bang" data-viec="mo-bang">${IC.luoi}${b.i + 1}/${n}</button>
-      <button class="nut dam tiep" data-viec="tiep" ${b.i < n - 1 ? "" : "disabled"}>Câu tiếp</button></div></div>
+      <button class="nut dam tiep" data-viec="tiep" ${b.i < n - 1 ? "" : "disabled"}>Câu tiếp</button></div>
+      <p class="phim-tat" aria-hidden="true"><kbd>A</kbd>–<kbd>D</kbd> hoặc <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án · <kbd>Enter</kbd> câu tiếp · <kbd>←</kbd><kbd>→</kbd> chuyển câu · <kbd>F</kbd> xem lại sau</p></div>
       <div class="keo-chia" role="separator" aria-orientation="vertical" aria-label="Kéo để đổi độ rộng khung câu hỏi" tabindex="0" title="Kéo để phóng to / thu nhỏ khung câu hỏi · bấm đúp để về mặc định"><i></i></div>
       <aside class="giay ben"><div class="bang">${veBang(b)}</div></aside></div>`;
   }
@@ -807,6 +857,7 @@
     } else {
       const moiLam = !b.tl[qi];
       b.tl[qi] = key; if (moiLam) hoatDong();
+      if (b.kieu === "luyen" && moiLam && chamDuoc(q)) ghiSai(q, dungKhong(q, key));
       if (b.kieu === "luyen") AM(dungKhong(q, key) ? "dung" : "sai"); else AM("chon");
       if (b.kieu === "luyen") bao(dungKhong(q, key) ? "Chính xác" : "Chưa đúng, đáp án " + q.ans.map((k) => chuHien(q, b, qi, k)).join(", "));
     }
@@ -815,6 +866,7 @@
   function kiemNhieu(qi) { // chấm câu nhiều đáp án (chế độ luyện tập)
     const b = bai(), q = QS()[qi]; if (!tam.size) return;
     b.tl[qi] = [...tam].sort().join(","); tam = new Set(); hoatDong();
+    if (chamDuoc(q)) ghiSai(q, dungKhong(q, b.tl[qi]));
     AM(dungKhong(q, b.tl[qi]) ? "dung" : "sai"); vuaChon = +qi; veLai();
   }
   function veLai() { const y = scrollY; ve(); scrollTo(0, y); }
@@ -835,6 +887,7 @@
   }
 
   function ketThuc(b) {
+    if (b.kieu !== "luyen") { const qs = QS(); for (const qi in b.tl) { const q = qs[qi]; if (q && chamDuoc(q) && b.tl[qi] !== "R") ghiSai(q, dungKhong(q, b.tl[qi])); } }
     ghiLuot(b); luuKq(trangThaiCau());
     const d = demDiem(b), diem = d.cham ? Math.round((d.dung / d.cham) * 100) / 10 : 0;
     soDem = diem; ve(); scrollTo(0, 0); AM("ketQua", diem);
@@ -916,7 +969,8 @@
     if (d.onChuong || d.onNgay) { S.tab = "tn"; S.chap = +(d.onChuong || d.onNgay); S.set = d.onBo || "main"; S.man = "dau"; AM("bam"); ve(); scrollTo(0, 0); return; }
     if (d.diLy) { S.tab = "ly"; S.chap = +d.diLy; S.view = d.diView; AM("bam"); ve(); scrollTo(0, 0); return; }
     if (d.tab) { S.tab = d.tab; theThuTu = null; ve(); scrollTo(0, 0); return; }
-    if (d.chuong) { S.chap = +d.chuong; if (laTH()) { S.set = "main"; if (S.chap === -1 && S.chon.kieu === "luyen") S.chon.kieu = "thi"; } S.man = "dau"; anhMo = null; ve(); return; }
+    if (d.chuong) { S.chap = +d.chuong; if (S.chap === -3) { S.set = "main"; lamMoiHs(); } if (laTH()) { S.set = "main"; if (S.chap === -1 && S.chon.kieu === "luyen") S.chon.kieu = "thi"; } S.man = "dau"; anhMo = null; ve(); return; }
+    if (d.onHs !== undefined) { S.tab = "tn"; S.chap = -3; S.set = "main"; lamMoiHs(); S.chon.kieu = "luyen"; S.man = "dau"; AM("bam"); ve(); scrollTo(0, 0); return; }
     if (d.onTh !== undefined) { S.tab = "tn"; S.chap = -1; S.set = "main"; S.chon.kieu = "thi"; S.man = "dau"; AM("bam"); ve(); scrollTo(0, 0); return; }
     if (d.bo) { S.set = d.bo; S.man = "dau"; ve(); return; }
     if (d.view) { S.view = d.view; ve(); return; }
@@ -1030,6 +1084,8 @@
     else if (e.key === "ArrowRight") { e.preventDefault(); toiCau(b.i + 1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); toiCau(b.i - 1); }
     else if (e.key === "Enter" && q.multi && tam.size) kiemNhieu(qi);
+    else if (e.key === "Enter" && !e.target.closest("button,a,summary,label")) { e.preventDefault(); if (b.i < b.ds.length - 1) toiCau(b.i + 1); }
+    else if (e.key.toLowerCase() === "f" && q.opts.length < 6) { b.co[qi] ? delete b.co[qi] : (b.co[qi] = true); AM(b.co[qi] ? "mo" : "dong"); veLai(); }
   });
   // đồng hồ thi thử
   setInterval(() => {
