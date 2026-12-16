@@ -164,7 +164,9 @@
     }
     luu();
     const kMan = [S.tab, S.chap, S.view, S.man, S.set].join();
-    if (kMan !== manCu) { manCu = kMan; m.classList.remove("vao"); void m.offsetWidth; m.classList.add("vao"); }
+    // hiệu ứng xuất hiện chỉ chạy khi sang màn mới; vẽ lại cùng màn (bấm chọn, đánh dấu...) thì không chạy lại
+    if (kMan !== manCu) { manCu = kMan; m.classList.remove("vao"); void m.offsetWidth; m.classList.add("vao"); clearTimeout(ve.hen); ve.hen = setTimeout(() => m.classList.remove("vao"), 700); }
+    else m.classList.remove("vao");
     if (S.tab === "ly" && S.view === "sodo") requestAnimationFrame(() => veDay(true));
     sauKhiVe();
   }
@@ -430,7 +432,7 @@
     const chung = (window.MEO.chung || []).map(([t, g]) => `<li><b>${esc(t)}.</b> ${dam(g)}</li>`).join("");
     return `<div class="tt">
       <section class="bia tt-bia"><div><span class="ten-bo">Chương ${esc(c.id)} · Trọng tâm</span><h2>${esc(tenC(c))}</h2><p>${esc(M.tom)}</p></div>
-        <div class="tt-tien"><b>${nam.size}/${n}</b><span>ý đã nắm</span><i style="--p:${n ? nam.size / n : 0}"></i></div></section>
+        <div class="tt-tien" style="--p:${n ? nam.size / n : 0}"><b>${nam.size}/${n}</b><span>ý đã nắm</span><i style="--p:${n ? nam.size / n : 0}"></i></div></section>
       <section class="giay tt-khoi"><h2>⭐ Điểm quan trọng nhất cần nhớ</h2><p class="nho" style="margin:0 0 12px">Bấm vào một ý khi bạn đã tự nhắc lại được nó mà không cần nhìn.</p><ol class="tt-ds">${diem}</ol></section>
       <section class="giay tt-khoi"><h2>🧠 Mẹo ghi nhớ</h2><div class="meo-luoi">${meo}</div></section>
       ${so ? `<section class="giay tt-khoi"><h2>⚖️ Bảng so sánh dễ nhầm</h2>${so}</section>` : ""}
@@ -772,7 +774,13 @@
       t.setAttribute("aria-expanded", !S.dong[k]); const ul = t.nextElementSibling; if (ul) ul.hidden = !!S.dong[k]; AM(S.dong[k] ? "dong" : "mo"); luu(); veDay(); return; }
     if (d.nam) { const id = chap().id, s = new Set(S.nam[id] || []), i = +d.nam;
       if (s.has(i)) { s.delete(i); AM("chua"); } else { s.add(i); AM("thuoc"); const r = t.getBoundingClientRect(); phaoGiay(r.right - 30, r.top + r.height / 2, 10); }
-      S.nam[id] = [...s]; if (s.has(i)) hoatDong(); veLai(); return; }
+      S.nam[id] = [...s]; if (s.has(i)) hoatDong(); luu();
+      // chỉ đổi ô vừa bấm + vòng tiến độ, không vẽ lại cả trang
+      const li = t.closest("li"), co = s.has(i); li.classList.toggle("nam", co); t.setAttribute("aria-pressed", co);
+      t.classList.remove("vua"); if (co) { void t.offsetWidth; t.classList.add("vua"); }
+      const n = (window.MEO.chuong[id] || { diem: [] }).diem.length, v = $(".tt-tien");
+      if (v) { v.querySelector("b").textContent = `${s.size}/${n}`; v.style.setProperty("--p", n ? s.size / n : 0); }
+      return; }
     if (d.anh) { anhMo = anhMo === +d.anh ? null : +d.anh; veLai(); return; }
     switch (d.viec) {
       case "ve-dau": S.tab = "tq"; ve(); scrollTo(0, 0); break;

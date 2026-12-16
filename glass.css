@@ -219,3 +219,9 @@ button.o:hover:not(:disabled){transform:translateY(-2px);border-color:color-mix(
 .so-cau{grid-template-columns:repeat(2,minmax(0,1fr))}
 .o-thi .uu{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}
 .o-thi .uu small{grid-column:2;padding-left:0}
+/* trọng tâm: dấu tick chỉ nảy ở ý vừa bấm, không nảy lại các ý đã nắm */
+.nam .tt-ok{animation:none}
+.tt-y.vua .tt-ok{animation:tick-nay .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tick-nay{0%{transform:scale(.4) rotate(-30deg)}60%{transform:scale(1.25) rotate(8deg)}100%{transform:none}}
+.tt-tien{transition:background .4s}
+@media(prefers-reduced-motion:reduce){.tt-y.vua .tt-ok{animation:none}}
