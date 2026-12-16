@@ -272,3 +272,13 @@ html,body{overflow-x:clip}
 @media print{.dau,#thanh,.chuong,.dn-loc,.dn-bia,.loc,.phao-cv,.goi-y,body::before,body::after{display:none!important}
   body{background:#fff!important}.giay{box-shadow:none!important;background:#fff!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .dn{padding:4px 0;font-size:11px}.dn-a{color:#000}.dn-o li.d{color:#000;text-decoration:underline}}
+/* xem nhanh đáp án: đáp án đúng nổi bật trong danh sách đủ phương án */
+.dn-o{display:grid;gap:4px;margin-top:6px}
+.dn-o li{padding:5px 10px;border-radius:9px;border:1px solid transparent}
+.dn-o li b{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;border-radius:6px;background:var(--n0);font:700 .78rem "Space Grotesk",sans-serif;color:var(--phu)}
+.dn-o li.d{background:linear-gradient(90deg,rgba(34,197,94,.2),rgba(20,184,166,.1));border-color:rgba(34,197,94,.55);color:#14532d;box-shadow:0 6px 14px -10px #16a34a}
+.dn-o li.d b{background:linear-gradient(135deg,#22c55e,#14b8a6);color:#fff}
+.dn-o li.d::after{content:"✓ Đáp án";float:right;margin-left:8px;font:700 .72rem "Space Grotesk",sans-serif;color:#15803d}
+:root[data-theme=dark] .dn-o li.d{color:#bbf7d0;border-color:rgba(74,222,128,.5)}
+:root[data-theme=dark] .dn-o li.d::after{color:#4ade80}
+@media print{.dn-o li.d{background:none;border:1px solid #000;box-shadow:none;color:#000}.dn-o li.d b{background:#000}}
