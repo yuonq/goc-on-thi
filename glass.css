@@ -243,3 +243,14 @@ button.o:hover:not(:disabled){transform:translateY(-2px);border-color:color-mix(
 /* hiệu ứng trượt câu (translateX) không được làm trang rộng ra: trên điện thoại trang sẽ thu nhỏ rồi bật lại (giật) */
 html,body{overflow-x:clip}
 .phao-cv{width:100%;height:100%}
+/* ===== Vì sao đúng / sai ===== */
+.vi-sao{margin-top:12px;padding-top:10px;border-top:1px dashed color-mix(in srgb,currentColor 25%,transparent)}
+.vs-tg{font:700 .9rem "Space Grotesk",sans-serif;margin:0 0 4px;color:var(--chu)}
+.vi-sao p,.vi-sao li{margin:4px 0;line-height:1.55;color:var(--chu)}
+.vs-d b{color:#15803d}:root[data-theme=dark] .vs-d b{color:#4ade80}
+.vi-sao ul{margin:4px 0;padding-left:0;list-style:none}
+.vi-sao li b{color:#b91c1c}:root[data-theme=dark] .vi-sao li b{color:#f87171}
+.vi-sao li.ban-chon{background:color-mix(in srgb,#ef4444 10%,transparent);border-radius:8px;padding:4px 8px;margin-left:-8px}
+.vi-sao li em{font-style:normal;color:var(--phu);font-size:.85em}
+.vs-nghi{display:flex;gap:6px;color:#b45309!important}.vs-nghi svg{width:16px;height:16px;flex:none;margin-top:3px}
+.vi-sao small{display:block;margin-top:6px;color:var(--phu);font-size:.75rem}

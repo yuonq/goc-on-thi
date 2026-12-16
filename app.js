@@ -682,10 +682,11 @@
         const dap = q.ans.map((k) => chuHien(q, b, qi, k)).join(", ");
         const ban = v ? v.split(",").map((k) => chuHien(q, b, qi, k)).join(", ") : "";
         const ghi = q.note ? `<p>${esc(q.note.replace(/^([A-H]):/gm, (m0, k) => chuHien(q, b, qi, k) + ":"))}</p>` : "";
+        const vs = viSao(q, b, qi, v);
         if (!q.ans.length) h += `<div class="giai${fx ? " truot" : ""} g-tt"><p class="tg">File gốc không đánh dấu đáp án câu này</p>${ghi}${q.img ? "<p>Bấm \"Ảnh gốc\" để đối chiếu.</p>" : ""}</div>`;
-        else if (!v) h += `<div class="giai${fx ? " truot" : ""} g-sai"><p class="tg">Chưa làm. Đáp án ${esc(dap)}</p>${ghi}</div>`;
-        else if (dungKhong(q, v)) h += `<div class="giai${fx ? " truot" : ""}"><p class="tg">Chính xác! Đáp án ${esc(dap)}</p>${ghi}</div>`;
-        else h += `<div class="giai${fx ? " truot" : ""} g-sai"><p class="tg">Chưa đúng, bạn chọn ${esc(ban)}. Đáp án ${esc(dap)}</p>${ghi}</div>`;
+        else if (!v) h += `<div class="giai${fx ? " truot" : ""} g-sai"><p class="tg">Chưa làm. Đáp án ${esc(dap)}</p>${ghi}${vs}</div>`;
+        else if (dungKhong(q, v)) h += `<div class="giai${fx ? " truot" : ""}"><p class="tg">Chính xác! Đáp án ${esc(dap)}</p>${ghi}${vs}</div>`;
+        else h += `<div class="giai${fx ? " truot" : ""} g-sai"><p class="tg">Chưa đúng, bạn chọn ${esc(ban)}. Đáp án ${esc(dap)}</p>${ghi}${vs}</div>`;
       }
     }
     if (hien || ((q.memo || q.open) && (v || b.xong))) {
@@ -695,6 +696,21 @@
     }
     if (q.img && anhMo === qi) h += `<div class="anh-goc"><img src="${q.img}" alt="Ảnh gốc câu ${esc(q.n)}" data-zoom></div>`;
     return h + `</div></article>`;
+  }
+  /* giải thích vì sao đúng / vì sao sai (giaithich.js, do trợ lý soạn) */
+  function viSao(q, b, qi, v) {
+    const G = window.GIAI || {}, set = q.os || S.set, ch = q.ch || chap().id;
+    let g = G[set + "|" + ch + "|" + q.idx], chiDung = false;
+    if (!g) { const d = (q.dup || []).find((x) => x.set === "pdf" && G["main|" + x.chap + "|" + x.idx]); if (d) { g = G["main|" + d.chap + "|" + d.idx]; chiDung = true; } }
+    if (!g) return "";
+    const chon = new Set(v ? v.split(",") : []);
+    const sai = chiDung ? [] : Object.keys(g.s || {}).filter((k) => q.opts.some((o) => o[0] === k) && !q.ans.includes(k))
+      .map((k) => [chuHien(q, b, qi, k), k]).sort((x, y) => x[0].localeCompare(y[0]));
+    return `<div class="vi-sao"><p class="vs-tg">Vì sao?</p>
+      <p class="vs-d"><b>${esc(q.ans.map((k) => chuHien(q, b, qi, k)).join(", "))} đúng:</b> ${esc(g.d)}</p>
+      ${sai.length ? `<ul>${sai.map(([n, k]) => `<li class="${chon.has(k) ? "ban-chon" : ""}"><b>${esc(n)} sai:</b> ${esc(g.s[k])}${chon.has(k) ? " <em>(bạn chọn)</em>" : ""}</li>`).join("")}</ul>` : ""}
+      ${g.nghi ? `<p class="vs-nghi">${IC.canh}${esc(g.nghi)}</p>` : ""}
+      <small>Giải thích do trợ lý soạn theo kiến thức giáo trình, nên đối chiếu khi có chỗ chưa chắc.</small></div>`;
   }
   function chonDap(qi, pos) {
     const b = bai(), q = QS()[qi];
