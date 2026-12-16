@@ -68,6 +68,7 @@
     const d = snap.data();
     if (xongDau && d.dev === DEV) return;
     let tk; try { tk = JSON.parse(d.s); } catch { return; }
+    if (window.TCTT.chuyen) tk = window.TCTT.chuyen(tk); // tiến độ từ máy chưa cập nhật: đổi vị trí câu trước khi gộp
     const r = gop(S, tk);
     lanCuoi = d.t; xongDau = true;
     if (chuKy(r) !== chuKy(S)) { window.TCTT.dat(r); if (d.dev !== DEV) loi("Đã đồng bộ tiến độ từ thiết bị khác"); }

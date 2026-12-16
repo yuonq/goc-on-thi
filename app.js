@@ -101,9 +101,36 @@
   S = Object.assign(moi(), S);
   if (S.chap !== -1 && !D.chapters[S.chap]) S.chap = 0;
   if (!SETS.some((x) => x.id === S.set)) S.set = "main";
+  // Bộ câu hỏi đã bỏ câu lặp trong cùng bộ: chuyển tiến độ cũ (lưu theo vị trí câu) sang vị trí mới.
+  // Mỗi câu giữ "idx" gốc nên tính được vị trí cũ -> mới. Bài "Ôn thi tổng hợp" dở dang không chuyển được thì bỏ.
+  const PHIEN_IDX = 2;
+  function chuyenChiSo(x) {
+    if (!x || x.vIdx === PHIEN_IDX) return x;
+    const bang = (key) => {
+      const [cid, set] = key.split("|"), c = D.chapters.find((y) => y.id === cid);
+      if (!c || !SETS.some((y) => y.id === set)) return null;
+      const qs = quizOf(c, set);
+      if (qs.every((q, i) => q.idx === undefined || q.idx === i)) return null;
+      const m = {}; qs.forEach((q, i) => { m[q.idx] = i; }); return m;
+    };
+    const doi = (o, m) => { const r = {}; for (const k in o || {}) if (m[k] !== undefined) r[m[k]] = o[k]; return r; };
+    for (const k of Object.keys(x.bai || {})) {
+      if (k.startsWith("TH|")) { if (!x.bai[k].xong) delete x.bai[k]; continue; }
+      const m = bang(k); if (!m) continue;
+      const b = x.bai[k], cu = (b.ds || [])[b.i];
+      b.ds = (b.ds || []).map((i) => m[i]).filter((i) => i !== undefined);
+      b.tl = doi(b.tl, m); b.co = doi(b.co, m); b.tron = doi(b.tron, m);
+      const moiI = cu !== undefined && m[cu] !== undefined ? b.ds.indexOf(m[cu]) : Math.min(b.i || 0, b.ds.length - 1);
+      b.i = Math.max(0, moiI);
+    }
+    for (const k of Object.keys(x.kq || {})) { if (k.startsWith("TH|")) continue; const m = bang(k); if (m) x.kq[k] = doi(x.kq[k], m); }
+    x.vIdx = PHIEN_IDX;
+    return x;
+  }
+  chuyenChiSo(S);
   const luu = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} if (window.__dongBo) window.__dongBo(); };
   // cầu nối cho dongbo.js (đồng bộ tài khoản): đọc / thay toàn bộ trạng thái
-  window.TCTT = { lay: () => S, dat: (x) => { S = Object.assign(moi(), x); luu(); ve(); }, moi };
+  window.TCTT = { lay: () => S, dat: (x) => { S = chuyenChiSo(Object.assign(moi(), x)); luu(); ve(); }, moi, chuyen: chuyenChiSo };
 
   function chuyenDuLieuCu() { // tiến độ của giao diện cũ
     try {
