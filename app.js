@@ -263,7 +263,7 @@
   function hangChuong() {
     return `<nav class="chuong" aria-label="Chọn chương">${D.chapters.map((c, i) =>
       `<button class="nut" data-chuong="${i}" aria-pressed="${i === S.chap}" title="${esc(tenC(c))}">Chương ${esc(c.id)}</button>`).join("")}${S.tab === "tn"
-      ? `<button class="nut chip-th" data-chuong="-1" aria-pressed="${S.chap === -1}" title="Đề trộn câu của cả 8 chương">Ôn thi tổng hợp</button>`
+      ? `<i class="xuong-dong" aria-hidden="true"></i><button class="nut chip-th" data-chuong="-1" aria-pressed="${S.chap === -1}" title="Đề trộn câu của cả 8 chương">Ôn thi tổng hợp</button>`
         + (coLeak ? `<button class="nut chip-th chip-tl" data-chuong="-2" aria-pressed="${laTL()}" title="Toàn bộ câu Đề leak của 8 chương">Tổng hợp đề leak</button>` : "") : ""}</nav>`;
   }
 

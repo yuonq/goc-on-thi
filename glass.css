@@ -310,3 +310,6 @@ svg.ic{overflow:visible;filter:drop-shadow(0 2px 3px rgba(30,27,75,.18))}
 /* chip "Tổng hợp đề leak": tông hồng–tím để tách khỏi "Ôn thi tổng hợp" */
 .chip-tl{background:linear-gradient(135deg,#ec4899,#8b5cf6)!important;box-shadow:0 8px 18px -10px #8b5cf6!important}
 .chip-tl[aria-pressed=true]{outline-color:#f9a8d4}
+/* hai mục tổng hợp nằm chung một hàng riêng dưới hàng chương */
+.chuong .xuong-dong{flex-basis:100%;height:0;margin:0;padding:0}
+@media(max-width:720px){.chuong .xuong-dong{display:none}} /* điện thoại: hàng chương cuộn ngang, hai mục tổng hợp nối tiếp ngay sau */
