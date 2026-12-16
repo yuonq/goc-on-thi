@@ -91,7 +91,7 @@
   /* ---------------- trạng thái (tự lưu) ---------------- */
   const LS = "tctt2";
   const moi = () => ({ tab: "tq", ngay: [], dem: {}, lichSu: [], huy: {}, chap: 0, set: "main", view: "trang", man: "dau", bai: {}, dong: {}, nam: {},
-    chon: { kieu: "luyen", xaoCau: false, xaoDap: false, phut: {} },
+    chon: { kieu: "luyen", xaoCau: false, xaoDap: false, phut: {}, so: "60", uuTien: true }, kq: {},
     the: { thuoc: [], tron: false, chua: false, i: 0 } });
   let S = null;
   try { S = JSON.parse(localStorage.getItem(LS)); } catch {}
@@ -145,6 +145,8 @@
 
   /* ---------------- khung chung ---------------- */
   function ve() {
+    { const b = S.tab === "tn" ? bai() : null;
+      if (b && b.kieu === "thi" && !b.xong && b.het && Date.now() >= b.het) { b.xong = true; b.conLai = 0; S.man = "kq"; locKq = "het"; setTimeout(() => { ketThuc(b); bao("Hết giờ khi bạn đi vắng, bài đã được nộp"); }); } }
     document.querySelectorAll("#the button").forEach((b) => b.toggleAttribute("aria-current", b.dataset.tab === S.tab));
     $("#nut-nen").innerHTML = document.documentElement.dataset.theme === "dark" ? IC.trang : IC.toi;
     const tat = localStorage.getItem("tctt_am") === "tat";
@@ -475,7 +477,8 @@
   /* ---------------- TRẮC NGHIỆM: màn bắt đầu ---------------- */
   function veDau() {
     const c = chap(), qs = QS(), cham = qs.filter(chamDuoc).length, b = bai();
-    const phut = S.chon.phut[K()] || Math.max(10, Math.round(cham * 0.75));
+    const soCau = soChon() === "het" ? cham : Math.min(cham, +soChon());
+    const phut = S.chon.phut[K()] || soCau, tt = demTrangThai();
     const bo = `<div class="loc" aria-label="Bộ đề">${SETS.map((x) => {
       const n = quizOf(c, x.id).length;
       return `<button class="nut" data-bo="${x.id}" aria-pressed="${x.id === S.set}" ${n ? "" : "disabled"}>${esc(x.name)} (${n})</button>`;
@@ -489,25 +492,55 @@
         <form class="giay chon" id="chon"><h2>Bạn muốn làm thế nào?</h2>
           <div class="che-do">
             <label><input type="radio" name="kieu" value="luyen" ${S.chon.kieu !== "thi" ? "checked" : ""}><span><b>Luyện tập</b><small>Chọn xong hiện ngay đáp án và lời giải. Gồm cả câu tự luận ngắn, mệnh đề ghi nhớ.</small></span></label>
-            <label><input type="radio" name="kieu" value="thi" ${S.chon.kieu === "thi" ? "checked" : ""}><span><b>Thi thử</b><small>Chỉ các câu chấm điểm, đồng hồ đếm ngược, nộp bài xong mới xem đáp án.</small></span></label>
+            <label><input type="radio" name="kieu" value="thi" ${S.chon.kieu === "thi" ? "checked" : ""}><span><b>Thi thử</b><small>Chọn số câu (mini test đến 60 câu/60 phút), ưu tiên câu sai, đồng hồ chạy như phòng thi, nộp bài mới xem đáp án.</small></span></label>
           </div>
           <div class="tuy">
             <label><input type="checkbox" name="xaoCau" ${S.chon.xaoCau ? "checked" : ""}> Xáo trộn thứ tự câu hỏi</label>
             <label><input type="checkbox" name="xaoDap" ${S.chon.xaoDap ? "checked" : ""}> Xáo trộn thứ tự đáp án</label>
-            <label id="o-phut" ${S.chon.kieu === "thi" ? "" : "hidden"}>Thời gian <input type="number" name="phut" min="1" max="300" value="${phut}"> phút</label>
           </div>
+          <fieldset class="o-thi" id="o-thi" ${S.chon.kieu === "thi" ? "" : "hidden"}><legend>Đề thi thử</legend>
+            <div class="so-cau">${[["15", "Mini test", "15 câu · 15 phút"], ["30", "Vừa", "30 câu · 30 phút"], ["60", "Như thi thật", "60 câu · 60 phút"], ["het", "Cả chương", `${cham} câu · ${cham} phút`]].map(([v, t, m]) =>
+              `<label><input type="radio" name="so" value="${v}" ${soChon() === v ? "checked" : ""} ${v !== "het" && +v > cham ? "disabled" : ""}><span><b>${t}</b><small>${m}</small></span></label>`).join("")}</div>
+            <label class="uu"><input type="checkbox" name="uuTien" ${S.chon.uuTien !== false ? "checked" : ""}> Ưu tiên câu từng làm sai, rồi tới câu chưa làm
+              <small>Hiện có ${tt.sai} câu sai · ${tt.chua} câu chưa làm · ${tt.dung} câu đã đúng</small></label>
+            <label>Thời gian <input type="number" name="phut" min="1" max="300" value="${phut}"> phút</label>
+            <p class="nho">Đồng hồ chạy liên tục như phòng thi, kể cả khi bạn rời trang hay đóng máy. Hết giờ, bài tự nộp.</p>
+          </fieldset>
           <div class="hang"><button class="nut dam" type="submit">${b ? "Bắt đầu lượt mới" : "Bắt đầu"}</button>${dang}${cu}</div>
-          <p class="nho">Bài làm tự lưu trên máy này. Rời khỏi bài thì đồng hồ tạm dừng.</p>
+          <p class="nho">Bài làm tự lưu trên máy này.</p>
         </form>
       </div>`;
   }
+  function soChon() { return S.chon.so || "60"; }
+  function trangThaiCau() { // qi -> 1 đúng / 0 sai ở lần làm gần nhất; không có = chưa làm
+    const m = Object.assign({}, (S.kq || {})[K()]), b = bai(), qs = QS();
+    if (b && (b.kieu === "luyen" || b.xong)) for (const qi in b.tl) { const q = qs[qi]; if (q && chamDuoc(q) && b.tl[qi] !== "R") m[qi] = dungKhong(q, b.tl[qi]) ? 1 : 0; }
+    return m;
+  }
+  function demTrangThai() {
+    const m = trangThaiCau(), qs = QS(); let sai = 0, chua = 0, dung = 0;
+    qs.forEach((q, i) => { if (!chamDuoc(q)) return; m[i] === 0 ? sai++ : m[i] === 1 ? dung++ : chua++; });
+    return { sai, chua, dung };
+  }
   function batDau(ds) {
     const qs = QS(), kieu = ds ? "luyen" : S.chon.kieu;
-    if (!ds) { ds = qs.map((_, i) => i); if (kieu === "thi") ds = ds.filter((i) => chamDuoc(qs[i])); if (S.chon.xaoCau) ds = tron(ds); }
+    const m = trangThaiCau(); S.kq = S.kq || {}; S.kq[K()] = m; // giữ kết quả lượt cũ trước khi thay
+    if (!ds) {
+      ds = qs.map((_, i) => i);
+      if (kieu === "thi") {
+        ds = ds.filter((i) => chamDuoc(qs[i]));
+        const n = soChon() === "het" ? ds.length : Math.min(ds.length, +soChon());
+        const chon = S.chon.uuTien !== false
+          ? [...tron(ds.filter((i) => m[i] === 0)), ...tron(ds.filter((i) => m[i] === undefined)), ...tron(ds.filter((i) => m[i] === 1))]
+          : tron(ds);
+        ds = chon.slice(0, n);
+        ds = S.chon.xaoCau ? tron(ds) : ds.sort((a, b) => a - b);
+      } else if (S.chon.xaoCau) ds = tron(ds);
+    }
     const t = {};
     if (S.chon.xaoDap) ds.forEach((i) => { const q = qs[i]; if (q.opts.length > 1 && !q.tf) t[i] = tron(q.opts.map((_, k) => k)); });
-    const phut = S.chon.phut[K()] || Math.max(10, Math.round(ds.length * 0.75));
-    S.bai[K()] = { kieu, ds, tron: t, tl: {}, co: {}, i: 0, xong: false, conLai: kieu === "thi" ? phut * 60 : null };
+    const phut = S.chon.phut[K()] || ds.length;
+    S.bai[K()] = { kieu, ds, tron: t, tl: {}, co: {}, i: 0, xong: false, conLai: kieu === "thi" ? phut * 60 : null, het: kieu === "thi" ? Date.now() + phut * 60000 : null };
     S.man = "lam"; tam = new Set(); anhMo = null; tienCu = 0; AM("mo"); ve(); scrollTo(0, 0);
   }
 
@@ -647,7 +680,7 @@
   }
 
   function ketThuc(b) {
-    ghiLuot(b);
+    ghiLuot(b); S.kq = S.kq || {}; S.kq[K()] = trangThaiCau();
     const d = demDiem(b), diem = d.cham ? Math.round((d.dung / d.cham) * 100) / 10 : 0;
     soDem = diem; ve(); scrollTo(0, 0); AM("ketQua", diem);
   }
@@ -773,8 +806,10 @@
   document.addEventListener("change", (e) => {
     const f = e.target.form; if (!f || f.id !== "chon") return;
     S.chon.kieu = f.kieu.value; S.chon.xaoCau = f.xaoCau.checked; S.chon.xaoDap = f.xaoDap.checked;
+    S.chon.so = f.so.value; S.chon.uuTien = f.uuTien.checked;
+    if (e.target.name === "so") { const c = QS().filter(chamDuoc).length; f.phut.value = S.chon.so === "het" ? c : Math.min(c, +S.chon.so); }
     const p = Math.round(+f.phut.value); if (p >= 1 && p <= 300) S.chon.phut[K()] = p;
-    $("#o-phut").hidden = S.chon.kieu !== "thi"; luu();
+    $("#o-thi").hidden = S.chon.kieu !== "thi"; luu();
   });
   document.addEventListener("submit", async (e) => {
     if (e.target.id !== "chon") return; e.preventDefault();
@@ -832,11 +867,13 @@
   });
   // đồng hồ thi thử
   setInterval(() => {
-    if (S.tab !== "tn" || S.man !== "lam" || document.hidden) return;
+    if (S.tab !== "tn" || S.man !== "lam") return;
     const b = bai(); if (!b || b.xong || b.kieu !== "thi") return;
-    b.conLai--;
+    if (!b.het) b.het = Date.now() + b.conLai * 1000; // bài cũ trước khi có đồng hồ thật
+    const truoc = b.conLai; b.conLai = Math.ceil((b.het - Date.now()) / 1000);
+    if (truoc > 300 && b.conLai <= 300 && b.conLai > 0) bao("Còn 5 phút");
     const g = $("#gio"); if (g) { g.innerHTML = IC.gio + mmss(Math.max(0, b.conLai)); g.classList.toggle("gap", b.conLai <= 60); }
-    if (b.conLai % 5 === 0) luu();
+    if (b.conLai % 5 === 0 || truoc - b.conLai > 1) luu();
     if (b.conLai > 0 && b.conLai <= 10) AM("tich");
     if (b.conLai <= 0) { AM("het"); b.xong = true; S.man = "kq"; locKq = "het"; setTimeout(() => ketThuc(b), 500); bao("Hết giờ, bài đã được nộp"); }
   }, 1000);

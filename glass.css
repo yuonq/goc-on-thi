@@ -197,3 +197,25 @@ button.o:hover:not(:disabled){transform:translateY(-2px);border-color:color-mix(
 .dn-so{font:800 2.2rem/1 "Baloo 2",sans-serif;color:#fde68a;-webkit-text-stroke:.1em #b45309;paint-order:stroke fill;text-shadow:.05em .08em 0 #451a03}
 .dem-nguoc>span:nth-child(2){font-weight:700}.dem-nguoc small{display:block;font-weight:400;opacity:.92}
 .dn-doi{margin-left:auto;font-size:.8rem;display:grid;gap:2px;opacity:.9}.dn-doi input{font:inherit;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);color:#fff;padding:3px 6px}
+/* ===== Thi thử: chọn số câu ===== */
+.o-thi{border:1px solid var(--kinh-vien);border-radius:16px;padding:14px 16px 6px;margin:0 0 18px;background:var(--kinh);display:grid;gap:10px}
+.o-thi[hidden]{display:none}
+.o-thi legend{padding:0 6px;font:700 .95rem "Space Grotesk",sans-serif}
+.so-cau{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:620px){.so-cau{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.so-cau label{position:relative;cursor:pointer}
+.so-cau input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.so-cau span{display:grid;gap:2px;padding:10px 12px;border-radius:12px;border:2px solid var(--ke);background:var(--giay);transition:transform .15s,border-color .15s,box-shadow .15s}
+.so-cau b{font:700 .95rem "Space Grotesk",sans-serif}.so-cau small{color:var(--phu);font-size:.78rem;font-variant-numeric:tabular-nums}
+.so-cau label:hover span{transform:translateY(-2px);border-color:var(--nhan)}
+.so-cau input:checked+span{border-color:var(--chinh);background:var(--chinh-nhat);box-shadow:0 8px 18px -10px var(--chinh)}
+.so-cau input:focus-visible+span{outline:3px solid var(--nhan);outline-offset:2px}
+.so-cau input:disabled+span{opacity:.45;cursor:not-allowed;transform:none}
+.o-thi .uu{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:44px}
+.o-thi .uu small{flex-basis:100%;padding-left:28px;color:var(--phu);font-size:.8rem}
+.o-thi>label:not(.uu){display:flex;align-items:center;gap:12px}
+.o-thi input[type=number]{width:84px;min-height:44px;padding:6px 10px;border:1px solid var(--ke-dam);border-radius:8px;background:var(--giay)}
+.o-thi .nho{margin:0 0 6px}
+.so-cau{grid-template-columns:repeat(2,minmax(0,1fr))}
+.o-thi .uu{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}
+.o-thi .uu small{grid-column:2;padding-left:0}
