@@ -69,9 +69,19 @@
 /* ---------- logo ---------- */
 :root[data-giao=pixel] .chu-ve{display:none!important}
 .chu-px{display:none}
-:root[data-giao=pixel] .chu-px{display:flex;gap:1px;font:400 2.1rem/1 var(--f-tieu);padding:4px 0 6px;color:var(--px-xanh)}
-:root[data-giao=pixel] .chu-px i{font-style:normal;display:inline-block;text-shadow:3px 3px 0 var(--px-vang);
+:root[data-giao=pixel] .chu-px{display:flex;align-items:flex-end;gap:2px;font:400 3rem/1 var(--f-tieu);padding:12px 10px 10px 0;color:var(--px-xanh);
+  text-transform:uppercase;letter-spacing:.02em;position:relative}
+/* chữ khối: viền mực, nổi khối vàng 2 bậc rồi bóng mực – như chữ tiêu đề game */
+:root[data-giao=pixel] .chu-px i{font-style:normal;display:inline-block;
+  text-shadow:-2px 0 0 var(--px-muc),2px 0 0 var(--px-muc),0 -2px 0 var(--px-muc),0 2px 0 var(--px-muc),
+    -2px -2px 0 var(--px-muc),2px -2px 0 var(--px-muc),-2px 2px 0 var(--px-muc),2px 2px 0 var(--px-muc),
+    4px 4px 0 var(--px-vang),6px 6px 0 var(--px-vang),8px 8px 0 var(--px-muc);
   animation:px-nhun 1.6s steps(2) infinite;animation-delay:calc(var(--n) * .2s)}
+:root[data-giao=pixel] .chu-px i:nth-of-type(n+4):nth-of-type(-n+5){color:var(--px-do)}   /* "ÔN" đỏ làm điểm nhấn */
+:root[data-giao=pixel] .px-logo-ic{width:46px!important;height:46px!important;margin-right:10px;align-self:center;animation:px-nhun 1.2s steps(2) infinite}
+:root[data-giao=pixel] .px-lap{position:absolute;right:-4px;top:0;width:12px;height:12px;text-decoration:none;
+  background:linear-gradient(var(--px-vang) 0 0) 4px 0/4px 12px no-repeat,linear-gradient(var(--px-vang) 0 0) 0 4px/12px 4px no-repeat;animation:px-lap 1.4s steps(1) infinite}
+@keyframes px-lap{0%,60%{opacity:1;transform:scale(1)}30%{transform:scale(1.5)}80%,100%{opacity:0}}
 :root[data-giao=pixel] .chu-px b{width:.35em}
 :root[data-giao=pixel] .hieu small{color:var(--phu)!important;opacity:1}
 
@@ -241,7 +251,7 @@
   :root[data-giao=pixel] .px-than{background-size:64px 36px;animation-name:px-buoc-nho}
   :root[data-giao=pixel] .px-than.nhay{animation-name:px-buoc-nho,px-nhay}
   :root[data-giao=pixel] .px-troi{display:none}
-  :root[data-giao=pixel] .chu-px{font-size:1.7rem}
+  :root[data-giao=pixel] .chu-px{font-size:1.6rem;padding:8px 8px 8px 0}:root[data-giao=pixel] .px-logo-ic{width:26px!important;height:26px!important;margin-right:6px}
   :root[data-giao=pixel] .the button{font-size:.85rem!important}
   :root[data-giao=pixel] .cau-dau .nut{font-size:0!important}}
 @keyframes px-buoc-nho{to{background-position:-64px 0}}
