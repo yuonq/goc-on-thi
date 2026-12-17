@@ -352,3 +352,7 @@ svg.ic{overflow:visible;filter:drop-shadow(0 2px 3px rgba(30,27,75,.18))}
 .bxh-chan{display:flex;gap:10px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px;font-size:.9rem;color:var(--phu)}
 .bxh-chan b{color:var(--chu)}
 @media(max-width:620px){.bxh-ds li{grid-template-columns:32px minmax(0,1fr) 56px;gap:8px}.bxh-so{grid-column:2/4;grid-row:2}.bxh-pt{grid-row:1;grid-column:3}}
+.bxh-ten{display:flex;align-items:center;gap:10px}
+.bxh-av{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 0;background:#fff;border:2px solid var(--kinh-vien);image-rendering:pixelated}
+.bxh-av.rieng{background:#dbe7ff;image-rendering:auto}
+@media(max-width:620px){.bxh-av{width:32px;height:32px}}

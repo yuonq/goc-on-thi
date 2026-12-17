@@ -90,6 +90,22 @@
     } catch (e) { bxhDs = bxhDs || []; bxhLuc = Date.now(); console.warn("bxh", e); }
     bxhDangTai = false; veBxh();
   }
+  // avatar: ảnh riêng gắn theo uid (ảnh do chủ web cung cấp), còn lại là hình pixel 5×5 đối xứng sinh từ uid
+  const AV_RIENG = { bm3yOTN9aEZ9osAeIFDc3Ps6TKt1: "img/av-nam.png" }; // "Bông tuyết"
+  const avCache = new Map();
+  function avatar(id) {
+    if (AV_RIENG[id]) return AV_RIENG[id];
+    if (avCache.has(id)) return avCache.get(id);
+    let h = 2166136261; for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+    const mau = `hsl(${h % 360} 70% 55%)`, nen = `hsl(${h % 360} 80% 93%)`;
+    let r = `<rect width="7" height="7" fill="${nen}"/>`;
+    for (let y = 0; y < 5; y++) for (let x = 0; x < 3; x++) {
+      h = Math.imul(h ^ (h >>> 13), 2246822507) >>> 0;
+      if (h & 1) { r += `<rect x="${1 + x}" y="${1 + y}" width="1" height="1" fill="${mau}"/>`; if (x < 2) r += `<rect x="${5 - x}" y="${1 + y}" width="1" height="1" fill="${mau}"/>`; }
+    }
+    const u = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7 7" shape-rendering="crispEdges">${r}</svg>`);
+    avCache.set(id, u); return u;
+  }
   function veBxh() {
     const ol = document.querySelector("#bxh .bxh-ds"), chan = document.querySelector("#bxh .bxh-chan"); if (!ol) return;
     const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -103,7 +119,7 @@
     else ds.sort((a, b) => b.lam - a.lam || b.pt - a.pt);
     const viTri = nguoi ? ds.findIndex((x) => x.id === nguoi.uid) : -1;
     const dong = (x, i) => `<li class="${x.id === nguoi?.uid ? "toi" : ""}${i < 3 ? " top top" + (i + 1) : ""}"><span class="bxh-hang">${i + 1}</span>
-      <span class="bxh-ten">${esc(x.ten)}${x.id === nguoi?.uid ? " <small>(bạn)</small>" : ""}</span>
+      <span class="bxh-ten"><img class="bxh-av${AV_RIENG[x.id] ? " rieng" : ""}" src="${avatar(x.id)}" alt="" loading="lazy">${esc(x.ten)}${x.id === nguoi?.uid ? " <small>(bạn)</small>" : ""}</span>
       <span class="bxh-so"><b>${x.lam}</b>/${x.tong} câu<i style="--p:${x.tong ? Math.min(1, x.lam / x.tong) : 0}"></i></span>
       <span class="bxh-pt">${x.pt}%<small>đúng</small></span></li>`;
     if (bxhDs === null) ol.innerHTML = `<li class="bxh-trong">Đang tải bảng xếp hạng…</li>`;

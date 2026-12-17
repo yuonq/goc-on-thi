@@ -278,3 +278,4 @@
 :root[data-giao=pixel] .top1 .bxh-hang{background:var(--px-vang);color:#1f2340}:root[data-giao=pixel] .top2 .bxh-hang{background:#dfe4f2;color:#1f2340}:root[data-giao=pixel] .top3 .bxh-hang{background:var(--px-cam);color:#1f2340}
 :root[data-giao=pixel] .bxh-so i{height:8px;border:2px solid var(--px-muc);background:linear-gradient(90deg,var(--px-la) calc(var(--p)*100%),transparent 0)}
 :root[data-giao=pixel] :is(.bxh-pt,.bxh-so b){font-family:var(--f-tieu);font-weight:400}
+:root[data-giao=pixel] .bxh-av{border-radius:0;border:3px solid var(--px-muc)}
