@@ -215,23 +215,48 @@
 :root[data-giao=pixel] .menu-tong i{border:3px solid var(--px-muc)!important;box-shadow:none!important}
 :root[data-giao=pixel] :is(.huy-bao,.goi-y) b{font-family:var(--f-tieu)!important;font-weight:400!important}
 
-/* ---------- dưới đáy: dải cỏ + nhân vật chạy qua lại (pixel-vui.js) ---------- */
+/* ---------- dưới đáy: dải cỏ + sân khấu cho 2 nhân vật (pixel-vui.js) ---------- */
 .px-dat,.px-troi{display:none}
+:root[data-giao=pixel]{--px-nv-h:76px}
 :root[data-giao=pixel] .px-dat{display:block;position:fixed;left:6px;right:6px;bottom:6px;height:var(--px-dat-h);z-index:55;pointer-events:none;
   background:var(--px-u-dat) 0 0/32px 36px repeat-x;border-top:3px solid var(--px-muc)}
-:root[data-giao=pixel] .px-nv{position:absolute;left:0;bottom:calc(100% - 4px);width:48px;height:54px;animation:px-chay 28s linear infinite}
-:root[data-giao=pixel] .px-huong{animation:px-quay 28s steps(1) infinite}
-:root[data-giao=pixel] .px-than{width:48px;height:54px;background:var(--px-u-nv) 0 0/96px 54px no-repeat;animation:px-buoc .36s steps(2) infinite}
-@keyframes px-chay{0%{transform:translateX(-56px)}50%{transform:translateX(calc(100vw - 8px))}100%{transform:translateX(-56px)}}
-@keyframes px-quay{0%{transform:none}50%{transform:scaleX(-1)}}
-@keyframes px-buoc{to{background-position:-96px 0}}
-:root[data-giao=pixel] .px-than.nhay{animation:px-buoc .36s steps(2) infinite,px-nhay .6s steps(6)}
-:root[data-giao=pixel] .px-than.giat{animation:px-giat .6s steps(6)}
-@keyframes px-nhay{0%,100%{transform:translateY(0)}35%,55%{transform:translateY(-44px)}}
-@keyframes px-giat{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-:root[data-giao=pixel] .px-xu{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font:400 1.1rem/1 var(--f-tieu);color:#1f2340;
-  background:var(--px-vang);border:3px solid var(--px-muc);padding:3px 6px;animation:px-xu .9s steps(6) forwards;white-space:nowrap}
-@keyframes px-xu{0%{opacity:0;margin-bottom:0}20%{opacity:1}80%{opacity:1;margin-bottom:40px}100%{opacity:0;margin-bottom:46px}}
+:root[data-giao=pixel] .px-dat::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:calc(var(--px-nv-h) + 22px);
+  background:linear-gradient(to top,var(--px-nen) 45%,transparent);pointer-events:none}
+:root[data-giao=pixel] body{padding-bottom:calc(var(--px-dat-h) + var(--px-nv-h) + 20px)!important}
+:root[data-giao=pixel] .px-san{position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:200px;overflow:hidden}
+:root[data-giao=pixel] :is(.px-vai,.px-vat){position:absolute;left:0;bottom:0}
+:root[data-giao=pixel] .px-than{position:relative}
+:root[data-giao=pixel] .px-than img{display:block;height:var(--px-nv-h);width:auto;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 -2px 0 #fff)}
+:root[data-giao=pixel] .chay .px-than img{animation:px-buoc-nv .32s steps(1) infinite}
+:root[data-giao=pixel] .chay-nhanh .px-than img{animation:px-buoc-nv .2s steps(1) infinite}
+@keyframes px-buoc-nv{0%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-5px) rotate(5deg)}}
+/* súng đồ chơi: chỉ hiện khi đang bắn */
+:root[data-giao=pixel] .px-sung{display:none;position:absolute;right:-14px;top:44%;width:24px;height:12px;background:var(--px-u-sung) 0 0/24px 12px}
+:root[data-giao=pixel] .cam-sung .px-sung{display:block;animation:px-giat-sung .45s steps(2) infinite}
+@keyframes px-giat-sung{50%{transform:translateX(-3px)}}
+/* khủng long */
+:root[data-giao=pixel] .px-kl-hinh{display:block;width:72px;height:60px;background:var(--px-u-kl) 0 0/144px 60px}
+:root[data-giao=pixel] .px-kl.chay .px-kl-hinh,:root[data-giao=pixel] .px-kl.chay-nhanh .px-kl-hinh{animation:px-buoc-kl .22s steps(2) infinite}
+@keyframes px-buoc-kl{to{background-position:-144px 0}}
+/* bong bóng thoại */
+:root[data-giao=pixel] .px-noi{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-30%);white-space:nowrap;
+  font:400 .9rem/1.2 var(--f-tieu);color:#1f2340;background:#fff;border:3px solid var(--px-muc);padding:4px 8px;box-shadow:3px 3px 0 var(--px-muc);
+  animation:px-noi-vao .25s steps(3)}
+:root[data-giao=pixel] .px-noi::after{content:"";position:absolute;left:14px;top:100%;width:8px;height:8px;background:#fff;border:3px solid var(--px-muc);border-top:0;border-left:0;
+  transform:translateY(-4px) rotate(45deg) scale(.8)}
+:root[data-giao=pixel] .px-vai .px-noi{bottom:calc(var(--px-nv-h) + 12px)}
+:root[data-giao=pixel] .px-kl .px-noi{bottom:72px;background:var(--px-do);color:#fff}
+:root[data-giao=pixel] .px-kl .px-noi::after{background:var(--px-do)}
+@keyframes px-noi-vao{from{transform:translateX(-30%) translateY(8px);opacity:0}}
+/* vật phụ */
+:root[data-giao=pixel] .px-chan svg.ic{width:40px;height:40px;display:block}
+:root[data-giao=pixel] .px-slime{width:44px;height:28px;background:var(--px-u-slime) 0 0/44px 28px;animation:px-nhun .5s steps(2) infinite}
+:root[data-giao=pixel] .px-slime.do{background-image:var(--px-u-slime2)}
+:root[data-giao=pixel] .px-dan{width:10px;height:6px;bottom:calc(var(--px-nv-h) * .48);background:var(--px-vang);border:2px solid var(--px-muc)}
+:root[data-giao=pixel] .px-diem{bottom:40px;font:400 1.1rem/1 var(--f-tieu);color:#1f2340;background:var(--px-vang);border:3px solid var(--px-muc);padding:3px 6px;
+  animation:px-bay-len .9s steps(6) forwards}
+:root[data-giao=pixel] .px-tim-to{bottom:calc(var(--px-nv-h) + 4px);width:28px;height:28px;background:var(--px-u-tim) 0 0/28px 28px;animation:px-bay-len 1.3s steps(8) forwards}
+@keyframes px-bay-len{0%{margin-bottom:0;opacity:0}15%{opacity:1}80%{opacity:1}100%{margin-bottom:46px;opacity:0}}
 :root[data-giao=pixel] .px-troi{display:block;position:absolute;top:92px;right:6px;width:96px;height:96px;z-index:-1;pointer-events:none;
   background:var(--px-u-troi) 0 0/96px 96px;animation:px-troi 3s steps(2) infinite}
 @keyframes px-troi{50%{transform:translateY(-6px)}}
@@ -241,18 +266,16 @@
 /* ---------- chuyển động bậc thang ---------- */
 :root[data-giao=pixel] :is(#man.vao>*,.vao-phai,.vao-trai,.o.no,.o.lac,.cau.vui,.cau.buon,.giai.truot,.huy-bao,.goi-y){animation-timing-function:steps(4)!important}
 @media(prefers-reduced-motion:reduce){
-  :root[data-giao=pixel] :is(.chu-px i,.keo-c,svg.ic,.px-nv,.px-huong,.px-than,.px-troi){animation:none!important}
+  :root[data-giao=pixel] :is(.chu-px i,.keo-c,svg.ic,.px-troi,.px-dat *){animation:none!important}
+  :root[data-giao=pixel] .px-san{display:none}
   :root[data-giao=pixel] body::before{animation:none!important}}
 @media(max-width:720px){
-  :root[data-giao=pixel]{--px-dat-h:24px}
+  :root[data-giao=pixel]{--px-dat-h:24px;--px-nv-h:54px}
+  :root[data-giao=pixel] .px-noi{font-size:.75rem}
   :root[data-giao=pixel] body::after{border-width:4px}
   :root[data-giao=pixel] .px-dat{left:4px;right:4px;bottom:4px;background-size:22px 24px}
-  :root[data-giao=pixel] :is(.px-nv,.px-than){width:32px;height:36px}
-  :root[data-giao=pixel] .px-than{background-size:64px 36px;animation-name:px-buoc-nho}
-  :root[data-giao=pixel] .px-than.nhay{animation-name:px-buoc-nho,px-nhay}
   :root[data-giao=pixel] .px-troi{display:none}
   :root[data-giao=pixel] .chu-px{font-size:1.6rem;padding:8px 8px 8px 0}:root[data-giao=pixel] .px-logo-ic{width:26px!important;height:26px!important;margin-right:6px}
   :root[data-giao=pixel] .the button{font-size:.85rem!important}
   :root[data-giao=pixel] .cau-dau .nut{font-size:0!important}}
-@keyframes px-buoc-nho{to{background-position:-64px 0}}
 @media print{:root[data-giao=pixel] :is(.px-dat,.px-troi){display:none!important}:root[data-giao=pixel] body::after{display:none!important}}
