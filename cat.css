@@ -116,7 +116,9 @@
 /* ---------- linh tinh ---------- */
 :root[data-giao=cat] .tt-tien{background:conic-gradient(var(--cg-kem) calc(var(--p)*360deg),#ffffff33 0)!important}
 :root[data-giao=cat] .tt-tien::before{background:var(--cg-xanh-dam)!important}
-:root[data-giao=cat] :is(.tq-thanh i,.chon-thanh i,.bxh-so i){background:var(--cg-xanh)}
+:root[data-giao=cat] :is(.tq-thanh i,.chon-thanh i){background:var(--cg-xanh)}
+/* thanh bảng xếp hạng vẽ tỉ lệ bằng gradient theo --p: chỉ đổi màu phần đã làm, không đè cả nền */
+:root[data-giao=cat] .bxh-so i{background:linear-gradient(90deg,var(--cg-xanh) calc(var(--p)*100%),var(--kinh-ke) 0)}
 :root[data-giao=cat] .chon-o[data-mon]::before,:root[data-giao=cat] .chon-bay{display:none}
 :root[data-giao=cat] ::selection{background:var(--cg-kem);color:var(--cg-xanh-dam)}
 :root[data-giao=cat] :focus-visible{outline:3px dashed var(--cg-xanh)!important;outline-offset:3px}

@@ -74,7 +74,9 @@
 :root[data-giao=oli] .o>b{background:var(--ol-la-nhat)!important;color:var(--ol-la-dam)!important;border-radius:8px!important}
 
 /* ---------- thanh tiến độ, nhãn, thẻ chọn môn ---------- */
-:root[data-giao=oli] :is(.tq-thanh i,.chon-thanh i,.bxh-so i){background:var(--ol-la)}
+:root[data-giao=oli] :is(.tq-thanh i,.chon-thanh i){background:var(--ol-la)}
+/* thanh bảng xếp hạng vẽ tỉ lệ bằng gradient theo --p: chỉ đổi màu phần đã làm, không đè cả nền */
+:root[data-giao=oli] .bxh-so i{background:linear-gradient(90deg,var(--ol-la) calc(var(--p)*100%),var(--kinh-ke) 0)}
 :root[data-giao=oli] .chon-o[data-mon]::before{display:none}
 :root[data-giao=oli] .chon-bay{display:none}
 :root[data-giao=oli] ::selection{background:#fde047;color:#134e4a}
