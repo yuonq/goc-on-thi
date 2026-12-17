@@ -1,5 +1,5 @@
 /* Giao diện Pixel – phần "vui" dưới đáy trang.
-   Hai nhân vật (img/px-nu.png, img/px-nam.png – ảnh của người dùng, cắt bằng _tools/cat_nhanvat.py)
+   Hai nhân vật (img/px-nu-di.png, img/px-nam-di.png – ảnh của người dùng, cắt và tạo 4 khung bước bằng _tools/cat_nhanvat.py)
    lần lượt diễn các cảnh ngắn trên dải cỏ: đuổi nhau, bị khủng long "DEADLINE" đuổi, cùng vượt chướng ngại,
    bắn súng đồ chơi vào slime, gặp nhau cổ vũ. Thứ tự cảnh xáo ngẫu nhiên mỗi vòng.
    Khi làm bài: đúng → hai bạn nhảy "+1", sai → giật mình "Ối!", thuộc thẻ → nhảy "★"
@@ -92,8 +92,8 @@
     }
     hien() { return this.x > -40 && this.x < W(); }
   }
-  const nu = new Vai("px-nu", `<img src="img/px-nu.png" alt=""><i class="px-sung"></i>`);
-  const nam = new Vai("px-nam", `<img src="img/px-nam.png" alt=""><i class="px-sung"></i>`);
+  const nu = new Vai("px-nu", `<i class="px-hinh"></i><i class="px-sung"></i>`);
+  const nam = new Vai("px-nam", `<i class="px-hinh"></i><i class="px-sung"></i>`);
   const kl = new Vai("px-kl", `<i class="px-kl-hinh"></i>`);
 
   // vật phụ tạm thời (chướng ngại, slime, đạn, tim) – xóa sau mỗi cảnh
