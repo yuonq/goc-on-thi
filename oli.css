@@ -120,12 +120,11 @@
 /* nút vuông ở đầu trang: nền trắng, viền ngọc */
 :root[data-giao=oli] .dau .vuong{background:#f0fdfa!important;border:1.5px solid rgba(255,255,255,.7)!important;box-shadow:0 3px 0 #0b4f4a!important}
 
-/* ba nút tổng hợp: màu ấm tương phản với ngọc (để không chìm vào nền / thanh đầu trang ngọc)
-   Ôn thi tổng hợp = vàng hổ phách, Tổng hợp đề leak = san hô, Câu hay sai = đỏ; đang chọn: viền trắng dày */
-:root[data-giao=oli] .chip-th{background:linear-gradient(135deg,#fcd34d,#f59e0b)!important;color:#422006!important;box-shadow:0 3px 0 #92400e!important}
-:root[data-giao=oli] .chip-tl{background:linear-gradient(135deg,#fb7185,#e11d48)!important;color:#fff!important;box-shadow:0 3px 0 #9f1239!important}
-:root[data-giao=oli] .chip-hs{box-shadow:0 3px 0 #7f1d1d!important}
-:root[data-giao=oli] :is(.chip-th,.chip-tl,.chip-hs)[aria-pressed=true]{outline:3px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(19,78,74,.35),0 3px 0 rgba(0,0,0,.25)!important}
+/* ba nút tổng hợp (Ôn thi tổng hợp, Tổng hợp đề leak, Câu hay sai): một họ vàng
+   chưa chọn = vàng kem nhạt, chữ nâu; đang chọn = vàng đậm, viền trắng dày */
+:root[data-giao=oli] :is(.chip-th,.chip-tl,.chip-hs):not(#_){background:#fef3c7!important;color:#78350f!important;border:1.5px solid #fcd34d!important;box-shadow:0 3px 0 #d97706!important}
+:root[data-giao=oli] :is(.chip-th,.chip-tl,.chip-hs)[aria-pressed=true]:not(#_){background:linear-gradient(135deg,#fde047,#f59e0b)!important;color:#422006!important;border-color:transparent!important;
+  outline:3px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(19,78,74,.3),0 3px 0 #92400e!important}
 
 /* tông nền Ngọc + Lagoon: nền đã là ngọc nên khung bìa, nút đang chọn đổi sang ngọc rất sẫm có viền trắng để tách khỏi nền */
 :root[data-giao=oli][data-tone=ngoc]:not([data-theme=dark]) .bia:not(#_){background:linear-gradient(160deg,#115e59 0%,#134e4a 50%,#042f2e 100%)!important;
@@ -141,3 +140,6 @@
 :root[data-giao=oli] .nut:not(.dam):not([aria-pressed=true]){box-shadow:0 2px 0 rgba(15,118,110,.25)}
 /* trang chủ: màu riêng từng môn (thanh tiến độ, nút "Vào học") về tông ngọc */
 :root[data-giao=oli] .chon-o[data-mon]{--m:#0d9488!important}
+/* nút tổng hợp đang chọn giữ vàng cả khi tông nền là Ngọc (thắng luật "nút đang chọn = ngọc sẫm" ở trên) */
+:root[data-giao=oli][data-tone=ngoc] :is(.chip-th,.chip-tl,.chip-hs)[aria-pressed=true]:not(#_):not(#__){background:linear-gradient(135deg,#fde047,#f59e0b)!important;color:#422006!important;
+  box-shadow:0 0 0 6px rgba(19,78,74,.3),0 3px 0 #92400e!important}
