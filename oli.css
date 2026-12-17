@@ -88,3 +88,43 @@
 :root[data-giao=oli] #thanh .nut:hover{background:#f0fdfa!important}
 :root[data-giao=oli] .tt-tien{background:conic-gradient(#5eead4 calc(var(--p)*360deg),#ffffff33 0)!important}
 :root[data-giao=oli] .tt-tien::before{background:#115e59!important}
+
+/* ===== Lagoon: đồng bộ logo, biểu tượng (sticker) và nút về một tông xanh ngọc ===== */
+/* logo: bỏ ảnh logo xanh–tím, dùng chữ "Góc Ôn Thi" kẹo ngọc (các chữ cái có sẵn trong .chu-px) */
+:root[data-giao=oli] .hieu .chu-ve{display:none!important}
+:root[data-giao=oli] .chu-px{display:flex;align-items:center;gap:0;font:800 2.35rem/1 "Baloo 2","Be Vietnam Pro",sans-serif;color:#fff;padding:2px 0 6px}
+:root[data-giao=oli] .chu-px :is(.px-lap){display:none}
+:root[data-giao=oli] .chu-px svg{width:40px;height:40px;margin-right:10px;transform:rotate(-8deg);filter:drop-shadow(0 3px 0 rgba(4,47,46,.35))}
+:root[data-giao=oli] .chu-px b{width:.26em}
+:root[data-giao=oli] .chu-px i{font-style:normal;display:inline-block;-webkit-text-stroke:.14em #0f766e;paint-order:stroke fill;
+  text-shadow:.03em .05em 0 #134e4a,.06em .1em 0 #134e4a,.09em .14em 0 #134e4a;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+:root[data-giao=oli] .chu-px i:nth-of-type(odd){transform:rotate(-5deg)}
+:root[data-giao=oli] .chu-px i:nth-of-type(even){transform:rotate(4deg) translateY(-2px)}
+:root[data-giao=oli] .chu-px i:nth-of-type(n+4):nth-of-type(-n+5){color:#ccfbf1}
+:root[data-giao=oli] .hieu:hover .chu-px i{transform:translateY(-3px)}
+@media(max-width:720px){:root[data-giao=oli] .chu-px{font-size:1.7rem}:root[data-giao=oli] .chu-px svg{width:30px;height:30px;margin-right:6px}}
+
+/* biểu tượng kẹo: viền xanh→tím, ruột xanh dương, bóng chàm  =>  viền ngọc, ruột ngọc nhạt, bóng ngọc sẫm
+   (đổi màu các <stop> của gradient trong sprite icons.js và màu bóng #1e1b4b, chỉ khi đang ở Lagoon) */
+:root[data-giao=oli] #ics stop:first-child{stop-color:#14b8a6}
+:root[data-giao=oli] #ics stop:last-child{stop-color:#0f766e}
+:root[data-giao=oli] #icg-f stop:nth-child(2){stop-color:#ccfbf1}
+:root[data-giao=oli] #icg-f stop:nth-child(3){stop-color:#5eead4}
+:root[data-giao=oli] #icg-v stop:nth-child(2){stop-color:#99f6e4}
+:root[data-giao=oli] #icg-v stop:nth-child(3){stop-color:#0d9488}
+:root[data-giao=oli] symbol [fill="#1e1b4b"]{fill:#134e4a}
+:root[data-giao=oli] symbol [stroke="#1e1b4b"]{stroke:#134e4a}
+:root[data-giao=oli] .ic-huy :is(.b0,.b1){stroke:#134e4a}
+/* nút vuông ở đầu trang: nền trắng, viền ngọc */
+:root[data-giao=oli] .dau .vuong{background:#f0fdfa!important;border:1.5px solid rgba(255,255,255,.7)!important;box-shadow:0 3px 0 #0b4f4a!important}
+
+/* hai nút tổng hợp: cùng họ ngọc (đậm / nhạt) thay cho cam và hồng–tím */
+:root[data-giao=oli] .chip-th{background:linear-gradient(135deg,#0f766e,#115e59)!important;box-shadow:0 3px 0 #0b4f4a!important}
+:root[data-giao=oli] .chip-th[aria-pressed=true]{outline-color:#5eead4}
+:root[data-giao=oli] .chip-tl{background:linear-gradient(135deg,#2dd4bf,#0d9488)!important;box-shadow:0 3px 0 #0b4f4a!important}
+:root[data-giao=oli] .chip-tl[aria-pressed=true]{outline-color:#99f6e4}
+/* số liệu ở Tổng quan: một tông ngọc (thay 5 màu khác nhau) */
+:root[data-giao=oli] .tq-o b{--keo-vien:#0d9488!important}
+/* nút chính và nút thường: cùng bóng cứng ngọc sẫm như dải đầu trang */
+:root[data-giao=oli] :is(.nut.dam,.loc .nut[aria-pressed=true],.chuong .nut[aria-pressed=true]){box-shadow:0 3px 0 #0b4f4a!important}
+:root[data-giao=oli] .nut:not(.dam):not([aria-pressed=true]){box-shadow:0 2px 0 rgba(15,118,110,.25)}
