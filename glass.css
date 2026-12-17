@@ -464,3 +464,15 @@ a.tq-mon-o{text-decoration:none;color:inherit;cursor:pointer}a.tq-mon-o:hover{bo
 @keyframes chon-nhan{50%{transform:translateY(-3px)}}
 @media(max-width:620px),(pointer:coarse){.chon-bay span{animation:none}.chon-bia::after{display:none}}
 @media(prefers-reduced-motion:reduce){.trang-chon *,.trang-chon *::before,.trang-chon *::after{animation:none!important;transition:none!important}}
+/* thẻ môn dùng ảnh logo của môn (img/mon-<môn>.webp) */
+.chon-luoi{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chon-luoi .chon-them{grid-column:1/-1}
+.chon-o[data-mon]{grid-template-columns:1fr;grid-template-areas:"logo" "chu" "tien" "di";justify-items:center;text-align:center;gap:10px;padding:22px 22px 20px}
+.chon-logo{grid-area:logo;width:100%;max-width:360px;height:auto;aspect-ratio:900/330;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(30,58,138,.28));
+  animation:chon-bong 3.2s ease-in-out infinite;animation-delay:calc(var(--d) * -1.1s);transition:transform .25s}
+.chon-o[data-mon]:hover .chon-logo{animation:chon-vui .7s ease;transform:scale(1.05)}
+.chon-o[data-mon] .chon-tien{width:100%}
+.chon-o[data-mon] .chon-di{width:auto;height:auto;border-radius:99px;padding:9px 20px;gap:8px;display:inline-flex;font-size:1rem;font-weight:700}
+.chon-o[data-mon] .chon-di b{font-size:1.2rem;transition:transform .18s}
+.chon-o[data-mon]:hover .chon-di{transform:none}.chon-o[data-mon]:hover .chon-di b{transform:translateX(4px)}
+@media(max-width:700px){.chon-luoi{grid-template-columns:1fr}.chon-logo{max-width:300px}}

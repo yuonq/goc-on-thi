@@ -312,3 +312,5 @@
 :root[data-giao=pixel] .chon-sao{clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%)}
 :root[data-giao=pixel] .chon-bia::after{display:none}
 :root[data-giao=pixel] .chon-o[data-mon]::before{display:none}
+:root[data-giao=pixel] .chon-logo{filter:none;image-rendering:auto}
+:root[data-giao=pixel] .chon-o[data-mon] .chon-di{border-radius:0;border:2px solid var(--px-muc);font-family:var(--f-tieu);font-weight:400}
