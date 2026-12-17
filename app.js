@@ -766,7 +766,8 @@
   }
   /* ---------- giao diện: Kính 3D (mặc định) / Pixel ---------- */
   const GIAO = [["kinh", "Kính 3D", "linear-gradient(135deg,#60a5fa,#4f46e5)", "trong, nổi khối"], ["pixel", "Pixel", "repeating-conic-gradient(#ffd23f 0 25%,#ff5fa2 0 50%) 0 0/10px 10px", "8-bit nhí nhảnh"],
-    ["oli", "Bảng kẻ", "linear-gradient(#0d948866 1px,transparent 1px) 0 0/6px 6px,linear-gradient(90deg,#0d948866 1px,#fffdf6 1px) 0 0/6px 6px", "kẻ ô, xanh ngọc"]];
+    ["oli", "Bảng kẻ", "linear-gradient(#0d948866 1px,transparent 1px) 0 0/6px 6px,linear-gradient(90deg,#0d948866 1px,#fffdf6 1px) 0 0/6px 6px", "kẻ ô, xanh ngọc"],
+    ["cat", "Cắt giấy", "radial-gradient(circle at 70% 30%,#fbe9b9 0 28%,transparent 29%),#1b1fc7", "chữ cắt dán, xanh dương"]];
   const giaoHienTai = () => document.documentElement.dataset.giao || "kinh";
   function datGiao(g) {
     const r = document.documentElement;
@@ -774,6 +775,10 @@
       r.dataset.giao = "pixel";
       if (!document.querySelector('link[href^="pixel-fonts.css"]')) document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="pixel-fonts.css">');
     } else if (g === "oli") r.dataset.giao = "oli";
+    else if (g === "cat") {
+      r.dataset.giao = "cat";
+      if (!document.querySelector('link[href^="cat-fonts.css"]')) document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="cat-fonts.css">');
+    }
     else delete r.dataset.giao;
     window.IC_GIAO && window.IC_GIAO(g);
     try { localStorage.setItem("tctt_giao", g); } catch {}
