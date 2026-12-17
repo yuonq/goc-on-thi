@@ -336,3 +336,19 @@ svg.ic{overflow:visible;filter:drop-shadow(0 2px 3px rgba(30,27,75,.18))}
 .phim-tat{margin:10px 2px 0;font-size:.8rem;opacity:.7;text-align:center}
 .phim-tat kbd{font:inherit;font-size:.76rem;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-bottom-width:2px;margin:0 1px}
 @media(max-width:960px),(hover:none){.phim-tat{display:none}}
+/* ===== Bảng xếp hạng (dongbo.js đổ dữ liệu vào .bxh-ds) ===== */
+.bxh-dau{display:flex;gap:12px 20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.bxh-dau h2{margin:0 0 2px}.bxh-loc{display:flex;gap:8px;flex-wrap:wrap}
+.bxh-ds{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.bxh-ds li{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(120px,190px) 64px;gap:12px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--kinh-dam);border:1px solid var(--kinh-vien)}
+.bxh-ds li.bxh-trong,.bxh-ds li.bxh-cach{display:block;text-align:center;color:var(--phu);background:none;border:0}
+.bxh-hang{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--chinh-nhat);color:var(--chinh);font:700 .9rem "Space Grotesk",sans-serif}
+.top1 .bxh-hang{background:#fde047;color:#713f12}.top2 .bxh-hang{background:#e2e8f0;color:#334155}.top3 .bxh-hang{background:#fdba74;color:#7c2d12}
+.bxh-ten{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bxh-ten small{font-weight:500;color:var(--phu)}
+.bxh-so{font-size:.85rem;color:var(--phu);font-variant-numeric:tabular-nums}.bxh-so b{color:var(--chu);font-size:1rem}
+.bxh-so i{display:block;height:6px;margin-top:4px;border-radius:3px;background:linear-gradient(90deg,var(--xanh-1) calc(var(--p)*100%),var(--kinh-ke) 0)}
+.bxh-pt{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.bxh-pt small{display:block;font-weight:500;font-size:.72rem;color:var(--phu)}
+.bxh-ds li.toi{border-color:var(--xanh-1);box-shadow:0 0 0 2px color-mix(in srgb,var(--xanh-1) 35%,transparent)}
+.bxh-chan{display:flex;gap:10px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px;font-size:.9rem;color:var(--phu)}
+.bxh-chan b{color:var(--chu)}
+@media(max-width:620px){.bxh-ds li{grid-template-columns:32px minmax(0,1fr) 56px;gap:8px}.bxh-so{grid-column:2/4;grid-row:2}.bxh-pt{grid-row:1;grid-column:3}}

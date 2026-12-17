@@ -1,6 +1,8 @@
 /* Đồng bộ tiến độ qua tài khoản Google (Firebase Auth + Firestore).
    Dữ liệu: tien_do/{uid} = { s: chuỗi JSON trạng thái, t: thời điểm, dev: mã thiết bị }.
-   Quy tắc Firestore chỉ cho chính chủ tài khoản đọc/ghi. Chạy offline/file:// thì nút tự ẩn. */
+   Quy tắc Firestore chỉ cho chính chủ tài khoản đọc/ghi. Chạy offline/file:// thì nút tự ẩn.
+   Bảng xếp hạng: bxh/{uid} = { ten: biệt danh, lam, dung, tong, pt, t } – ai cũng đọc được,
+   chỉ chính chủ ghi được (quy tắc kiểm tra kiểu và khoảng số). Biệt danh lưu trong trạng thái (S.bietDanh) nên đồng bộ theo tài khoản. */
 (() => {
   const CFG = {
     apiKey: "AIzaSyDhKy1hO_KbTcbx8HdqfUgSF612SWjKMuQ",
@@ -58,6 +60,82 @@
       await F.setDoc(F.doc(db, "tien_do", nguoi.uid), { s: JSON.stringify(S), t: S.capNhat, dev: DEV });
       daGui = ck; lanCuoi = S.capNhat; veNut();
     } catch (e) { loi("Chưa đồng bộ được: " + (e.code || e.message)); }
+    guiBxh();
+  }
+
+  /* ---- bảng xếp hạng ---- */
+  const tenMacDinh = (u) => "Bạn ẩn danh " + u.uid.slice(0, 4).toUpperCase();
+  const tenCuaToi = () => { const b = (window.TCTT.lay().bietDanh || "").trim(); return b || (nguoi ? tenMacDinh(nguoi) : ""); };
+  let bxhDaGui = "";
+  async function guiBxh() {
+    if (!nguoi || !xongDau) return;
+    const k = window.TCTT.tongKet(), ten = tenCuaToi().slice(0, 24);
+    const pt = k.lam ? Math.round((k.dung / k.lam) * 1000) / 10 : 0;
+    const ck = [ten, k.lam, k.dung, k.tong].join("|"); if (ck === bxhDaGui || !k.tong) return;
+    const { F, db } = await nap();
+    try {
+      await F.setDoc(F.doc(db, "bxh", nguoi.uid), { ten, lam: k.lam, dung: k.dung, tong: k.tong, pt, t: F.serverTimestamp() });
+      bxhDaGui = ck; bxhLuc = 0; window.__bxhVe();
+    } catch (e) { console.warn("bxh", e); }
+  }
+  let bxhDs = null, bxhLuc = 0, bxhDangTai = false;
+  async function taiBxh() {
+    if (bxhDangTai) return; bxhDangTai = true;
+    try {
+      const { F, db } = await nap();
+      const q = (f) => F.getDocs(F.query(F.collection(db, "bxh"), F.orderBy(f, "desc"), F.limit(200)));
+      const [a, b] = await Promise.all([q("lam"), q("pt")]);
+      const m = new Map(); for (const d of [...a.docs, ...b.docs]) m.set(d.id, { id: d.id, ...d.data() });
+      bxhDs = [...m.values()]; bxhLuc = Date.now();
+    } catch (e) { bxhDs = bxhDs || []; bxhLuc = Date.now(); console.warn("bxh", e); }
+    bxhDangTai = false; veBxh();
+  }
+  function veBxh() {
+    const ol = document.querySelector("#bxh .bxh-ds"), chan = document.querySelector("#bxh .bxh-chan"); if (!ol) return;
+    const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const theo = localStorage.getItem("tctt_bxh") === "pt" ? "pt" : "lam";
+    let ds = (bxhDs || []).filter((x) => x.lam > 0);
+    if (nguoi) { // dòng của mình lấy số mới nhất trên máy, khỏi chờ tải lại
+      const k = window.TCTT.tongKet(), toi = { id: nguoi.uid, ten: tenCuaToi(), lam: k.lam, dung: k.dung, tong: k.tong, pt: k.lam ? Math.round((k.dung / k.lam) * 1000) / 10 : 0 };
+      ds = ds.filter((x) => x.id !== nguoi.uid); if (toi.lam > 0) ds.push(toi);
+    }
+    if (theo === "pt") ds = ds.filter((x) => x.lam >= 20).sort((a, b) => b.pt - a.pt || b.lam - a.lam);
+    else ds.sort((a, b) => b.lam - a.lam || b.pt - a.pt);
+    const viTri = nguoi ? ds.findIndex((x) => x.id === nguoi.uid) : -1;
+    const dong = (x, i) => `<li class="${x.id === nguoi?.uid ? "toi" : ""}${i < 3 ? " top top" + (i + 1) : ""}"><span class="bxh-hang">${i + 1}</span>
+      <span class="bxh-ten">${esc(x.ten)}${x.id === nguoi?.uid ? " <small>(bạn)</small>" : ""}</span>
+      <span class="bxh-so"><b>${x.lam}</b>/${x.tong} câu<i style="--p:${x.tong ? Math.min(1, x.lam / x.tong) : 0}"></i></span>
+      <span class="bxh-pt">${x.pt}%<small>đúng</small></span></li>`;
+    if (bxhDs === null) ol.innerHTML = `<li class="bxh-trong">Đang tải bảng xếp hạng…</li>`;
+    else if (!ds.length) ol.innerHTML = `<li class="bxh-trong">${theo === "pt" ? "Chưa ai làm đủ 20 câu." : "Chưa có ai trên bảng. Đăng nhập và làm vài câu để mở màn!"}</li>`;
+    else ol.innerHTML = ds.slice(0, 20).map(dong).join("") + (viTri >= 20 ? `<li class="bxh-cach">…</li>` + dong(ds[viTri], viTri) : "");
+    if (chan) chan.innerHTML = nguoi
+      ? `<span>Tên trên bảng: <b>${esc(tenCuaToi())}</b></span><button class="nut" data-bxh-ten>Đổi biệt danh</button>`
+      : `<span>Đăng nhập Google (nút hình người ở góc trên) để có tên trên bảng.</span><button class="nut dam" data-bxh-vao>Đăng nhập</button>`;
+  }
+  window.__bxhVe = () => { veBxh(); if (Date.now() - bxhLuc > 60000) taiBxh(); };
+  window.__bxhThu = (ds) => { bxhDs = ds; bxhLuc = Date.now(); veBxh(); }; // chỉ để kiểm thử giao diện với dữ liệu mẫu
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-bxh],[data-bxh-ten],[data-bxh-vao]"); if (!t) return;
+    if (t.dataset.bxh) {
+      localStorage.setItem("tctt_bxh", t.dataset.bxh);
+      t.parentElement.querySelectorAll("[data-bxh]").forEach((b) => b.setAttribute("aria-pressed", String(b === t))); veBxh();
+    } else if ("bxhVao" in t.dataset) nut.click();
+    else moTen();
+  });
+  const hopTen = document.createElement("dialog"); hopTen.className = "hop-tk giay"; document.body.append(hopTen);
+  function moTen() {
+    hopTen.innerHTML = `<form method="dialog"><h2>Biệt danh trên bảng xếp hạng</h2>
+      <p class="tk-nho">Tối đa 24 ký tự. Mọi người xem web đều thấy tên này, nên đừng dùng thông tin cá nhân.</p>
+      <p><input id="bd-ten" maxlength="24" autocomplete="off" style="width:100%;padding:10px 12px;font-size:1rem"></p>
+      <div class="hang"><button class="nut" value="huy">Hủy</button><button class="nut dam" value="luu">Lưu</button></div></form>`;
+    const o = hopTen.querySelector("#bd-ten"); o.value = tenCuaToi();
+    hopTen.showModal(); o.select();
+    hopTen.onclose = () => {
+      if (hopTen.returnValue !== "luu") return;
+      const v = o.value.replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 24);
+      const S = window.TCTT.lay(); window.TCTT.dat({ ...S, bietDanh: v }); window.__dongBo(); guiBxh();
+    };
   }
   window.__dongBo = () => { if (nguoi && xongDau && !hen) hen = setTimeout(gui, 2500); };
   addEventListener("pagehide", () => { if (hen) { clearTimeout(hen); gui(); } });
@@ -73,7 +151,7 @@
     const r = gop(S, tk);
     lanCuoi = d.t; xongDau = true;
     if (chuKy(r) !== chuKy(S)) { window.TCTT.dat(r); if (d.dev !== DEV) loi("Đã đồng bộ tiến độ từ thiết bị khác"); }
-    daGui = chuKy(tk); window.__dongBo(); veNut();
+    daGui = chuKy(tk); window.__dongBo(); veNut(); guiBxh();
   }
 
   let huyNghe = null;
@@ -82,6 +160,7 @@
     Au.onAuthStateChanged(auth, (u) => {
       nguoi = u; xongDau = false; daGui = "";
       if (huyNghe) { huyNghe(); huyNghe = null; }
+      bxhDaGui = ""; veBxh();
       if (u) huyNghe = F.onSnapshot(F.doc(db, "tien_do", u.uid), nhan, (e) => loi("Lỗi đồng bộ: " + (e.code || e.message)));
       veNut();
     });
@@ -125,4 +204,5 @@
   });
   nut.addEventListener("click", () => { nap().then(moHop, () => loi("Không tải được dịch vụ đồng bộ (kiểm tra mạng).")); });
   batDau().catch(() => {});
+  if (document.getElementById("bxh")) window.__bxhVe(); // lần vẽ đầu của app.js chạy trước file này
 })();

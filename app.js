@@ -170,7 +170,9 @@
   }
   const luu = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} if (window.__dongBo) window.__dongBo(); };
   // cầu nối cho dongbo.js (đồng bộ tài khoản): đọc / thay toàn bộ trạng thái
-  window.TCTT = { lay: () => S, dat: (x) => { S = chuyenChiSo(Object.assign(moi(), x)); luu(); ve(); }, moi, chuyen: chuyenChiSo };
+  window.TCTT = { lay: () => S, dat: (x) => { S = chuyenChiSo(Object.assign(moi(), x)); luu(); ve(); }, moi, chuyen: chuyenChiSo,
+    // tóm tắt cho bảng xếp hạng (dongbo.js gửi lên bxh/{uid})
+    tongKet: () => D.chapters.reduce((a, c) => { const x = thongKeChuong(c); a.lam += x.lam; a.dung += x.dung; a.tong += x.tong; return a; }, { lam: 0, dung: 0, tong: 0 }) };
 
   function chuyenDuLieuCu() { // tiến độ của giao diện cũ
     try {
@@ -315,6 +317,7 @@
   }
   function sauKhiVe() {
     keoHoa();
+    if (window.__bxhVe && document.getElementById("bxh")) window.__bxhVe();
     const t = $("#thanh .tien i");
     if (t) { const moi = +t.dataset.v; t.style.transform = `scaleX(${tienCu})`; requestAnimationFrame(() => requestAnimationFrame(() => (t.style.transform = `scaleX(${moi})`))); tienCu = moi; }
     if (vuaChon !== null) {
@@ -385,12 +388,20 @@
         ${o(lam, "câu đã làm", `${tong} câu chấm điểm`)}${o(lam ? Math.round((dung / lam) * 100) + "%" : "–", "tỉ lệ đúng", `${dung} câu đúng`)}
         ${o(chuoi, "ngày liên tục", `${(S.ngay || []).length} ngày đã học`)}${o(`${S.the.thuoc.length}/${D.cards.length}`, "thẻ đã thuộc", "tab Ôn thi")}
         ${o(`${namTong}/${meoTong}`, "ý trọng tâm đã nắm", "Lý thuyết › Trọng tâm")}</div>
-      ${veHaySai()}${veNhiet()}<div class="tq-hai">${veDiem()}${veHuy()}</div>
+      ${veBxh()}${veHaySai()}${veNhiet()}<div class="tq-hai">${veDiem()}${veHuy()}</div>
       <section class="giay tq-khoi"><h2>Kết quả theo chương</h2><p class="nho">Thanh đậm: tỉ lệ đúng. Thanh nhạt: phần đã làm. Tính cả hai bộ đề. Bấm một chương để luyện.</p>
         <div class="tq-ds">${cot}</div></section>
       <section class="giay tq-khoi"><h2>Các môn</h2><div class="tq-mon">
         <button class="tq-mon-o dang" data-tab="ly"><b>Tài chính – Tiền tệ</b><span>${D.chapters.length} chương · ${tong} câu · ${D.cards.length} thẻ</span></button>
         <div class="tq-mon-o them"><b>+ Môn mới</b><span>Gửi file đề cương / trắc nghiệm của môn khác để thêm vào đây.</span></div></div></section></div>`;
+  }
+  function veBxh() { // khung bảng xếp hạng; dongbo.js đổ dữ liệu vào .bxh-ds sau mỗi lần vẽ
+    const theo = localStorage.getItem("tctt_bxh") === "pt" ? "pt" : "lam";
+    return `<section class="giay tq-khoi tq-bxh" id="bxh"><div class="bxh-dau"><div><h2>Bảng xếp hạng</h2>
+      <p class="nho">Mọi người đăng nhập đều có tên trên bảng (bằng biệt danh, không hiện email). Xếp theo tỉ lệ đúng: cần làm từ 20 câu.</p></div>
+      <div class="loc bxh-loc" role="group" aria-label="Xếp theo"><button class="nut" data-bxh="lam" aria-pressed="${theo === "lam"}">Số câu đã làm</button><button class="nut" data-bxh="pt" aria-pressed="${theo === "pt"}">Tỉ lệ đúng</button></div></div>
+      <ol class="bxh-ds"><li class="bxh-trong">${/^https?:$/.test(location.protocol) ? "Đang tải bảng xếp hạng…" : "Bảng xếp hạng chỉ xem được trên bản online."}</li></ol>
+      <div class="bxh-chan"></div></section>`;
   }
   function veHaySai() { // Tổng quan: các câu sai từ 2 lần trở lên
     const ds = dsHaySai(); if (!ds.length) return "";

@@ -283,3 +283,10 @@
   :root[data-giao=pixel] .the button{font-size:.85rem!important}
   :root[data-giao=pixel] .cau-dau .nut{font-size:0!important}}
 @media print{:root[data-giao=pixel] :is(.px-dat,.px-troi){display:none!important}:root[data-giao=pixel] body::after{display:none!important}}
+/* bảng xếp hạng */
+:root[data-giao=pixel] .bxh-ds li:not(.bxh-trong):not(.bxh-cach){background:var(--px-mat)!important;border:3px solid var(--px-muc)!important;box-shadow:3px 3px 0 var(--px-muc)!important}
+:root[data-giao=pixel] .bxh-ds li.toi{background:var(--px-xanh-nhat)!important}
+:root[data-giao=pixel] .bxh-hang{border:3px solid var(--px-muc);background:var(--px-mat2);color:var(--chu);font-family:var(--f-tieu)!important;font-weight:400}
+:root[data-giao=pixel] .top1 .bxh-hang{background:var(--px-vang);color:#1f2340}:root[data-giao=pixel] .top2 .bxh-hang{background:#dfe4f2;color:#1f2340}:root[data-giao=pixel] .top3 .bxh-hang{background:var(--px-cam);color:#1f2340}
+:root[data-giao=pixel] .bxh-so i{height:8px;border:2px solid var(--px-muc);background:linear-gradient(90deg,var(--px-la) calc(var(--p)*100%),transparent 0)}
+:root[data-giao=pixel] :is(.bxh-pt,.bxh-so b){font-family:var(--f-tieu);font-weight:400}
