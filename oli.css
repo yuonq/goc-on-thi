@@ -155,3 +155,28 @@
 :root[data-giao=oli] .bia .nut:not(.dam):not(#_){background:#fff!important;color:#92400e!important;box-shadow:0 3px 0 #b45309!important}
 :root[data-giao=oli] .bia .nut.dam:not(#_){background:linear-gradient(135deg,#14b8a6,#0f766e)!important;color:#fff!important}
 :root[data-giao=oli] .bia :is(input,select):not(#_){background:rgba(255,255,255,.7)!important;color:#422006!important;border-color:#d97706!important}
+
+/* ===== Trang chủ (chọn môn) ở Lagoon: cân lại màu ===== */
+/* tiêu đề trên khung vàng: chữ trắng viền nâu như tiêu đề khung bìa (không để chữ nâu đặc) */
+:root[data-giao=oli] .chon-bia h1 .tu:not(#_):not(#__){color:#fff!important;-webkit-text-stroke:.1em #b45309;paint-order:stroke fill;text-shadow:.03em .05em 0 #78350f,.06em .1em 0 #78350f!important}
+/* thẻ môn: trắng, viền ngọc, bóng cứng ngọc như các nút; thanh tiến độ và nút "Vào học" ngọc đặc */
+:root[data-giao=oli] .chon-o[data-mon]:not(#_){background:#fff!important;border:2px solid #99f6e4!important;box-shadow:0 4px 0 #0d9488,0 18px 30px -22px rgba(19,78,74,.5)!important}
+:root[data-giao=oli] .chon-o[data-mon]:hover:not(#_){border-color:#2dd4bf!important}
+:root[data-giao=oli] .chon-thanh:not(#_){background:#ccfbf1!important}
+:root[data-giao=oli] .chon-di:not(#_){background:linear-gradient(135deg,#14b8a6,#0f766e)!important;color:#fff!important;box-shadow:0 3px 0 #0b4f4a!important}
+/* ô "Môn mới": viền đứt ngọc, nền trong để không tranh với hai thẻ môn */
+:root[data-giao=oli] .chon-them:not(#_){background:rgba(255,255,255,.55)!important;border:2px dashed #5eead4!important;box-shadow:none!important}
+:root[data-giao=oli][data-tone=ngoc] .chon-them:not(#_){background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.7)!important}
+:root[data-giao=oli][data-tone=ngoc] .chon-them :is(h2,h3,p,b,span):not(#_){color:#fff!important}
+/* nút loa: cùng kiểu nút vuông ở trang môn học */
+:root[data-giao=oli] .chon-am:not(#_){background:#f0fdfa!important;border:1.5px solid rgba(255,255,255,.7)!important;border-radius:12px!important;box-shadow:0 3px 0 #0b4f4a!important}
+/* nền phủ hết trang (trước bị hở dải dưới cùng) */
+:root[data-giao=oli]{background:#fffdf6}
+:root[data-giao=oli][data-tone=ngoc]:not([data-theme=dark]){background:#0d9488}
+:root[data-giao=oli][data-tone=ngoc]:not([data-theme=dark]) .chon-them *:not(#_){color:#f0fdfa!important}
+/* nền tối: thẻ môn ngọc sẫm (không để thẻ trắng với chữ xám nhạt) */
+:root[data-giao=oli][data-theme=dark] .chon-o[data-mon]:not(#_){background:#17463f!important;border-color:#2dd4bf55!important}
+:root[data-giao=oli][data-theme=dark] .chon-thanh:not(#_){background:#0f2f2c!important}
+:root[data-giao=oli][data-theme=dark] .chon-them:not(#_){background:rgba(23,70,63,.5)!important;border-color:#2dd4bf88!important}
+:root[data-giao=oli][data-theme=dark] .chon-them *:not(#_){color:#ccfbf1!important}
+:root[data-giao=oli][data-theme=dark]{background:#123a37}
