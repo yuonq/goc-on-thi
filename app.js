@@ -197,7 +197,7 @@
   const luu = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} if (window.__dongBo) window.__dongBo();
     clearTimeout(henTom); henTom = setTimeout(() => { try { const k = window.TCTT.tongKet(); localStorage.setItem("gon_tom_" + MON.id, JSON.stringify({ lam: k.lam, dung: k.dung, tong: k.tong, t: Date.now() })); } catch {} }, 600); };
   // cầu nối cho dongbo.js (đồng bộ tài khoản): đọc / thay toàn bộ trạng thái
-  window.TCTT = { lay: () => S, dat: (x) => { S = chuyenChiSo(Object.assign(moi(), x)); gomCo(); luu(); ve(); }, moi, chuyen: chuyenChiSo,
+  window.TCTT = { am: AM, lay: () => S, dat: (x) => { S = chuyenChiSo(Object.assign(moi(), x)); gomCo(); luu(); ve(); }, moi, chuyen: chuyenChiSo,
     // tóm tắt cho bảng xếp hạng (dongbo.js gửi lên bxh/{uid})
     tongKet: () => D.chapters.reduce((a, c) => { const x = thongKeChuong(c); a.lam += x.lam; a.dung += x.dung; a.tong += x.tong; return a; }, { lam: 0, dung: 0, tong: 0 }) };
 

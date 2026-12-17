@@ -74,7 +74,7 @@
   async function layTenChung() {
     if (MON.bxh === "bxh" || !nguoi) return;
     try { const { F, db } = await nap(), d = await F.getDoc(F.doc(db, "bxh", nguoi.uid)), t = d.exists() ? String(d.data().ten || "") : "";
-      if (t && !t.startsWith("Bạn ẩn danh")) { tenChung = t; veBxh(); guiBxh(); } } catch {}
+      if (t && !t.startsWith("Bạn ẩn danh")) { tenChung = t; veBxh(); guiBxh(); baoDoi(); } } catch {}
   }
   const tenCuaToi = () => { const b = (window.TCTT.lay().bietDanh || "").trim(); return b || tenChung || (nguoi ? tenMacDinh(nguoi) : ""); };
   let bxhDaGui = "";
@@ -164,8 +164,8 @@
   });
   const hopTen = document.createElement("dialog"); hopTen.className = "hop-tk giay"; document.body.append(hopTen);
   function moTen() {
-    hopTen.innerHTML = `<form method="dialog"><h2>Biệt danh trên bảng xếp hạng</h2>
-      <p class="tk-nho">Tối đa 24 ký tự. Mọi người xem web đều thấy tên này, nên đừng dùng thông tin cá nhân.</p>
+    hopTen.innerHTML = `<form method="dialog"><h2>Biệt danh</h2>
+      <p class="tk-nho">Tối đa 24 ký tự, hiện trên bảng xếp hạng và trong chat chung. Mọi người xem web đều thấy tên này, nên đừng dùng thông tin cá nhân.</p>
       <p><input id="bd-ten" maxlength="24" autocomplete="off" style="width:100%;padding:10px 12px;font-size:1rem"></p>
       <div class="hang"><button class="nut" value="huy">Hủy</button><button class="nut dam" value="luu">Lưu</button></div></form>`;
     const o = hopTen.querySelector("#bd-ten"); o.value = tenCuaToi();
@@ -173,7 +173,7 @@
     hopTen.onclose = () => {
       if (hopTen.returnValue !== "luu") return;
       const v = o.value.replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 24);
-      const S = window.TCTT.lay(); window.TCTT.dat({ ...S, bietDanh: v }); window.__dongBo(); guiBxh();
+      const S = window.TCTT.lay(); window.TCTT.dat({ ...S, bietDanh: v }); window.__dongBo(); guiBxh(); baoDoi();
     };
   }
   window.__dongBo = () => { if (nguoi && xongDau && !hen) hen = setTimeout(gui, 2500); };
@@ -192,6 +192,10 @@
     if (chuKy(r) !== chuKy(S)) { window.TCTT.dat(r); if (d.dev !== DEV) loi("Đã đồng bộ tiến độ từ thiết bị khác"); }
     daGui = chuKy(tk); window.__dongBo(); veNut(); guiBxh();
   }
+
+  // cầu nối cho chat.js: dùng chung kết nối Firebase, đăng nhập, biệt danh, avatar
+  const ngheDoi = [], baoDoi = () => ngheDoi.forEach((f) => f());
+  window.GON_TK = { nap, nguoi: () => nguoi, ten: tenCuaToi, avatar, doiTen: moTen, moDangNhap: () => nut.click(), khiDoi: (f) => ngheDoi.push(f) };
 
   let huyNghe = null;
   async function batDau() {
@@ -217,6 +221,7 @@
     nut.title = nguoi ? `Đang đồng bộ: ${nguoi.email}` : "Đăng nhập để đồng bộ tiến độ";
     const a = nut.querySelector(".tk-anh");
     a.style.backgroundImage = nguoi && nguoi.photoURL ? `url("${nguoi.photoURL}")` : "";
+    baoDoi();
   }
 
   /* ---- hộp tài khoản ---- */
