@@ -174,7 +174,14 @@
   let huyNghe = null;
   async function batDau() {
     const { Au, F, auth, db } = await nap();
+    let lanDau = true;
     Au.onAuthStateChanged(auth, (u) => {
+      // vào web mà chưa đăng nhập: nhắc một lần mỗi phiên (đóng tab mở lại mới nhắc tiếp); đã đăng nhập thì không nhắc
+      if (lanDau && !u && !sessionStorage.getItem("tctt_nhac_dn")) {
+        sessionStorage.setItem("tctt_nhac_dn", "1");
+        setTimeout(() => { if (!nguoi && !document.querySelector("dialog[open]")) moHop(); }, 1500);
+      }
+      lanDau = false;
       nguoi = u; xongDau = false; daGui = "";
       if (huyNghe) { huyNghe(); huyNghe = null; }
       bxhDaGui = ""; veBxh();
@@ -199,8 +206,8 @@
       <p class="tk-ai">${nguoi.photoURL ? `<img src="${esc(nguoi.photoURL)}" alt="" referrerpolicy="no-referrer">` : ""}<span><b>${esc(nguoi.displayName)}</b><br>${esc(nguoi.email)}</span></p>
       <p>Tiến độ tự đồng bộ giữa mọi thiết bị đăng nhập tài khoản này. Lần đồng bộ gần nhất: <b>${tg(lanCuoi)}</b>.</p>
       <div class="hang"><button class="nut" data-tk="gui">Đồng bộ ngay</button><button class="nut" data-tk="ra">Đăng xuất</button><button class="nut dam" data-tk="dong">Đóng</button></div>`
-      : `<h2>Đồng bộ tiến độ</h2>
-      <p>Đăng nhập Google để mang tiến độ (câu đã làm, điểm, huy hiệu, thẻ đã thuộc) sang điện thoại và máy khác.</p>
+      : `<h2>Đăng nhập để lưu tiến độ</h2>
+      <p>Đăng nhập Google để mang tiến độ (câu đã làm, điểm, kỷ lục, huy hiệu, thẻ đã thuộc) sang điện thoại và máy khác, và có tên trên bảng xếp hạng.</p>
       <p class="tk-nho">Chỉ bạn xem được dữ liệu của mình. Tiến độ đang có trên máy này sẽ được gộp vào tài khoản, không bị mất.</p>
       <div class="hang"><button class="nut dam" data-tk="vao">Đăng nhập bằng Google</button><button class="nut" data-tk="dong">Để sau</button></div>`;
     if (!hop.open) hop.showModal();
