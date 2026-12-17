@@ -422,3 +422,45 @@ a.tq-mon-o{text-decoration:none;color:inherit;cursor:pointer}a.tq-mon-o:hover{bo
 .chon-o.cuoi::after{content:"Học gần đây";position:absolute;top:-10px;right:22px;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--m);color:#fff}
 .chon-them{display:block;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-style:dashed;box-shadow:none}
 @media(max-width:620px){.chon-mon{padding:18px 14px 110px}.chon-bia{padding:28px 18px}.chon-o{padding:16px;gap:4px 12px}.chon-ic{width:52px;height:52px}.chon-ic svg{width:34px;height:34px}.chon-chu b{font-size:1.15rem}.chon-di{width:38px;height:38px}}
+/* màn hình chọn môn: logo giữa + chuyển động */
+.trang-chon .dau>div{justify-content:center}
+.trang-chon .hieu{text-align:center;justify-items:center;grid-template-columns:1fr}
+.trang-chon .hieu small,.trang-chon .hieu .trich{text-align:center}
+.trang-chon .chu{animation:chon-logo 3.6s ease-in-out infinite}
+@keyframes chon-logo{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-1.5deg)}75%{transform:translateY(-2px) rotate(1.5deg)}}
+.chon-mon{position:relative}
+.chon-bay{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.chon-bay span{position:absolute;width:42px;height:42px;opacity:.35;animation:chon-troi calc(9s + var(--j) * .7s) ease-in-out infinite;animation-delay:calc(var(--j) * -1.3s)}
+.chon-bay span svg{width:100%;height:100%}
+@keyframes chon-troi{0%,100%{transform:translate(0,0) rotate(-8deg)}33%{transform:translate(14px,-26px) rotate(8deg)}66%{transform:translate(-12px,-12px) rotate(-4deg)}}
+.chon-bia{position:relative;overflow:hidden;animation:chon-vao .8s cubic-bezier(.2,1.2,.4,1) both}
+.chon-bia::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-100%);animation:chon-loe 5s ease-in-out 1.2s infinite;pointer-events:none}
+@keyframes chon-loe{0%{transform:translateX(-100%)}30%,100%{transform:translateX(100%)}}
+@keyframes chon-vao{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.chon-chao{animation:chon-mo .6s ease .3s both}
+.chon-bia h1 .tu{display:inline-block;animation:chon-nay .7s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(.35s + var(--i) * .09s)}
+@keyframes chon-nay{0%{opacity:0;transform:translateY(30px) scale(.6) rotate(-6deg)}}
+.chon-bia h1:hover .tu{animation:chon-lac .5s ease both;animation-delay:calc(var(--i) * .05s)}
+@keyframes chon-lac{50%{transform:translateY(-8px)}}
+.chon-bia p{animation:chon-mo .6s ease 1s both}
+@keyframes chon-mo{from{opacity:0;transform:translateY(8px)}}
+.chon-sao{position:absolute;width:14px;height:14px;background:#fde047;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:lap-lanh 2.4s ease-in-out infinite;pointer-events:none}
+.chon-sao.s1{left:8%;top:22%}.chon-sao.s2{right:10%;top:16%;animation-delay:-.7s;width:10px;height:10px}.chon-sao.s3{left:16%;bottom:16%;animation-delay:-1.4s;width:9px;height:9px}.chon-sao.s4{right:18%;bottom:22%;animation-delay:-1.9s}
+.chon-luoi{perspective:900px}
+.chon-o{animation:chon-len .7s cubic-bezier(.2,1.25,.4,1) both;animation-delay:calc(.75s + var(--d) * .14s);transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transform-style:preserve-3d}
+.chon-o[data-mon]::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.45),transparent 55%)}
+.chon-o[data-mon]:hover::before{opacity:1}
+.chon-o[data-mon]:hover{transform:rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-4px)}
+@keyframes chon-len{from{opacity:0;transform:translateY(40px) scale(.95)}}
+.chon-ic{animation:chon-bong 3s ease-in-out infinite;animation-delay:calc(var(--d) * -.8s)}
+@keyframes chon-bong{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-5deg)}}
+.chon-o[data-mon]:hover .chon-ic{animation:chon-vui .6s ease}
+@keyframes chon-vui{30%{transform:scale(1.18) rotate(-10deg)}60%{transform:scale(.95) rotate(6deg)}}
+.chon-thanh i{animation:chon-day 1.2s cubic-bezier(.3,1,.4,1) both;animation-delay:calc(1.2s + var(--d) * .14s);transform-origin:0 50%}
+@keyframes chon-day{from{transform:scaleX(0)}}
+.chon-di{animation:chon-gat 2.2s ease-in-out infinite;animation-delay:calc(2s + var(--d) * .3s)}
+@keyframes chon-gat{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(6px)}90%{transform:translateX(0)}}
+.chon-o.cuoi::after{animation:chon-nhan 1.6s ease-in-out infinite}
+@keyframes chon-nhan{50%{transform:translateY(-3px)}}
+@media(max-width:620px),(pointer:coarse){.chon-bay span{animation:none}.chon-bia::after{display:none}}
+@media(prefers-reduced-motion:reduce){.trang-chon *,.trang-chon *::before,.trang-chon *::after{animation:none!important;transition:none!important}}

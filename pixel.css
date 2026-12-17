@@ -308,3 +308,7 @@
 :root[data-giao=pixel] .chon-o.cuoi::after{border-radius:0;border:2px solid var(--px-muc);font-family:var(--f-tieu);font-weight:400}
 :root[data-giao=pixel] .chon-them{box-shadow:none;border-style:dashed;background:transparent}
 :root[data-giao=pixel][data-theme=dark] .chon-o{background:#1f2340}
+:root[data-giao=pixel] .chon-bia h1 .tu,:root[data-giao=pixel] .chon-o,:root[data-giao=pixel] .chon-ic,:root[data-giao=pixel] .chon-bay span,:root[data-giao=pixel] .chon-di,:root[data-giao=pixel] .trang-chon .chu{animation-timing-function:steps(4)}
+:root[data-giao=pixel] .chon-sao{clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%)}
+:root[data-giao=pixel] .chon-bia::after{display:none}
+:root[data-giao=pixel] .chon-o[data-mon]::before{display:none}
