@@ -120,7 +120,8 @@
   let vuaChon = null;     // câu vừa trả lời (để chạy hiệu ứng đúng/sai)
   let manCu = "";         // để biết lúc nào đổi màn (chạy hiệu ứng vào màn)
   let tienCu = 0;         // độ dài thanh tiến độ trước đó
-  let soDem = null;       // điểm cần đếm tăng ở màn kết quả
+  let soDem = null;
+  let kyLucMoi = null;    // { k: khóa chương|bộ, cu: điểm kỷ lục cũ hoặc false } khi lượt vừa nộp phá kỷ lục       // điểm cần đếm tăng ở màn kết quả
 
   /* ---------------- trạng thái (tự lưu) ---------------- */
   const LS = "tctt2";
@@ -376,7 +377,7 @@
     const cot = tk.map((x) => `<button class="tq-cot" data-on-chuong="${x.i}" style="--m:var(--m${x.i % 8})">
         <span class="tq-ten">Chương ${esc(x.c.id)}<small>${esc(tenC(x.c))}</small></span>
         <span class="tq-thanh"><i style="--p:${x.pt === null ? 0 : x.pt / 100}"></i><i class="lam" style="--p:${x.tong ? x.lam / x.tong : 0}"></i></span>
-        <span class="tq-so">${x.pt === null ? "–" : x.pt + "%"}<small>${x.lam}/${x.tong} câu</small></span></button>`).join("");
+        <span class="tq-so">${x.pt === null ? "–" : x.pt + "%"}<small>${x.lam}/${x.tong} câu</small>${(() => { const k = kyLucChuong(x.c); return k ? `<small class="ky-luc-n">Kỷ lục ${soVN(k.d)}</small>` : ""; })()}</span></button>`).join("");
     return `<div class="tq">
       <section class="bia tq-bia"><div><span class="ten-bo">Góc Ôn Thi · Môn đang học</span><h1>Tài chính – Tiền tệ</h1>
         <p>${chuoi ? `${IC.lua} Bạn đã học <b>${chuoi} ngày liên tục</b>. Giữ chuỗi nhé!` : "Hôm nay chưa học. Làm vài câu để bắt đầu chuỗi ngày học."}</p>${veDemNguoc()}</div>
@@ -721,6 +722,7 @@
     const t = {};
     if (S.chon.xaoDap) ds.forEach((i) => { const q = qs[i]; if (q.opts.length > 1 && !q.tf) t[i] = tron(q.opts.map((_, k) => k)); });
     const phut = S.chon.phut[K()] || ds.length;
+    kyLucMoi = null;
     const cu = bai(); if (cu && !cu.xong && Object.keys(cu.tl).length) luuKq(trangThaiCau()); // lượt cũ chưa nộp: giữ kết quả các câu đã làm
     S.bai[K()] = { kieu, ds, tron: t, tl: {}, co: {}, i: 0, xong: false, conLai: kieu === "thi" ? phut * 60 : null, het: kieu === "thi" ? Date.now() + phut * 60000 : null };
     S.man = "lam"; tam = new Set(); anhMo = null; tienCu = 0; AM("mo"); ve(); scrollTo(0, 0);
@@ -953,9 +955,29 @@
     if (b.kieu !== "luyen") { const qs = QS(); for (const qi in b.tl) { const q = qs[qi]; if (q && chamDuoc(q) && b.tl[qi] !== "R") ghiSai(q, dungKhong(q, b.tl[qi])); } }
     ghiLuot(b); luuKq(trangThaiCau());
     const d = demDiem(b), diem = d.cham ? Math.round((d.dung / d.cham) * 100) / 10 : 0;
+    // kỷ lục: điểm cao nhất của chương/bộ đề; lượt quá ngắn (dưới 20 câu, trừ khi chương ít hơn) không tính
+    kyLucMoi = null; S.kyLuc = S.kyLuc || {};
+    if (d.cham >= Math.min(20, QS().filter(chamDuoc).length)) {
+      const cu = S.kyLuc[K()];
+      if (!cu || diem > cu.d || (diem === cu.d && d.cham > cu.cham)) {
+        if (diem > 0) { kyLucMoi = { k: K(), cu: cu ? cu.d : false }; S.kyLuc[K()] = { d: diem, dung: d.dung, cham: d.cham, t: Date.now() }; }
+      }
+    }
     soDem = diem; ve(); scrollTo(0, 0); AM("ketQua", diem);
   }
   /* ---------------- TRẮC NGHIỆM: kết quả ---------------- */
+  const ngayNgan = (t) => new Date(t).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
+  const soVN = (x) => String(x).replace(".", ",");
+  function veKyLuc(d) { // dòng kỷ lục ở màn kết quả
+    const k = (S.kyLuc || {})[K()];
+    if (kyLucMoi && kyLucMoi.k === K() && k) return `<p class="ky-luc moi">${IC.sao || "★"} Kỷ lục mới: ${soVN(k.d)} điểm${kyLucMoi.cu !== false ? ` (cũ ${soVN(kyLucMoi.cu)})` : ""}</p>`;
+    if (k) return `<p class="ky-luc">Kỷ lục: ${soVN(k.d)} điểm · ${k.dung}/${k.cham} câu · ${ngayNgan(k.t)}</p>`;
+    if (d.cham < Math.min(20, QS().filter(chamDuoc).length)) return `<p class="ky-luc">Lượt dưới 20 câu không tính kỷ lục.</p>`;
+    return "";
+  }
+  function kyLucChuong(c) { // điểm cao nhất của chương trên mọi bộ đề
+    let t = null; for (const st of SETS) { const k = (S.kyLuc || {})[c.id + "|" + st.id]; if (k && (!t || k.d > t.d)) t = k; } return t;
+  }
   function veKq() {
     const b = bai(), d = demDiem(b), qs = QS(), c = chap();
     const diem = d.cham ? Math.round((d.dung / d.cham) * 100) / 10 : 0;
@@ -965,7 +987,7 @@
     const nut = (k, t) => `<button class="nut" data-loc="${k}" aria-pressed="${locKq === k}">${t} (${loc[k].length})</button>`;
     return `${hangChuong()}<section class="bia kq" data-set="${esc(S.set)}"><div class="so"><b>${soDem !== null && !itDong() ? "0" : String(diem).replace(".", ",")}</b><small>/10</small></div>
       <div><h1>${laTH() ? esc(tenC(c)) : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</h1><p>${b.kieu === "thi" ? "Thi thử" : "Luyện tập"} – ${esc(tenC(c))}</p>
-      <dl><div><dt>Đúng</dt><dd>${d.dung}</dd></div><div><dt>Sai</dt><dd>${d.sai}</dd></div><div><dt>Chưa làm</dt><dd>${d.chua}</dd></div><div><dt>Câu chấm điểm</dt><dd>${d.cham}</dd></div></dl></div></section>
+      <dl><div><dt>Đúng</dt><dd>${d.dung}</dd></div><div><dt>Sai</dt><dd>${d.sai}</dd></div><div><dt>Chưa làm</dt><dd>${d.chua}</dd></div><div><dt>Câu chấm điểm</dt><dd>${d.cham}</dd></div></dl>${veKyLuc(d)}</div></section>
       <div class="sau"><button class="nut dam" data-viec="lam-lai">Làm lại</button>
         <button class="nut" data-viec="luyen-sai" ${sai.length ? "" : "disabled"}>Luyện lại ${sai.length} câu sai</button>
         <button class="nut" data-viec="chon-lai">Chọn chế độ khác</button>

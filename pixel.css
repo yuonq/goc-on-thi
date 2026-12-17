@@ -279,3 +279,6 @@
 :root[data-giao=pixel] .bxh-so i{height:8px;border:2px solid var(--px-muc);background:linear-gradient(90deg,var(--px-la) calc(var(--p)*100%),transparent 0)}
 :root[data-giao=pixel] :is(.bxh-pt,.bxh-so b){font-family:var(--f-tieu);font-weight:400}
 :root[data-giao=pixel] .bxh-av{border-radius:0;border:3px solid var(--px-muc)}
+:root[data-giao=pixel] .ky-luc{font-family:var(--f-tieu);font-weight:400}
+:root[data-giao=pixel] .ky-luc.moi{border-radius:0;border:3px solid var(--px-muc);box-shadow:3px 3px 0 var(--px-muc);background:var(--px-vang);color:#1f2340;animation:px-nhun .5s steps(2) 3}
+:root[data-giao=pixel] .tq-so .ky-luc-n{color:var(--px-cam)!important;font-family:var(--f-tieu)}

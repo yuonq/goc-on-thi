@@ -356,3 +356,9 @@ svg.ic{overflow:visible;filter:drop-shadow(0 2px 3px rgba(30,27,75,.18))}
 .bxh-av{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 0;background:#fff;border:2px solid var(--kinh-vien);image-rendering:pixelated}
 .bxh-av.rieng{background:#dbe7ff;image-rendering:auto}
 @media(max-width:620px){.bxh-av{width:32px;height:32px}}
+/* kỷ lục điểm */
+.ky-luc{margin:10px 0 0;font-size:.9rem;font-weight:600;opacity:.9;display:flex;align-items:center;gap:6px}
+.ky-luc svg{width:18px;height:18px}
+.ky-luc.moi{display:inline-flex;padding:4px 12px;border-radius:999px;background:#fde047;color:#713f12;opacity:1;animation:ky-luc-nay .6s ease-out}
+@keyframes ky-luc-nay{40%{transform:scale(1.08)}}
+.tq-so .ky-luc-n{color:#b45309;font-weight:700}

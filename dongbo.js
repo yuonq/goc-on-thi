@@ -41,6 +41,7 @@
     r.kq = { ...(c.kq || {}) }; for (const [k, v] of Object.entries(n.kq || {})) r.kq[k] = { ...(r.kq[k] || {}), ...v };
     r.bai = { ...(n.bai || {}) }; for (const [k, b] of Object.entries(c.bai || {})) if (!r.bai[k] || dem(b) > dem(r.bai[k])) r.bai[k] = b;
     r.saiDem = { ...(c.saiDem || {}) }; for (const [k, v] of Object.entries(n.saiDem || {})) r.saiDem[k] = { s: Math.max(v.s, (r.saiDem[k] || {}).s || 0), l: v.l }; // số lần sai: lấy lớn hơn
+    r.kyLuc = { ...(c.kyLuc || {}) }; for (const [k, v] of Object.entries(n.kyLuc || {})) if (!r.kyLuc[k] || v.d > r.kyLuc[k].d || (v.d === r.kyLuc[k].d && v.cham > r.kyLuc[k].cham)) r.kyLuc[k] = v; // kỷ lục: lấy điểm cao hơn
     r.capNhat = Math.max(may.capNhat || 0, tk.capNhat || 0);
     return r;
   }
