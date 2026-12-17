@@ -143,3 +143,15 @@
 /* nút tổng hợp đang chọn giữ vàng cả khi tông nền là Ngọc (thắng luật "nút đang chọn = ngọc sẫm" ở trên) */
 :root[data-giao=oli][data-tone=ngoc] :is(.chip-th,.chip-tl,.chip-hs)[aria-pressed=true]:not(#_):not(#__){background:linear-gradient(135deg,#fde047,#f59e0b)!important;color:#422006!important;
   box-shadow:0 0 0 6px rgba(19,78,74,.3),0 3px 0 #92400e!important}
+
+/* khung bìa (thẻ lớn cạnh "Bạn muốn làm thế nào?") và khung bìa ở Tổng quan: tông vàng cho mọi bộ đề, mọi tông nền
+   chữ đổi sang nâu đậm cho đọc rõ trên nền vàng; lưới kẻ ô đổi thành nâu nhạt */
+:root[data-giao=oli] .bia:not(#_):not(#__){background:linear-gradient(160deg,#fef9c3 0%,#fde68a 45%,#fbbf24 100%)!important;color:#422006!important;
+  box-shadow:0 0 0 2px #f59e0b,0 4px 0 #b45309,0 22px 40px -22px rgba(120,53,15,.55)!important}
+:root[data-giao=oli][data-theme=dark] .bia:not(#_):not(#__){background:linear-gradient(160deg,#fcd34d,#f59e0b 55%,#b45309)!important}
+:root[data-giao=oli] .bia::before{background:linear-gradient(rgba(146,64,14,.13) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(146,64,14,.13) 1px,transparent 1px) 0 0/24px 24px!important}
+:root[data-giao=oli] .bia :is(h1,h2,h3,p,small,span,b,div,label):not(.nut):not(.nut *):not(#_){color:#422006!important}
+:root[data-giao=oli] .bia :is(h1,h2,.keo-c,.keo-c *):not(#_):not(#__){color:#fff!important;-webkit-text-stroke:.1em #b45309;paint-order:stroke fill;text-shadow:.03em .05em 0 #78350f,.06em .1em 0 #78350f!important}
+:root[data-giao=oli] .bia .nut:not(.dam):not(#_){background:#fff!important;color:#92400e!important;box-shadow:0 3px 0 #b45309!important}
+:root[data-giao=oli] .bia .nut.dam:not(#_){background:linear-gradient(135deg,#14b8a6,#0f766e)!important;color:#fff!important}
+:root[data-giao=oli] .bia :is(input,select):not(#_){background:rgba(255,255,255,.7)!important;color:#422006!important;border-color:#d97706!important}
