@@ -92,7 +92,8 @@
     bxhDangTai = false; veBxh();
   }
   // avatar: ảnh riêng gắn theo uid (ảnh do chủ web cung cấp), còn lại là hình pixel 5×5 đối xứng sinh từ uid
-  const AV_RIENG = { bm3yOTN9aEZ9osAeIFDc3Ps6TKt1: "img/av-nam.png" }; // "Bông tuyết"
+  const AV_RIENG = { bm3yOTN9aEZ9osAeIFDc3Ps6TKt1: "img/av-nam.png", // "Bông tuyết"
+    xysGNrUYjOZHaEUyGTBPI8m7Ns63: "img/av-nu.png" }; // bạn nữ (theo yêu cầu chủ web 17/12)
   const avCache = new Map();
   function avatar(id) {
     if (AV_RIENG[id]) return AV_RIENG[id];
