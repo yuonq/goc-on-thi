@@ -476,3 +476,34 @@ a.tq-mon-o{text-decoration:none;color:inherit;cursor:pointer}a.tq-mon-o:hover{bo
 .chon-o[data-mon] .chon-di b{font-size:1.2rem;transition:transform .18s}
 .chon-o[data-mon]:hover .chon-di{transform:none}.chon-o[data-mon]:hover .chon-di b{transform:translateX(4px)}
 @media(max-width:700px){.chon-luoi{grid-template-columns:1fr}.chon-logo{max-width:300px}}
+
+/* ===== trang chủ: nút âm thanh, hiệu ứng bấm chọn môn (hoa giấy + màn màu loang), viền sáng khi rê ===== */
+.trang-chon .dau>div{position:relative}
+.chon-am{position:absolute;right:max(14px,calc(50% - 560px));top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center}
+.chon-am .ic{width:24px;height:24px}
+.chon-am.tat{opacity:.75}
+.chon-hat{position:fixed;z-index:90;width:9px;height:14px;margin:-7px 0 0 -4px;border-radius:2px;pointer-events:none;
+  animation:chon-bung var(--t,.7s) cubic-bezier(.15,.7,.3,1) forwards}
+.chon-hat.tron{width:10px;height:10px;border-radius:50%}
+.chon-hat.vuong{width:10px;height:10px;border-radius:0}
+@keyframes chon-bung{0%{transform:translate(0,0) rotate(0) scale(.4);opacity:1}
+  70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 140px)) rotate(var(--xoay)) scale(1);opacity:0}}
+.chon-man{position:fixed;inset:0;z-index:80;pointer-events:none;clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .5s cubic-bezier(.6,0,.4,1)}
+.chon-man.mo{clip-path:circle(150% at var(--x,50%) var(--y,50%));pointer-events:auto}
+.chon-o[data-mon="tctt"]{--mau-man:#1d4ed8}.chon-o[data-mon="thue"]{--mau-man:#ea580c}
+:root[data-giao=pixel] .chon-o[data-mon]{--mau-man:#2f5bea}
+:root[data-giao=oli] .chon-o[data-mon]{--mau-man:#0d9488}
+:root[data-giao=cat] .chon-o[data-mon]{--mau-man:#1b1fc7}
+:root[data-giao=pixel] .chon-man{transition-timing-function:steps(8)}
+.chon-o.bam{animation:chon-ep .38s cubic-bezier(.3,1.6,.5,1) both!important}
+@keyframes chon-ep{0%{transform:scale(1)}35%{transform:scale(.94,.9)}100%{transform:scale(1.03)}}
+/* viền sáng chạy quanh thẻ khi rê chuột (chỉ khi rê, không chạy nền) */
+@property --goc{syntax:"<angle>";initial-value:0deg;inherits:false}
+.chon-o[data-mon]:not(.cuoi)::after{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:conic-gradient(from var(--goc),transparent 0 60%,var(--m) 75%,#fde047 85%,transparent 95%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.chon-o[data-mon]:not(.cuoi):hover::after{opacity:1;animation:chon-vien 1.6s linear infinite}
+@keyframes chon-vien{to{--goc:360deg}}
+:root[data-giao=pixel] .chon-o[data-mon]:not(.cuoi)::after{display:none}
+:root[data-giao=cat] .chon-o[data-mon]:not(.cuoi)::after{background:conic-gradient(from var(--goc),transparent 0 60%,#1b1fc7 75%,#fbe9b9 85%,transparent 95%)}
+@media(prefers-reduced-motion:reduce){.chon-hat,.chon-man{display:none}.chon-o[data-mon]:not(.cuoi):hover::after{animation:none}}

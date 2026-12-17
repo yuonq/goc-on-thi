@@ -10,20 +10,22 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="fonts.css?v=edfd6d6f">
 <link rel="stylesheet" href="style.css?v=3d6cc02c">
-<link rel="stylesheet" href="glass.css?v=4d6a02af">
+<link rel="stylesheet" href="glass.css?v=1b94238a">
 <link rel="stylesheet" href="type.css?v=afa3b188">
 <link rel="stylesheet" href="keo.css?v=42f07e73">
 <link rel="stylesheet" href="tone.css?v=6de9dbe4">
 <link rel="stylesheet" href="pixel-nen.css?v=80ed7198">
 <link rel="stylesheet" href="pixel.css?v=1a1419ab">
 <link rel="stylesheet" href="oli.css?v=3e73644d">
-<link rel="stylesheet" href="cat.css?v=f02be9ba">
+<link rel="stylesheet" href="cat.css?v=e9a41114">
 <script>try{const r=document.documentElement,t=localStorage.getItem("tctt_nen"),o=localStorage.getItem("tctt_tone")||"nga";if(t)r.dataset.theme=t;if(o!=="trang")r.dataset.tone=o;const g=localStorage.getItem("tctt_giao");if(g==="pixel"){r.dataset.giao="pixel";document.write('<link rel="stylesheet" href="pixel-fonts.css?v=5f02814f">')}else if(g==="oli")r.dataset.giao="oli";else if(g==="cat"){r.dataset.giao="cat";document.write('<link rel="stylesheet" href="cat-fonts.css?v=b57d7937">')}}catch(e){}</script>
 </head>
 <body class="trang-chon">
 <header class="dau"><div>
   <a class="hieu" href="./"><span class="chu"><img class="chu-ve" src="logo-chu.svg?v=4f25c8df" alt="Góc Ôn Thi" width="206" height="62"><span class="chu-px" aria-hidden="true"><svg class="ic px-logo-ic" viewBox="0 0 24 24"><use href="#ic-sach"/></svg><i style="--n:0">G</i><i style="--n:1">ó</i><i style="--n:2">c</i><b></b><i style="--n:3">Ô</i><i style="--n:4">n</i><b></b><i style="--n:5">T</i><i style="--n:6">h</i><i style="--n:7">i</i><s class="px-lap"></s></span><small>Góc Ôn Thi · Tài chính – Tiền tệ</small></span></a>
+  <button class="vuong chon-am" type="button" aria-pressed="true" aria-label="Bật/tắt âm thanh" title="Âm thanh"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-loa"/></svg></button>
 </div></header>
+<div class="chon-man" aria-hidden="true"></div>
 <main id="man" class="chon-mon">
   <div class="chon-bay" aria-hidden="true"></div>
   <section class="bia chon-bia"><span class="ten-bo chon-chao">Góc Ôn Thi · Ôn thi cùng bạn bè</span>
@@ -76,7 +78,72 @@
       a.addEventListener("pointerleave", () => { a.style.removeProperty("--rx"); a.style.removeProperty("--ry"); });
     });
   try { const g = localStorage.getItem("gon_mon_cuoi"), a = g && document.querySelector(`.chon-o[data-mon="${g}"]`); if (a) a.classList.add("cuoi"); } catch (e) {}
-  document.addEventListener("click", (e) => { const a = e.target.closest(".chon-o[data-mon]"); if (a) try { localStorage.setItem("gon_mon_cuoi", a.dataset.mon); } catch (x) {} });
+  /* ===== âm thanh (cùng bộ với app.js, tôn trọng nút tắt tiếng tctt_am) + hiệu ứng bấm chọn môn ===== */
+  const R = document.documentElement, giao = () => R.dataset.giao || "kinh";
+  const tat = () => { try { return localStorage.getItem("tctt_am") === "tat"; } catch (e) { return false; } };
+  let ac = null, daCham = false;
+  const ctx = () => { if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); } if (ac.state === "suspended") ac.resume(); return ac; };
+  const not = (f, t0, dur, o = {}) => { const a = ctx(); if (!a) return; const os = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+    os.type = o.type || "sine"; os.frequency.setValueAtTime(f, t); if (o.den) os.frequency.exponentialRampToValueAtTime(o.den, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(o.vol || .12, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    os.connect(g).connect(a.destination); os.start(t); os.stop(t + dur + .03); };
+  const xi = (dur, tu, den, vol, q = 1.4) => { const a = ctx(); if (!a) return; const n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const sr = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime; sr.buffer = b; f.type = "bandpass"; f.Q.value = q;
+    f.frequency.setValueAtTime(tu, t); f.frequency.exponentialRampToValueAtTime(den, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .3); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    sr.connect(f).connect(g).connect(a.destination); sr.start(t); };
+  const vu = (ds, b, dai, vol = .05, type = "square") => ds.forEach((f, i) => not(f, i * b, dai, { type, vol }));
+  const AMT = { // mỗi giao diện một chất âm: kính trong trẻo, pixel 8-bit, bảng kẻ bút chì, cắt giấy tiếng kéo
+    luot: { kinh: () => not(1320, 0, .05, { type: "triangle", vol: .05, den: 1600 }), pixel: () => not(1800, 0, .03, { type: "square", vol: .03 }),
+      oli: () => xi(.06, 2600, 3800, .035, 3), cat: () => xi(.05, 3200, 5200, .05, 6) },
+    chon: { kinh: () => { not(784, 0, .1, { type: "triangle", vol: .12 }); not(1175, .06, .12, { type: "triangle", vol: .12 }); not(1568, .12, .3, { vol: .1 }); xi(.3, 700, 3200, .05); },
+      pixel: () => { vu([523, 659, 784, 1047], .05, .06, .05); vu([1319], .2, .25, .05); },
+      oli: () => { not(660, 0, .09, { type: "triangle", vol: .11 }); not(990, .08, .22, { type: "triangle", vol: .1 }); xi(.22, 1800, 600, .05, 2); },
+      cat: () => { xi(.07, 4200, 2600, .09, 5); xi(.07, 4200, 2600, .09, 5); setTimeout(() => xi(.08, 3800, 2400, .1, 5), 110); not(880, .22, .22, { type: "triangle", vol: .1, den: 1320 }); } },
+    vao: { kinh: () => { [523, 659, 784].forEach((f, i) => not(f, .05 + i * .08, .18, { type: "triangle", vol: .06 })); }, pixel: () => vu([262, 330, 392, 523], .06, .06, .04),
+      oli: () => xi(.35, 900, 2400, .03, 1.2), cat: () => { xi(.08, 4000, 2600, .06, 5); setTimeout(() => xi(.08, 4000, 2600, .06, 5), 140); } },
+  };
+  const phat = (k) => { if (tat() || !daCham) return; try { (AMT[k][giao()] || AMT[k].kinh)(); } catch (e) {} };
+  const nutAm = document.querySelector(".chon-am");
+  const veNutAm = () => { nutAm.setAttribute("aria-pressed", String(!tat())); nutAm.classList.toggle("tat", tat()); nutAm.querySelector("use").setAttribute("href", tat() ? "#ic-cam" : "#ic-loa"); };
+  veNutAm();
+  nutAm.addEventListener("click", () => { daCham = true; try { localStorage.setItem("tctt_am", tat() ? "bat" : "tat"); } catch (e) {} veNutAm(); phat("chon"); });
+  // trình duyệt chỉ cho phát tiếng sau lần chạm đầu tiên: chạm/bấm/phím bất kỳ thì mở khoá, kèm tiếng chào nhẹ
+  const moKhoa = () => { if (daCham) return; daCham = true; ctx(); phat("vao"); };
+  ["pointerdown", "keydown"].forEach((ev) => addEventListener(ev, moKhoa, { once: true, capture: true }));
+  let tLuot = 0;
+  document.querySelectorAll(".chon-o[data-mon]").forEach((a) => a.addEventListener("pointerenter", () => { const n = performance.now(); if (n - tLuot > 120) { tLuot = n; phat("luot"); } }));
+  // bấm thẻ môn: nảy, bắn hoa giấy từ chỗ bấm, màn màu môn loang ra từ điểm bấm rồi mới chuyển trang
+  const giam = matchMedia("(prefers-reduced-motion: reduce)").matches, man = document.querySelector(".chon-man");
+  const MAU = { kinh: ["#60a5fa", "#a78bfa", "#fbbf24", "#f472b6", "#34d399"], pixel: ["#ffd23f", "#ff5fa2", "#3ec1ff", "#39d98a", "#a66cff"],
+    oli: ["#14b8a6", "#5eead4", "#fde047", "#0f766e", "#ffffff"], cat: ["#1b1fc7", "#fbe9b9", "#3b3fe0", "#f3d98f", "#11138f"] };
+  function hoaGiay(x, y) {
+    const ds = MAU[giao()] || MAU.kinh, sq = giao() === "pixel";
+    for (let i = 0; i < 26; i++) {
+      const p = document.createElement("i"), g = Math.random() * Math.PI * 2, v = 90 + Math.random() * 170;
+      p.className = "chon-hat" + (sq ? " vuong" : i % 3 ? "" : " tron");
+      p.style.cssText = `left:${x}px;top:${y}px;background:${ds[i % ds.length]};--dx:${Math.cos(g) * v}px;--dy:${Math.sin(g) * v - 60}px;--xoay:${(Math.random() * 2 - 1) * 540}deg;--t:${.55 + Math.random() * .35}s`;
+      document.body.append(p); setTimeout(() => p.remove(), 1000);
+    }
+  }
+  document.querySelectorAll(".chon-o[data-mon]").forEach((a) => a.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return; // mở tab mới: để trình duyệt tự xử lý
+    e.preventDefault(); daCham = true; phat("chon");
+    try { localStorage.setItem("gon_mon_cuoi", a.dataset.mon); } catch (x) {}
+    if (giam) { location.href = a.href; return; }
+    const x = e.clientX || innerWidth / 2, y = e.clientY || innerHeight / 2;
+    a.classList.add("bam"); hoaGiay(x, y);
+    const mau = getComputedStyle(a).getPropertyValue("--mau-man").trim() || getComputedStyle(document.querySelector(".chon-bia")).backgroundColor;
+    man.style.cssText = `--x:${x}px;--y:${y}px;background:${mau}`; setTimeout(() => man.classList.add("mo"), 260);
+    setTimeout(() => { location.href = a.href; }, 760);
+  }));
+  // quay lại bằng nút Back (trang lấy từ bộ nhớ đệm): gỡ màn che
+  addEventListener("pageshow", (e) => { if (e.persisted) { man.classList.remove("mo"); document.querySelectorAll(".chon-o.bam").forEach((a) => a.classList.remove("bam")); } });
+  // số câu đã làm đếm lên
+  if (!giam) document.querySelectorAll(".chon-so b").forEach((b) => { const n = +b.textContent; if (!n) return; const t0 = performance.now();
+    const buoc = (t) => { const k = Math.min(1, (t - t0) / 1100); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(buoc); };
+    b.textContent = "0"; setTimeout(() => requestAnimationFrame(buoc), 450); });
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>
