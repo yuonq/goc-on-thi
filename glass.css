@@ -335,6 +335,10 @@ svg.ic{overflow:visible;filter:drop-shadow(0 2px 3px rgba(30,27,75,.18))}
 .hs-so{font-weight:800;color:#dc2626;font-variant-numeric:tabular-nums;font-size:1.1rem;text-align:center}
 .hs-de small{display:block;opacity:.7;font-size:.82rem;margin-top:2px}
 .tq-co .hs-ds li{background:color-mix(in srgb,#2563eb 7%,transparent)}.tq-co .hs-so{color:#2563eb}
+/* đáp án đang được trỏ tới bằng phím ↑ ↓ */
+button.o{scroll-margin:150px 0 90px}
+button.o:focus-visible:not(:disabled){transform:translateX(5px);border-color:var(--nhan)}
+button.o:focus-visible:not(:disabled):not(.chon-roi){background:var(--chinh-nhat)}
 /* gợi ý phím tắt dưới nút chuyển câu (máy tính) */
 .phim-tat{margin:10px 2px 0;font-size:.8rem;opacity:.7;text-align:center}
 .phim-tat kbd{font:inherit;font-size:.76rem;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-bottom-width:2px;margin:0 1px}

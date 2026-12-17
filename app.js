@@ -43,6 +43,7 @@
       bam: () => not(1100, 0, 0.045, { type: "triangle", vol: 0.06 }),
       chon: () => not(640, 0, 0.07, { type: "triangle", vol: 0.09, den: 820 }),
       chuyen: () => gio(0.16, 900, 2600, 0.05),
+      tro: (i = 0) => { const f = 523 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16][i % 8] / 12); not(f, 0, 0.07, { type: "triangle", vol: 0.1 }); not(f * 2, 0.015, 0.05, { vol: 0.03 }); }, // phím ↑↓: mỗi đáp án một nốt, A thấp nhất
       dung: () => { not(784, 0, 0.12, { type: "triangle", vol: 0.13 }); not(1047, 0.07, 0.14, { type: "triangle", vol: 0.13 }); not(1568, 0.14, 0.3, { vol: 0.1 }); },
       sai: () => { not(196, 0, 0.16, { type: "sawtooth", vol: 0.06, den: 150 }); not(155, 0.11, 0.24, { type: "square", vol: 0.045, den: 105 }); },
       lat: () => gio(0.26, 500, 3000, 0.09),
@@ -63,6 +64,7 @@
       bam: () => not(1800, 0, 0.03, { type: "square", vol: 0.035 }),
       chon: () => vu([523, 784], 0.05, 0.06, 0.055),
       chuyen: () => vu([660, 880, 1175], 0.03, 0.04, 0.03),
+      tro: (i = 0) => not(440 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16][i % 8] / 12), 0, 0.045, { type: "square", vol: 0.045 }),
       dung: () => { not(988, 0, 0.08, { type: "square", vol: 0.06 }); not(1319, 0.08, 0.34, { type: "square", vol: 0.06 }); }, // tiếng nhặt xu
       sai: () => { not(330, 0, 0.1, { type: "square", vol: 0.06 }); not(220, 0.1, 0.26, { type: "square", vol: 0.06, den: 110 }); },
       lat: () => vu([392, 523, 659, 784], 0.035, 0.05, 0.07, "triangle"),
@@ -901,7 +903,7 @@
       <div class="dieu"><button class="nut" data-viec="truoc" ${b.i ? "" : "disabled"}>Câu trước</button>
       <button class="nut mo-bang" data-viec="mo-bang">${IC.luoi}${b.i + 1}/${n}</button>
       <button class="nut dam tiep" data-viec="tiep" ${b.i < n - 1 ? "" : "disabled"}>Câu tiếp</button></div>
-      <p class="phim-tat" aria-hidden="true"><kbd>A</kbd>–<kbd>D</kbd> hoặc <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án · <kbd>Enter</kbd> câu tiếp · <kbd>←</kbd><kbd>→</kbd> chuyển câu · <kbd>F</kbd> xem lại sau</p></div>
+      <p class="phim-tat" aria-hidden="true"><kbd>A</kbd>–<kbd>D</kbd> hoặc <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án · <kbd>↑</kbd><kbd>↓</kbd> di chuyển · <kbd>Enter</kbd> chọn / câu tiếp · <kbd>←</kbd><kbd>→</kbd> chuyển câu · <kbd>F</kbd> xem lại sau</p></div>
       <div class="keo-chia" role="separator" aria-orientation="vertical" aria-label="Kéo để đổi độ rộng khung câu hỏi" tabindex="0" title="Kéo để phóng to / thu nhỏ khung câu hỏi · bấm đúp để về mặc định"><i></i></div>
       <aside class="giay ben"><div class="bang">${veBang(b)}</div></aside></div>`;
   }
@@ -1019,12 +1021,24 @@
   function veLai() { const y = scrollY; ve(); scrollTo(0, y); }
   // giaithich.js tải async (không chặn lần vẽ đầu): tải xong mà đang ở màn làm bài/kết quả thì vẽ lại để hiện giải thích
   if (!window.GIAI) addEventListener("load", () => { if (window.GIAI && (S.man === "lam" || S.man === "kq")) veLai(); });
+  // phím ↑ ↓: đưa tiêu điểm qua các đáp án của câu đang làm (Enter / phím cách bấm đáp án đó như nút thường)
+  let tro = null; // { b, qi, pos } đáp án vừa trỏ tới, để đi tiếp từ đó sau khi vẽ lại
+  function troDap(huongTro) {
+    const o = [...document.querySelectorAll(".lam .cau .dap button.o:not(:disabled)")]; if (!o.length) return false;
+    const b = bai(), qi = b.ds[b.i];
+    let p = o.indexOf(document.activeElement);
+    if (p < 0) p = tro && tro.b === b && tro.qi === qi ? tro.pos : o.findIndex((x) => x.classList.contains("chon-roi"));
+    p = p < 0 ? (huongTro > 0 ? 0 : o.length - 1) : (p + huongTro + o.length) % o.length;
+    tro = { b, qi, pos: p };
+    o[p].focus({ preventScroll: true }); o[p].scrollIntoView({ block: "nearest" }); AM("tro", p);
+    return true;
+  }
   function toiCau(k) {
     const b = bai(); if (!b) return;
     const n = Math.max(0, Math.min(b.ds.length - 1, k));
     if (n === b.i) return;
     huong = n > b.i ? 1 : -1; AM("chuyen");
-    b.i = n; tam = new Set(); anhMo = null; ve();
+    b.i = n; tam = new Set(); anhMo = null; tro = null; ve();
     const c = $(".lam .cau"); if (c && c.getBoundingClientRect().top < 80) scrollTo(0, 0);
     c && c.focus({ preventScroll: true });
   }
@@ -1251,9 +1265,11 @@
     if (v < 0 && /^[1-8]$/.test(e.key)) v = e.key - 1;
     const qi = b.ds[b.i], q = QS()[qi];
     if (v >= 0 && v < q.opts.length && !q.memo && !q.open) chonDap(qi, v);
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (troDap(e.key === "ArrowDown" ? 1 : -1)) e.preventDefault(); } // câu đã chấm: để trang cuộn như thường
+    else if (e.key === "Enter" && e.repeat) e.preventDefault(); // giữ Enter không chọn rồi nhảy luôn sang câu sau
     else if (e.key === "ArrowRight") { e.preventDefault(); toiCau(b.i + 1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); toiCau(b.i - 1); }
-    else if (e.key === "Enter" && q.multi && tam.size) kiemNhieu(qi);
+    else if (e.key === "Enter" && q.multi && tam.size && !e.target.closest("button")) kiemNhieu(qi);
     else if (e.key === "Enter" && !e.target.closest("button,a,summary,label")) { e.preventDefault(); if (b.i < b.ds.length - 1) toiCau(b.i + 1); }
     else if (e.key.toLowerCase() === "f" && q.opts.length < 6) datCo(q);
   });
