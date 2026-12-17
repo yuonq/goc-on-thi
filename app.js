@@ -401,7 +401,7 @@
         <span class="tq-thanh"><i style="--p:${x.pt === null ? 0 : x.pt / 100}"></i><i class="lam" style="--p:${x.tong ? x.lam / x.tong : 0}"></i></span>
         <span class="tq-so">${x.pt === null ? "–" : x.pt + "%"}<small>${x.lam}/${x.tong} câu</small>${(() => { const k = kyLucChuong(x.c); return k ? `<small class="ky-luc-n">Kỷ lục ${soVN(k.d)}</small>` : ""; })()}</span></button>`).join("");
     return `<div class="tq">
-      <section class="bia tq-bia"><div><span class="ten-bo">Góc Ôn Thi · Môn đang học${DS_MON.filter((x) => x.id !== MON.id).map((x) => ` · <a class="doi-mon" href="${x.url}">Chuyển sang ${esc(x.ten)} →</a>`).join("")}</span><h1>${esc(MON.ten)}</h1>
+      <section class="bia tq-bia"><div><span class="ten-bo">Góc Ôn Thi · Môn đang học</span><div class="mon-dau"><h1>${esc(MON.ten)}</h1>${DS_MON.filter((x) => x.id !== MON.id).map((x) => `<a class="doi-mon" href="${x.url}">Chuyển sang môn <b>${esc(x.ten)}</b><span aria-hidden="true">→</span></a>`).join("")}</div>
         <p>${chuoi ? `${IC.lua} Bạn đã học <b>${chuoi} ngày liên tục</b>. Giữ chuỗi nhé!` : "Hôm nay chưa học. Làm vài câu để bắt đầu chuỗi ngày học."}</p>${veDemNguoc()}</div>
         <div class="tq-goi"><span>Nên ôn tiếp</span><b>Chương ${esc(yeu.c.id)}</b><small>${yeu.pt === null ? "chưa làm câu nào" : "đúng " + yeu.pt + "%"}</small>
         <button class="nut dam" data-on-ngay="${yeu.i}">Ôn ngay</button></div></section>
