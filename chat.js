@@ -2,11 +2,13 @@
    Dữ liệu: chat/{mã} = { uid, ten: biệt danh lúc gửi, nd: nội dung, t: giờ máy chủ }; chat_nhip/{uid} = { t, m: mã tin vừa gửi }.
    Quy tắc Firestore: ai cũng đọc được; phải đăng nhập mới gửi; mỗi tin ghi kèm chat_nhip để máy chủ chặn gửi dồn dập (3 giây/tin);
    chỉ người gửi và chủ web xóa được tin. Dùng chung đăng nhập, biệt danh, avatar với dongbo.js qua window.GON_TK.
+   Lịch sử chỉ theo phiên: mỗi tab chỉ hiện tin gửi sau lúc vào web (mốc trong sessionStorage); tải lại trang hay đổi môn vẫn còn,
+   đóng tab mở lại thì bắt đầu từ trống. Tin cũ vẫn nằm trên Firestore, chỉ là không hiện.
    Để tiết kiệm lượt đọc miễn phí: khung đóng thì chỉ theo dõi 1 tin mới nhất (chấm đỏ), mở khung mới tải 50 tin. */
 (() => {
   const TK = window.GON_TK; if (!TK) return; // mở bằng file:// hoặc dongbo.js cũ: không có chat
   const CHU_WEB = "bm3yOTN9aEZ9osAeIFDc3Ps6TKt1"; // trùng với uid trong firestore.rules
-  const SO_TIN = 50, DAI = 300, NGHI = 3200, XEM = "gon_chat_xem";
+  const SO_TIN = 50, DAI = 300, NGHI = 3200, XEM = "gon_chat_xem", MOC = "gon_chat_moc";
   const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const am = (t) => window.TCTT.am && window.TCTT.am(t);
 
@@ -15,7 +17,7 @@
   nut.innerHTML = `${window.IC.chat}<i class="chat-cham" hidden></i>`;
   const khung = document.createElement("section");
   khung.className = "chat-khung giay"; khung.hidden = true; khung.setAttribute("role", "dialog"); khung.setAttribute("aria-label", "Chat chung");
-  khung.innerHTML = `<header><div><h2>Chat chung</h2><p>Ai vào web cũng đọc được. Đừng gửi thông tin cá nhân.</p></div>
+  khung.innerHTML = `<header><div><h2>Chat chung</h2><p>Ai đang vào web cũng đọc được, đừng gửi thông tin cá nhân. Tắt web mở lại thì không còn thấy tin cũ.</p></div>
       <button type="button" class="nut vuong" data-chat="dong" aria-label="Đóng khung chat">${window.IC.sai}</button></header>
     <ol class="chat-ds" aria-live="polite" tabindex="0" aria-label="Tin nhắn"></ol>
     <p class="chat-loi" role="status" hidden></p><footer></footer>`;
@@ -30,11 +32,23 @@
     return d.toLocaleString("vi-VN", hn ? { hour: "2-digit", minute: "2-digit" } : { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }); };
 
   /* ---- theo dõi tin ---- */
+  // mốc đầu phiên = giờ của tin mới nhất lúc vào web (lấy từ máy chủ, không phụ thuộc đồng hồ máy người dùng)
+  let moc = null;
+  function layMoc(F, db) {
+    return moc || (moc = (async () => {
+      let m = null; try { m = sessionStorage.getItem(MOC); } catch {}
+      if (!m) {
+        const s = await F.getDocs(F.query(F.collection(db, "chat"), F.orderBy("t", "desc"), F.limit(1))), t = s.docs.length ? s.docs[0].data().t : null;
+        m = t ? t.seconds + "_" + t.nanoseconds : "0_0"; try { sessionStorage.setItem(MOC, m); } catch {}
+      }
+      const [g, n] = m.split("_").map(Number); return new F.Timestamp(g, n);
+    })().catch((e) => { moc = null; throw e; }));
+  }
   async function nghe() {
     const lan = ++lanTai; if (huy) { huy(); huy = null; }
     const rong = mo; let dau = true;
-    const { F, db } = await TK.nap(); if (lan !== lanTai) return;
-    huy = F.onSnapshot(F.query(F.collection(db, "chat"), F.orderBy("t", "desc"), F.limit(rong ? SO_TIN : 1)), (s) => {
+    const { F, db } = await TK.nap(), tu = await layMoc(F, db); if (lan !== lanTai) return;
+    huy = F.onSnapshot(F.query(F.collection(db, "chat"), F.where("t", ">", tu), F.orderBy("t", "desc"), F.limit(rong ? SO_TIN : 1)), (s) => {
       const a = s.docs.map((d) => { const x = d.data({ serverTimestamps: "estimate" }); return { id: d.id, uid: x.uid, ten: x.ten, nd: x.nd, t: x.t ? x.t.toMillis() : Date.now() }; }).reverse();
       const toi = TK.nguoi(), cuoi = a[a.length - 1];
       if (!rong) { nut.querySelector(".chat-cham").hidden = !(cuoi && cuoi.t > daXem() && cuoi.uid !== (toi && toi.uid)); return; }
@@ -47,7 +61,7 @@
   function veDs() {
     const oDay = ds.scrollHeight - ds.scrollTop - ds.clientHeight < 60, toi = TK.nguoi(), uid = toi && toi.uid;
     if (!tin) { ds.innerHTML = `<li class="chat-trong">Đang tải tin nhắn…</li>`; return; }
-    if (!tin.length) { ds.innerHTML = `<li class="chat-trong">Chưa có tin nào. Mở lời trước đi!</li>`; return; }
+    if (!tin.length) { ds.innerHTML = `<li class="chat-trong">Chưa có tin nào từ lúc bạn vào web. Mở lời trước đi!</li>`; return; }
     ds.innerHTML = tin.map((x, i) => {
       const tr = tin[i - 1], noi = tr && tr.uid === x.uid && tr.ten === x.ten && x.t - tr.t < 3e5, cua = x.uid === uid;
       return `<li class="${cua ? "toi" : ""}${noi ? " noi" : ""}">${noi ? "" : `<img class="bxh-av" src="${esc(TK.avatar(String(x.uid)))}" alt=""><p class="chat-ten"><b>${esc(x.ten)}</b>${x.uid === CHU_WEB ? ` <span class="chat-chu">Chủ web</span>` : ""}<time>${gio(x.t)}</time></p>`}
