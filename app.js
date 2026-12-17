@@ -2,7 +2,11 @@
 (() => {
   "use strict";
   const D = window.DATA;
-  const SETS = [{ id: "main", name: "Đề cương PDF" }].concat((window.EXTRA && window.EXTRA.sets) || []);
+  // Môn đang mở: trang chính là Tài chính – Tiền tệ; trang khác (vd thue.html) khai báo window.MON trong file dữ liệu của môn.
+  // Mỗi môn có kho tiến độ riêng (ls), tài liệu đồng bộ riêng (tienDo) và bảng xếp hạng riêng (bxh, xem dongbo.js).
+  const MON = window.MON = Object.assign({ id: "tctt", ten: "Tài chính – Tiền tệ", ls: "tctt2", tienDo: "tien_do", bxh: "bxh", chiTN: false, ngayThi: "2026-12-19" }, window.MON || {});
+  const DS_MON = [{ id: "tctt", ten: "Tài chính – Tiền tệ", url: "./", mo: "Lý thuyết, trắc nghiệm, thẻ ôn" }, { id: "thue", ten: "Thuế", url: "thue.html", mo: "Trắc nghiệm đề thi các năm" }];
+  const SETS = [{ id: "main", name: MON.id === "tctt" ? "Đề cương PDF" : "Đề thi các năm" }].concat((window.EXTRA && window.EXTRA.sets) || []);
   const CHU = "ABCDEFGH";
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -127,15 +131,16 @@
   let kyLucMoi = null;    // { k: khóa chương|bộ, cu: điểm kỷ lục cũ hoặc false } khi lượt vừa nộp phá kỷ lục       // điểm cần đếm tăng ở màn kết quả
 
   /* ---------------- trạng thái (tự lưu) ---------------- */
-  const LS = "tctt2";
+  const LS = MON.ls;
   const moi = () => ({ tab: "tq", ngay: [], dem: {}, lichSu: [], huy: {}, chap: 0, set: "main", view: "trang", man: "dau", bai: {}, dong: {}, nam: {},
     chon: { kieu: "luyen", xaoCau: false, xaoDap: false, phut: {}, so: "60", uuTien: true }, kq: {},
     the: { thuoc: [], tron: false, chua: false, i: 0 } });
   let S = null;
   try { S = JSON.parse(localStorage.getItem(LS)); } catch {}
-  if (!S) { S = moi(); chuyenDuLieuCu(); }
+  if (!S) { S = moi(); if (MON.id === "tctt") chuyenDuLieuCu(); }
   S = Object.assign(moi(), S);
   if (S.chap !== -1 && !D.chapters[S.chap]) S.chap = 0;
+  if (MON.chiTN && (S.tab === "ly" || S.tab === "on")) S.tab = "tq"; // môn chỉ có trắc nghiệm
   if (!SETS.some((x) => x.id === S.set)) S.set = "main";
   // Bộ câu hỏi đã bỏ câu lặp trong cùng bộ: chuyển tiến độ cũ (lưu theo vị trí câu) sang vị trí mới.
   // Mỗi câu giữ "idx" gốc nên tính được vị trí cũ -> mới. Bài "Ôn thi tổng hợp" dở dang không chuyển được thì bỏ.
@@ -396,22 +401,24 @@
         <span class="tq-thanh"><i style="--p:${x.pt === null ? 0 : x.pt / 100}"></i><i class="lam" style="--p:${x.tong ? x.lam / x.tong : 0}"></i></span>
         <span class="tq-so">${x.pt === null ? "–" : x.pt + "%"}<small>${x.lam}/${x.tong} câu</small>${(() => { const k = kyLucChuong(x.c); return k ? `<small class="ky-luc-n">Kỷ lục ${soVN(k.d)}</small>` : ""; })()}</span></button>`).join("");
     return `<div class="tq">
-      <section class="bia tq-bia"><div><span class="ten-bo">Góc Ôn Thi · Môn đang học</span><h1>Tài chính – Tiền tệ</h1>
+      <section class="bia tq-bia"><div><span class="ten-bo">Góc Ôn Thi · Môn đang học${DS_MON.filter((x) => x.id !== MON.id).map((x) => ` · <a class="doi-mon" href="${x.url}">Chuyển sang ${esc(x.ten)} →</a>`).join("")}</span><h1>${esc(MON.ten)}</h1>
         <p>${chuoi ? `${IC.lua} Bạn đã học <b>${chuoi} ngày liên tục</b>. Giữ chuỗi nhé!` : "Hôm nay chưa học. Làm vài câu để bắt đầu chuỗi ngày học."}</p>${veDemNguoc()}</div>
         <div class="tq-goi"><span>Nên ôn tiếp</span><b>Chương ${esc(yeu.c.id)}</b><small>${yeu.pt === null ? "chưa làm câu nào" : "đúng " + yeu.pt + "%"}</small>
         <button class="nut dam" data-on-ngay="${yeu.i}">Ôn ngay</button></div></section>
       <div class="tim-o giay"><label for="tim" class="an">Tìm kiếm</label>${IC.tim}
-        <input id="tim" type="search" placeholder="Tìm trong câu hỏi, thẻ, trọng tâm, sơ đồ… (vd: tái chiết khấu)" autocomplete="off" value="${esc(tuTim)}"></div>
+        <input id="tim" type="search" placeholder="${MON.id === "tctt" ? "Tìm trong câu hỏi, thẻ, trọng tâm, sơ đồ… (vd: tái chiết khấu)" : "Tìm trong câu hỏi và lời giải… (vd: khấu trừ)"}" autocomplete="off" value="${esc(tuTim)}"></div>
       <div id="kq-tim">${tuTim.trim().length >= 2 ? veTim(tuTim) : ""}</div>
       <div class="tq-luoi">
         ${o(lam, "câu đã làm", `${tong} câu chấm điểm`)}${o(lam ? Math.round((dung / lam) * 100) + "%" : "–", "tỉ lệ đúng", `${dung} câu đúng`)}
-        ${o(chuoi, "ngày liên tục", `${(S.ngay || []).length} ngày đã học`)}${o(`${S.the.thuoc.length}/${D.cards.length}`, "thẻ đã thuộc", "tab Ôn thi")}
-        ${o(`${namTong}/${meoTong}`, "ý trọng tâm đã nắm", "Lý thuyết › Trọng tâm")}</div>
+        ${o(chuoi, "ngày liên tục", `${(S.ngay || []).length} ngày đã học`)}${D.cards.length ? o(`${S.the.thuoc.length}/${D.cards.length}`, "thẻ đã thuộc", "tab Ôn thi") : ""}
+        ${meoTong ? o(`${namTong}/${meoTong}`, "ý trọng tâm đã nắm", "Lý thuyết › Trọng tâm") : ""}</div>
       ${veBxh()}${veHaySai()}${veNhiet()}<div class="tq-hai">${veDiem()}${veHuy()}</div>
-      <section class="giay tq-khoi"><h2>Kết quả theo chương</h2><p class="nho">Thanh đậm: tỉ lệ đúng. Thanh nhạt: phần đã làm. Tính cả hai bộ đề. Bấm một chương để luyện.</p>
+      <section class="giay tq-khoi"><h2>Kết quả theo chương</h2><p class="nho">Thanh đậm: tỉ lệ đúng. Thanh nhạt: phần đã làm. ${MON.id === "tctt" ? "Tính cả các bộ đề. " : ""}Bấm một chương để luyện.</p>
         <div class="tq-ds">${cot}</div></section>
       <section class="giay tq-khoi"><h2>Các môn</h2><div class="tq-mon">
-        <button class="tq-mon-o dang" data-tab="ly"><b>Tài chính – Tiền tệ</b><span>${D.chapters.length} chương · ${tong} câu · ${D.cards.length} thẻ</span></button>
+        ${DS_MON.map((x) => x.id === MON.id
+          ? `<button class="tq-mon-o dang" data-tab="${MON.chiTN ? "tn" : "ly"}"><b>${esc(x.ten)}</b><span>Đang học · ${D.chapters.length} chương · ${tong} câu${D.cards.length ? " · " + D.cards.length + " thẻ" : ""}</span></button>`
+          : `<a class="tq-mon-o" href="${x.url}"><b>${esc(x.ten)}</b><span>${esc(x.mo)} · tiến độ riêng</span></a>`).join("")}
         <div class="tq-mon-o them"><b>+ Môn mới</b><span>Gửi file đề cương / trắc nghiệm của môn khác để thêm vào đây.</span></div></div></section></div>`;
   }
   function veBxh() { // khung bảng xếp hạng; dongbo.js đổ dữ liệu vào .bxh-ds sau mỗi lần vẽ
@@ -431,7 +438,9 @@
       <button class="nut dam" data-on-hs>Làm lại ${ds.length} câu này</button></div><ol class="hs-ds">${dong}</ol></section>`;
   }
   function veDemNguoc() { // đếm ngược tới ngày thi (S.ngayThi, mặc định 19/12/2026)
-    const nt = S.ngayThi || "2026-12-19", [y, m, d] = nt.split("-").map(Number);
+    const nt = S.ngayThi || MON.ngayThi;
+    if (!nt) return `<div class="dem-nguoc"><span>Chưa đặt ngày thi môn ${esc(MON.ten)}<small>Đặt ngày để web nhắc số câu cần làm mỗi ngày.</small></span><label class="dn-doi">Đặt ngày thi<input type="date" id="ngay-thi"></label></div>`;
+    const [y, m, d] = nt.split("-").map(Number);
     const hom = new Date(); hom.setHours(0, 0, 0, 0);
     const con = Math.round((new Date(y, m - 1, d) - hom) / 86400000);
     if (con < 0) return "";

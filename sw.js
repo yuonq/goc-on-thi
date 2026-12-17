@@ -18,8 +18,10 @@ self.addEventListener("fetch", (e) => {
 });
 async function trang(r) {
   const kho = await caches.open(KHO);
-  try { const res = await fetch(r, { cache: "no-cache" }); if (res.ok) kho.put("./", res.clone()); return res; }
-  catch { return (await kho.match("./")) || (await kho.match(r)) || Response.error(); }
+  // mỗi trang (index.html, thue.html) lưu riêng theo đường dẫn, bỏ phần ?…
+  const u = new URL(r.url), khoa = u.origin + (u.pathname.endsWith("/") ? u.pathname + "index.html" : u.pathname);
+  try { const res = await fetch(r, { cache: "no-cache" }); if (res.ok) kho.put(khoa, res.clone()); return res; }
+  catch { return (await kho.match(khoa)) || (await kho.match(r)) || Response.error(); }
 }
 async function coDinh(r, u) {
   const kho = await caches.open(KHO), co = await kho.match(r);

@@ -390,3 +390,5 @@ svg.ic{overflow:visible;filter:drop-shadow(0 2px 3px rgba(30,27,75,.18))}
 @keyframes lap-lanh{0%,100%{transform:scale(.2);opacity:0}50%{transform:scale(1);opacity:1}}
 @media(max-width:620px){.bxh-buc{min-height:190px;gap:6px;margin-top:30px}.buc .bxh-av{width:44px;height:44px}.buc1 .bxh-av{width:54px;height:54px}.buc1 .buc-khoi{height:80px}.buc2 .buc-khoi{height:58px}.buc3 .buc-khoi{height:42px}}
 @media(prefers-reduced-motion:reduce){.bxh-buc *{animation:none!important}}
+a.tq-mon-o{text-decoration:none;color:inherit;cursor:pointer}a.tq-mon-o:hover{border-color:color-mix(in srgb,var(--xanh-1) 45%,transparent)}
+.ten-bo .doi-mon{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;opacity:.9}.ten-bo .doi-mon:hover{opacity:1}

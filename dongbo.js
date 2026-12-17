@@ -19,6 +19,8 @@
   }
   if (!/^https?:$/.test(location.protocol)) { nut.hidden = true; return; }
 
+  // mỗi môn một tài liệu tiến độ và một bảng xếp hạng riêng (window.MON do app.js điền: tctt -> tien_do, bxh; thue -> tien_do_thue, bxh_thue)
+  const MON = window.MON || { id: "tctt", tienDo: "tien_do", bxh: "bxh" };
   const DEV = (() => { let d = localStorage.getItem("tctt_dev"); if (!d) { d = Math.random().toString(36).slice(2, 10); localStorage.setItem("tctt_dev", d); } return d; })();
   const UI = ["tab", "man", "view", "chap", "set"]; // trạng thái màn hình: giữ riêng từng máy
   const loi = (m) => { const t = document.createElement("div"); t.className = "huy-bao tk-toast"; t.setAttribute("role", "status"); t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 3500); };
@@ -58,7 +60,7 @@
     S.capNhat = Date.now();
     const { F, db } = await nap();
     try {
-      await F.setDoc(F.doc(db, "tien_do", nguoi.uid), { s: JSON.stringify(S), t: S.capNhat, dev: DEV });
+      await F.setDoc(F.doc(db, MON.tienDo, nguoi.uid), { s: JSON.stringify(S), t: S.capNhat, dev: DEV });
       daGui = ck; lanCuoi = S.capNhat; veNut();
     } catch (e) { loi("Chưa đồng bộ được: " + (e.code || e.message)); }
     guiBxh();
@@ -66,7 +68,14 @@
 
   /* ---- bảng xếp hạng ---- */
   const tenMacDinh = (u) => "Bạn ẩn danh " + u.uid.slice(0, 4).toUpperCase();
-  const tenCuaToi = () => { const b = (window.TCTT.lay().bietDanh || "").trim(); return b || (nguoi ? tenMacDinh(nguoi) : ""); };
+  // môn khác chưa đặt biệt danh thì mượn biệt danh đã đặt ở bảng xếp hạng môn TCTT (bxh/{uid}, ai cũng đọc được)
+  let tenChung = "";
+  async function layTenChung() {
+    if (MON.bxh === "bxh" || !nguoi) return;
+    try { const { F, db } = await nap(), d = await F.getDoc(F.doc(db, "bxh", nguoi.uid)), t = d.exists() ? String(d.data().ten || "") : "";
+      if (t && !t.startsWith("Bạn ẩn danh")) { tenChung = t; veBxh(); guiBxh(); } } catch {}
+  }
+  const tenCuaToi = () => { const b = (window.TCTT.lay().bietDanh || "").trim(); return b || tenChung || (nguoi ? tenMacDinh(nguoi) : ""); };
   let bxhDaGui = "";
   async function guiBxh() {
     if (!nguoi || !xongDau) return;
@@ -75,7 +84,7 @@
     const ck = [ten, k.lam, k.dung, k.tong].join("|"); if (ck === bxhDaGui || !k.tong) return;
     const { F, db } = await nap();
     try {
-      await F.setDoc(F.doc(db, "bxh", nguoi.uid), { ten, lam: k.lam, dung: k.dung, tong: k.tong, pt, t: F.serverTimestamp() });
+      await F.setDoc(F.doc(db, MON.bxh, nguoi.uid), { ten, lam: k.lam, dung: k.dung, tong: k.tong, pt, t: F.serverTimestamp() });
       bxhDaGui = ck; bxhLuc = 0; window.__bxhVe();
     } catch (e) { console.warn("bxh", e); }
   }
@@ -84,7 +93,7 @@
     if (bxhDangTai) return; bxhDangTai = true;
     try {
       const { F, db } = await nap();
-      const q = (f) => F.getDocs(F.query(F.collection(db, "bxh"), F.orderBy(f, "desc"), F.limit(200)));
+      const q = (f) => F.getDocs(F.query(F.collection(db, MON.bxh), F.orderBy(f, "desc"), F.limit(200)));
       const a = await q("lam");
       const m = new Map(); for (const d of a.docs) m.set(d.id, { id: d.id, ...d.data() });
       bxhDs = [...m.values()]; bxhLuc = Date.now();
@@ -196,8 +205,8 @@
       lanDau = false;
       nguoi = u; xongDau = false; daGui = "";
       if (huyNghe) { huyNghe(); huyNghe = null; }
-      bxhDaGui = ""; veBxh();
-      if (u) huyNghe = F.onSnapshot(F.doc(db, "tien_do", u.uid), nhan, (e) => loi("Lỗi đồng bộ: " + (e.code || e.message)));
+      bxhDaGui = ""; tenChung = ""; veBxh(); layTenChung();
+      if (u) huyNghe = F.onSnapshot(F.doc(db, MON.tienDo, u.uid), nhan, (e) => loi("Lỗi đồng bộ: " + (e.code || e.message)));
       veNut();
     });
   }
