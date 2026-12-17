@@ -17,6 +17,10 @@
   --keo-vien:#16a34a; --keo-khoi:#14532d; --keo-ruot:#ffffff; --keo-ruot2:#dcfce7;
   --dai:linear-gradient(90deg,#166534,#15803d);
   color-scheme:light}
+:root[data-giao=oli][data-tone=ngoc]:not([data-theme=dark]):not(#_){--ol-giay:#e0f5f1;--ol-ke-dam:rgba(13,148,136,.3)}
+:root[data-giao=oli][data-tone=nga]:not([data-theme=dark]):not(#_){--ol-giay:#f6f0e2}
+:root[data-giao=oli][data-tone=suong]:not([data-theme=dark]):not(#_){--ol-giay:#eef3f8}
+:root[data-giao=oli][data-tone=tra]:not([data-theme=dark]):not(#_){--ol-giay:#eef5ef}
 :root[data-giao=oli][data-theme=dark]:not(#_){
   --ol-giay:#1d3a2c; --ol-ke:rgba(255,255,255,.07); --ol-ke-dam:rgba(255,255,255,.14); --ol-le:rgba(252,165,165,.3);
   --ol-la:#4ade80; --ol-la-dam:#22c55e; --ol-la-nhat:#1f4d36; --ol-muc:#052e16;

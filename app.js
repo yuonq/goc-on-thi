@@ -755,7 +755,7 @@
   }
 
   /* ---------------- chọn tông nền: Tối / sáng Ngà, Trà, Sương, Trắng ---------------- */
-  const TONG = [["toi", "Tối", "#0f1b30"], ["nga", "Ngà", "#efe9dc"], ["tra", "Trà", "#e3ebe4"], ["suong", "Sương", "#dfe5ee"], ["trang", "Trắng", "#f4f7fc"]];
+  const TONG = [["toi", "Tối", "#0f1b30"], ["nga", "Ngà", "#efe9dc"], ["tra", "Trà", "#e3ebe4"], ["suong", "Sương", "#dfe5ee"], ["ngoc", "Ngọc", "linear-gradient(135deg,#2dd4bf,#0d9488 55%,#115e59)"], ["trang", "Trắng", "#f4f7fc"]];
   function tongHienTai() { const r = document.documentElement; return r.dataset.theme === "dark" ? "toi" : (r.dataset.tone || "trang"); }
   function datTong(t) {
     const r = document.documentElement;
