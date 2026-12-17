@@ -765,7 +765,7 @@
   }
   /* ---------- giao diện: Kính 3D (mặc định) / Pixel ---------- */
   const GIAO = [["kinh", "Kính 3D", "linear-gradient(135deg,#60a5fa,#4f46e5)", "trong, nổi khối"], ["pixel", "Pixel", "repeating-conic-gradient(#ffd23f 0 25%,#ff5fa2 0 50%) 0 0/10px 10px", "8-bit nhí nhảnh"],
-    ["oli", "Vở ô li", "linear-gradient(#16a34a55 1px,transparent 1px) 0 0/6px 6px,linear-gradient(90deg,#16a34a55 1px,#fffdf6 1px) 0 0/6px 6px", "giấy kẻ ô xanh lá"]];
+    ["oli", "Bảng kẻ", "linear-gradient(#16a34a66 1px,transparent 1px) 0 0/6px 6px,linear-gradient(90deg,#16a34a66 1px,#fffdf6 1px) 0 0/6px 6px", "kẻ ô vuông xanh lá"]];
   const giaoHienTai = () => document.documentElement.dataset.giao || "kinh";
   function datGiao(g) {
     const r = document.documentElement;
