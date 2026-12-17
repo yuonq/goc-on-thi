@@ -354,12 +354,13 @@
     while (s.has(k(d))) { n++; d.setDate(d.getDate() - 1); }
     return n;
   }
-  function thongKeChuong(c) {
+  function thongKeChuong(c) { // mỗi câu tính theo lần làm gần nhất: kết quả đã lưu (S.kq) + lượt đang làm, nên làm lại không bị về 0
     let lam = 0, dung = 0, tong = 0;
     for (const st of SETS) {
-      const qs = quizOf(c, st.id); tong += qs.filter(chamDuoc).length;
-      const b = S.bai[c.id + "|" + st.id]; if (!b) continue;
-      for (const [qi, v] of Object.entries(b.tl)) { const q = qs[qi]; if (!q || !chamDuoc(q) || !v) continue; lam++; if (dungKhong(q, v)) dung++; }
+      const k = c.id + "|" + st.id, qs = quizOf(c, st.id); tong += qs.filter(chamDuoc).length;
+      const m = Object.assign({}, (S.kq || {})[k]), b = S.bai[k];
+      if (b) for (const [qi, v] of Object.entries(b.tl)) { const q = qs[qi]; if (q && chamDuoc(q) && v && v !== "R") m[qi] = dungKhong(q, v) ? 1 : 0; }
+      for (const [qi, v] of Object.entries(m)) { if (!qs[qi] || !chamDuoc(qs[qi])) continue; lam++; if (v === 1) dung++; }
     }
     return { lam, dung, tong, pt: lam ? Math.round((dung / lam) * 100) : null };
   }
@@ -720,6 +721,7 @@
     const t = {};
     if (S.chon.xaoDap) ds.forEach((i) => { const q = qs[i]; if (q.opts.length > 1 && !q.tf) t[i] = tron(q.opts.map((_, k) => k)); });
     const phut = S.chon.phut[K()] || ds.length;
+    const cu = bai(); if (cu && !cu.xong && Object.keys(cu.tl).length) luuKq(trangThaiCau()); // lượt cũ chưa nộp: giữ kết quả các câu đã làm
     S.bai[K()] = { kieu, ds, tron: t, tl: {}, co: {}, i: 0, xong: false, conLai: kieu === "thi" ? phut * 60 : null, het: kieu === "thi" ? Date.now() + phut * 60000 : null };
     S.man = "lam"; tam = new Set(); anhMo = null; tienCu = 0; AM("mo"); ve(); scrollTo(0, 0);
   }
