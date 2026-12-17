@@ -14,13 +14,21 @@
   --bong:0 1px 2px rgba(10,40,20,.06),0 22px 44px -24px rgba(20,70,50,.28); --bong-nho:0 1px 1px rgba(10,40,20,.05),0 8px 18px -10px rgba(20,70,50,.26);
   --qua1:rgba(37,99,235,.12); --qua2:rgba(16,185,129,.14); --qua3:rgba(124,58,237,.09);
   --ly:rgba(90,120,100,.12); --o-ly:rgba(90,120,100,.18)}
-/* Ngọc: xanh ngọc (teal), cùng màu khung bìa "File của Tùng" ở giao diện Bảng kẻ; nền nhạt, quầng sáng ngọc */
+/* Ngọc: nền xanh ngọc đậm kẻ ô trắng mờ, y như khung bìa "File của Tùng" ở giao diện Bảng kẻ.
+   Áp cho cả 3 giao diện (đè nền riêng của Kính 3D / Pixel / Bảng kẻ); khung nội dung để gần trắng đặc cho dễ đọc. */
 :root[data-tone=ngoc]:not([data-theme=dark]){
-  --nen:#d6f1ec; --kinh:rgba(238,251,248,.62); --kinh-dam:rgba(245,253,251,.82); --kinh-vien:rgba(249,255,253,.72); --kinh-ke:rgba(13,148,136,.2);
-  --sang:inset 0 1px 0 rgba(249,255,253,.8),inset 0 -1px 0 rgba(4,47,46,.04);
-  --bong:0 1px 2px rgba(4,47,46,.06),0 22px 44px -24px rgba(15,118,110,.34); --bong-nho:0 1px 1px rgba(4,47,46,.05),0 8px 18px -10px rgba(15,118,110,.3);
-  --qua1:rgba(45,212,191,.24); --qua2:rgba(13,148,136,.16); --qua3:rgba(17,94,89,.14);
-  --ly:rgba(13,148,136,.1); --o-ly:rgba(13,148,136,.16); --chinh-nhat:#ccfbf1}
+  --nen:#0d9488; --kinh:rgba(255,255,255,.9); --kinh-dam:rgba(255,255,255,.96); --kinh-vien:rgba(255,255,255,.75); --kinh-ke:rgba(13,148,136,.22);
+  --sang:inset 0 1px 0 rgba(255,255,255,.9); --chinh-nhat:#ccfbf1;
+  --bong:0 1px 2px rgba(4,47,46,.12),0 22px 44px -22px rgba(4,47,46,.6); --bong-nho:0 1px 1px rgba(4,47,46,.1),0 8px 18px -10px rgba(4,47,46,.55);
+  --ly:rgba(13,148,136,.1); --o-ly:rgba(13,148,136,.16);
+  --px-nen:#0d9488; --px-mat2:#e6faf6; --ol-giay:#0d9488}
+:root[data-tone=ngoc]:not([data-theme=dark]) body{
+  background:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px) 0 0/24px 24px,
+    linear-gradient(160deg,#2dd4bf 0%,#14b8a6 22%,#0d9488 55%,#115e59 100%) 0 0/100% 100%!important;background-attachment:fixed!important;background-color:#0d9488!important}
+:root[data-tone=ngoc]:not([data-theme=dark]):not([data-giao=pixel]) body::before,:root[data-tone=ngoc]:not([data-theme=dark]):not([data-giao=pixel]) body::after{display:none!important}
+:root[data-tone=ngoc][data-giao=pixel]:not([data-theme=dark]) body::before{opacity:.25}
+/* chữ đặt thẳng trên nền ngọc: trắng */
+:root[data-tone=ngoc]:not([data-theme=dark]) :is(.chon-loi,.chon-goc>p,.chuong-goi,.tim-goi){color:#f0fdfa}
 /* Sương: xanh xám dịu, giữ tông cũ nhưng bớt trắng */
 :root[data-tone=suong]:not([data-theme=dark]){
   --nen:#dfe5ee; --kinh:rgba(238,243,249,.6); --kinh-dam:rgba(243,246,251,.8); --kinh-vien:rgba(248,250,253,.65); --kinh-ke:rgba(100,116,139,.22);
@@ -45,7 +53,7 @@
   :root:not([data-giao=pixel]):not([data-theme=dark]){--kinh:rgba(255,255,255,.93)!important;--kinh-dam:#fff!important}
   :root:not([data-giao=pixel])[data-tone=nga]:not([data-theme=dark]){--kinh:rgba(250,246,236,.95)!important;--kinh-dam:#fbf8f0!important}
   :root:not([data-giao=pixel])[data-tone=tra]:not([data-theme=dark]){--kinh:rgba(242,247,242,.95)!important;--kinh-dam:#f6faf6!important}
-  :root:not([data-giao=pixel])[data-tone=ngoc]:not([data-theme=dark]){--kinh:rgba(238,251,248,.95)!important;--kinh-dam:#f3fcfa!important}
+  :root:not([data-giao=pixel])[data-tone=ngoc]:not([data-theme=dark]){--kinh:rgba(255,255,255,.95)!important;--kinh-dam:#fff!important}
   :root:not([data-giao=pixel])[data-tone=suong]:not([data-theme=dark]){--kinh:rgba(238,243,249,.95)!important;--kinh-dam:#f3f6fb!important}
   :root:not([data-giao=pixel])[data-theme=dark]{--kinh:rgba(17,30,52,.95)!important;--kinh-dam:#13233a!important}
 }

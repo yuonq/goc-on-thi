@@ -22,7 +22,6 @@
 :root[data-giao=pixel][data-tone=nga]:not([data-theme=dark]){--px-nen:#fffaf0;--px-mat2:#fff4dd}
 :root[data-giao=pixel][data-tone=tra]:not([data-theme=dark]){--px-nen:#f3fcf6;--px-mat2:#e6f8ed}
 :root[data-giao=pixel][data-tone=suong]:not([data-theme=dark]){--px-nen:#f2f8ff;--px-mat2:#e6f0ff}
-:root[data-giao=pixel][data-tone=ngoc]:not([data-theme=dark]){--px-nen:#e0f7f3;--px-mat2:#ccf1ea}
 :root[data-giao=pixel][data-theme=dark]{
   --px-muc:#05070f; --px-nen:#141a33; --px-mat:#1f2747; --px-mat2:#19203c; --px-xanh:#7aa2ff; --px-xanh-nhat:#26315c; --px-khung:#c9a227;
   --chu:#eef1ff; --phu:#aab3d6; --kinh-ke:rgba(255,255,255,.16);
