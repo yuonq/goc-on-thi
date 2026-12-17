@@ -314,3 +314,19 @@
 :root[data-giao=pixel] .chon-o[data-mon]::before{display:none}
 :root[data-giao=pixel] .chon-logo{filter:none;image-rendering:auto}
 :root[data-giao=pixel] .chon-o[data-mon] .chon-di{border-radius:0;border:2px solid var(--px-muc);font-family:var(--f-tieu);font-weight:400}
+
+/* ===== Hiệu năng (17/12): giao diện Pixel bị lag trên cả máy tính lẫn điện thoại =====
+   1) Ảnh nền mây, dải cỏ, con trỏ: dùng PNG đã vẽ sẵn (img/px-*.png) thay cho SVG data-URI nhiều trăm ô vuông,
+      trình duyệt không phải vẽ lại SVG mỗi lần cuộn / rê chuột.
+   2) Mây đứng yên, lớp nền chỉ rộng bằng màn hình (trước: lớp rộng thêm 960px trôi liên tục).
+   3) Bỏ chuyển động liên tục nặng: "thở" của 2 nhân vật (co giãn ảnh lớn 60 khung/giây), quầng đèn hoà trộn
+      (mix-blend-mode buộc trộn cả vùng nền phía sau mỗi khung), chữ logo nhún liên tục (chỉ nhún khi rê chuột). */
+:root[data-giao=pixel]:not(#_){
+  --px-u-nen:url(img/px-nen.png); --px-u-dat:url(img/px-dat.png);
+  --px-tro:url(img/px-tro.png) 1 1,auto; --px-tay:url(img/px-tay.png) 9 1,pointer}
+:root[data-giao=pixel] body::before{inset:0!important;animation:none!important;will-change:auto!important}
+:root[data-giao=pixel] :is(.px-goc-nu,.px-goc-nam) .px-anh{animation:none!important}
+:root[data-giao=pixel] .px-den{mix-blend-mode:normal!important;animation:none!important;opacity:.55}
+:root[data-giao=pixel] .chu-px i{animation:none!important;will-change:auto!important}
+:root[data-giao=pixel] .hieu:hover .chu-px i{animation:px-nhun .5s steps(2) infinite!important;animation-delay:calc(var(--n) * .08s)!important}
+:root[data-giao=pixel] .px-logo-ic{animation:none!important}
