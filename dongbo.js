@@ -117,9 +117,11 @@
     }
     ds.sort((a, b) => b.lam - a.lam || (a.t?.seconds ?? 0) - (b.t?.seconds ?? 0)); // chỉ xếp theo số câu đã làm; bằng nhau thì ai đạt trước đứng trên
     const viTri = nguoi ? ds.findIndex((x) => x.id === nguoi.uid) : -1;
+    // tổng số câu lấy theo bản web đang xem, không theo số mỗi người gửi lên (máy chạy bản cũ gửi tổng cũ, vd 1263)
+    const TONG = window.TCTT.tongKet().tong;
     const dong = (x, i) => `<li class="${x.id === nguoi?.uid ? "toi" : ""}${i < 3 ? " top top" + (i + 1) : ""}"><span class="bxh-hang">${i + 1}</span>
       <span class="bxh-ten"><img class="bxh-av${AV_RIENG[x.id] ? " rieng" : ""}" src="${avatar(x.id)}" alt="" loading="lazy">${esc(x.ten)}${x.id === nguoi?.uid ? " <small>(bạn)</small>" : ""}</span>
-      <span class="bxh-so"><b>${x.lam}</b>/${x.tong} câu<i style="--p:${x.tong ? Math.min(1, x.lam / x.tong) : 0}"></i></span></li>`;
+      <span class="bxh-so"><b>${Math.min(x.lam, TONG)}</b>/${TONG} câu<i style="--p:${TONG ? Math.min(1, x.lam / TONG) : 0}"></i></span></li>`;
     if (bxhDs === null) ol.innerHTML = `<li class="bxh-trong">Đang tải bảng xếp hạng…</li>`;
     else if (!ds.length) ol.innerHTML = `<li class="bxh-trong">Chưa có ai trên bảng. Đăng nhập và làm vài câu để mở màn!</li>`;
     else ol.innerHTML = ds.slice(0, 20).map(dong).join("") + (viTri >= 20 ? `<li class="bxh-cach">…</li>` + dong(ds[viTri], viTri) : "");
