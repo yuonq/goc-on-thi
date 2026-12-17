@@ -120,11 +120,20 @@
 /* nút vuông ở đầu trang: nền trắng, viền ngọc */
 :root[data-giao=oli] .dau .vuong{background:#f0fdfa!important;border:1.5px solid rgba(255,255,255,.7)!important;box-shadow:0 3px 0 #0b4f4a!important}
 
-/* hai nút tổng hợp: cùng họ ngọc (đậm / nhạt) thay cho cam và hồng–tím */
-:root[data-giao=oli] .chip-th{background:linear-gradient(135deg,#0f766e,#115e59)!important;box-shadow:0 3px 0 #0b4f4a!important}
-:root[data-giao=oli] .chip-th[aria-pressed=true]{outline-color:#5eead4}
-:root[data-giao=oli] .chip-tl{background:linear-gradient(135deg,#2dd4bf,#0d9488)!important;box-shadow:0 3px 0 #0b4f4a!important}
-:root[data-giao=oli] .chip-tl[aria-pressed=true]{outline-color:#99f6e4}
+/* ba nút tổng hợp: màu ấm tương phản với ngọc (để không chìm vào nền / thanh đầu trang ngọc)
+   Ôn thi tổng hợp = vàng hổ phách, Tổng hợp đề leak = san hô, Câu hay sai = đỏ; đang chọn: viền trắng dày */
+:root[data-giao=oli] .chip-th{background:linear-gradient(135deg,#fcd34d,#f59e0b)!important;color:#422006!important;box-shadow:0 3px 0 #92400e!important}
+:root[data-giao=oli] .chip-tl{background:linear-gradient(135deg,#fb7185,#e11d48)!important;color:#fff!important;box-shadow:0 3px 0 #9f1239!important}
+:root[data-giao=oli] .chip-hs{box-shadow:0 3px 0 #7f1d1d!important}
+:root[data-giao=oli] :is(.chip-th,.chip-tl,.chip-hs)[aria-pressed=true]{outline:3px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(19,78,74,.35),0 3px 0 rgba(0,0,0,.25)!important}
+
+/* tông nền Ngọc + Lagoon: nền đã là ngọc nên khung bìa, nút đang chọn đổi sang ngọc rất sẫm có viền trắng để tách khỏi nền */
+:root[data-giao=oli][data-tone=ngoc]:not([data-theme=dark]) .bia:not(#_){background:linear-gradient(160deg,#115e59 0%,#134e4a 50%,#042f2e 100%)!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.45),0 22px 40px -22px rgba(0,0,0,.7)!important}
+:root[data-giao=oli][data-tone=ngoc]:not([data-theme=dark]) .bia[data-set=tung]:not(#_){background:linear-gradient(160deg,#166534,#14532d 55%,#052e16)!important}
+:root[data-giao=oli][data-tone=ngoc]:not([data-theme=dark]) :is(.loc .nut[aria-pressed=true],.chuong .nut[aria-pressed=true]):not(#_){
+  background:#134e4a!important;color:#fff!important;box-shadow:0 0 0 2px #fff,0 3px 0 #042f2e!important}
+:root[data-giao=oli][data-tone=ngoc]:not([data-theme=dark]) .dau:not(#_){background:linear-gradient(90deg,#134e4a,#115e59)!important}
 /* số liệu ở Tổng quan: một tông ngọc (thay 5 màu khác nhau) */
 :root[data-giao=oli] .tq-o b{--keo-vien:#0d9488!important}
 /* nút chính và nút thường: cùng bóng cứng ngọc sẫm như dải đầu trang */
