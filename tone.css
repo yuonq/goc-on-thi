@@ -30,3 +30,14 @@
 .menu-tong i{width:22px;height:22px;border-radius:7px;border:2px solid rgba(30,27,75,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
 .menu-tong small{margin-left:auto;font-weight:500;font-size:.72rem;opacity:.7}
 .menu-tong>b:not(:first-child){margin-top:8px;padding-top:10px;border-top:1px solid var(--kinh-ke)}
+
+/* ===== Bản nhẹ cho điện thoại / màn cảm ứng: nền đứng yên, bỏ kính mờ (tốn GPU), nền thẻ đặc hơn bù lại ===== */
+@media (max-width:720px),(pointer:coarse){
+  :root:not([data-giao=pixel]) body::before{animation:none!important}
+  :root:not([data-giao=pixel]) *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  :root:not([data-giao=pixel]):not([data-theme=dark]){--kinh:rgba(255,255,255,.93)!important;--kinh-dam:#fff!important}
+  :root:not([data-giao=pixel])[data-tone=nga]:not([data-theme=dark]){--kinh:rgba(250,246,236,.95)!important;--kinh-dam:#fbf8f0!important}
+  :root:not([data-giao=pixel])[data-tone=tra]:not([data-theme=dark]){--kinh:rgba(242,247,242,.95)!important;--kinh-dam:#f6faf6!important}
+  :root:not([data-giao=pixel])[data-tone=suong]:not([data-theme=dark]){--kinh:rgba(238,243,249,.95)!important;--kinh-dam:#f3f6fb!important}
+  :root:not([data-giao=pixel])[data-theme=dark]{--kinh:rgba(17,30,52,.95)!important;--kinh-dam:#13233a!important}
+}

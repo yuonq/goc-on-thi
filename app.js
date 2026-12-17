@@ -84,8 +84,11 @@
   // pháo giấy vẽ trên MỘT canvas cố định dùng chung: không thêm/bớt phần tử DOM mỗi lần bắn,
   // tránh trình duyệt dựng lại lớp kính mờ (backdrop-filter) gây nháy đen/giật màn hình
   let phaoCv = null, phaoDs = [], phaoChay = false;
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  const MAY_YEU = matchMedia("(max-width:720px),(pointer:coarse)").matches; // điện thoại: bớt hiệu ứng
   function phaoGiay(x, y, so = 14, rong = 1) { // pháo giấy nhỏ tại (x, y)
     if (itDong()) return;
+    if (MAY_YEU) so = Math.ceil(so / 2);
     if (!phaoCv) { phaoCv = document.createElement("canvas"); phaoCv.className = "phao-cv"; phaoCv.setAttribute("aria-hidden", "true"); document.body.appendChild(phaoCv); }
     const mau = document.documentElement.dataset.giao === "pixel" ? ["#ffd23f", "#39d98a", "#3ec1ff", "#ff5fa2", "#a66cff", "#ff9f43"]
       : ["#f59e0b", "#22c55e", "#3b82f6", "#ec4899", "#a855f7", "#14b8a6"], t0 = performance.now();
@@ -935,6 +938,8 @@
     AM(dungKhong(q, b.tl[qi]) ? "dung" : "sai"); vuaChon = +qi; veLai();
   }
   function veLai() { const y = scrollY; ve(); scrollTo(0, y); }
+  // giaithich.js tải async (không chặn lần vẽ đầu): tải xong mà đang ở màn làm bài/kết quả thì vẽ lại để hiện giải thích
+  if (!window.GIAI) addEventListener("load", () => { if (window.GIAI && (S.man === "lam" || S.man === "kq")) veLai(); });
   function toiCau(k) {
     const b = bai(); if (!b) return;
     const n = Math.max(0, Math.min(b.ds.length - 1, k));
