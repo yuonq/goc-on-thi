@@ -123,7 +123,7 @@
 /* ba nút tổng hợp (Ôn thi tổng hợp, Tổng hợp đề leak, Câu hay sai): một họ vàng
    chưa chọn = vàng kem nhạt, chữ nâu; đang chọn = vàng đậm, viền trắng dày */
 :root[data-giao=oli] :is(.chip-th,.chip-tl,.chip-hs):not(#_){background:#fef3c7!important;color:#78350f!important;border:1.5px solid #fcd34d!important;box-shadow:0 3px 0 #d97706!important}
-:root[data-giao=oli] :is(.chip-th,.chip-tl,.chip-hs)[aria-pressed=true]:not(#_){background:linear-gradient(135deg,#fde047,#f59e0b)!important;color:#422006!important;border-color:transparent!important;
+:root[data-giao=oli] :is(.chip-th,.chip-tl,.chip-hs)[aria-pressed=true]:not(#_){background:linear-gradient(135deg,#fde047,#f59e0b)!important;color:#fff!important;-webkit-text-stroke:.2em #92400e;paint-order:stroke fill;border-color:transparent!important;
   outline:3px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(19,78,74,.3),0 3px 0 #92400e!important}
 
 /* tông nền Ngọc + Lagoon: nền đã là ngọc nên khung bìa, nút đang chọn đổi sang ngọc rất sẫm có viền trắng để tách khỏi nền */
@@ -141,20 +141,29 @@
 /* trang chủ: màu riêng từng môn (thanh tiến độ, nút "Vào học") về tông ngọc */
 :root[data-giao=oli] .chon-o[data-mon]{--m:#0d9488!important}
 /* nút tổng hợp đang chọn giữ vàng cả khi tông nền là Ngọc (thắng luật "nút đang chọn = ngọc sẫm" ở trên) */
-:root[data-giao=oli][data-tone=ngoc] :is(.chip-th,.chip-tl,.chip-hs)[aria-pressed=true]:not(#_):not(#__){background:linear-gradient(135deg,#fde047,#f59e0b)!important;color:#422006!important;
+:root[data-giao=oli][data-tone=ngoc] :is(.chip-th,.chip-tl,.chip-hs)[aria-pressed=true]:not(#_):not(#__){background:linear-gradient(135deg,#fde047,#f59e0b)!important;color:#fff!important;-webkit-text-stroke:.2em #92400e;paint-order:stroke fill;
   box-shadow:0 0 0 6px rgba(19,78,74,.3),0 3px 0 #92400e!important}
 
 /* khung bìa (thẻ lớn cạnh "Bạn muốn làm thế nào?") và khung bìa ở Tổng quan: tông vàng cho mọi bộ đề, mọi tông nền
-   chữ đổi sang nâu đậm cho đọc rõ trên nền vàng; lưới kẻ ô đổi thành nâu nhạt */
-:root[data-giao=oli] .bia:not(#_):not(#__){background:linear-gradient(160deg,#fef9c3 0%,#fde68a 45%,#fbbf24 100%)!important;color:#422006!important;
+   chữ trên nền vàng không dùng nâu đen (bị chìm): tiêu đề và số lớn trắng viền nâu, chữ nhỏ ngọc đậm (nền tối: trắng viền nâu); lưới kẻ ô đổi thành nâu nhạt */
+:root[data-giao=oli] .bia:not(#_):not(#__){background:linear-gradient(160deg,#fef9c3 0%,#fde68a 45%,#fbbf24 100%)!important;color:#115e59!important;
   box-shadow:0 0 0 2px #f59e0b,0 4px 0 #b45309,0 22px 40px -22px rgba(120,53,15,.55)!important}
 :root[data-giao=oli][data-theme=dark] .bia:not(#_):not(#__){background:linear-gradient(160deg,#fcd34d,#f59e0b 55%,#b45309)!important}
 :root[data-giao=oli] .bia::before{background:linear-gradient(rgba(146,64,14,.13) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(146,64,14,.13) 1px,transparent 1px) 0 0/24px 24px!important}
-:root[data-giao=oli] .bia :is(h1,h2,h3,p,small,span,b,div,label):not(.nut):not(.nut *):not(#_){color:#422006!important}
+:root[data-giao=oli] .bia :not(.nut,.nut *,.doi-mon,.doi-mon *,input,select,option,svg,svg *,.tt-tien,.tt-tien *,.ky-luc.moi,.ky-luc.moi *):not(#_){color:#115e59!important;opacity:1!important}
+:root[data-giao=oli] .bia :is(p,small,label,dt,.ten-bo,.so,.tq-goi span):not(#_){font-weight:600}
+:root[data-giao=oli][data-theme=dark] .bia :not(.nut,.nut *,.doi-mon,.doi-mon *,input,select,option,svg,svg *,.tt-tien,.tt-tien *,.ky-luc.moi,.ky-luc.moi *):not(#_){color:#fff!important;-webkit-text-stroke:.2em #92400e;paint-order:stroke fill}
+/* viền chữ kế thừa xuống con: gỡ ở nút, ô nhập, vòng %, nhãn kỷ lục mới */
+:root[data-giao=oli] .bia :is(.nut,.doi-mon,.doi-mon *,input,select,.tt-tien *,.ky-luc.moi):not(#_):not(#__){-webkit-text-stroke:0;text-shadow:none!important}
+/* số lớn và tên chương: cùng kiểu chữ kẹo với tiêu đề */
+:root[data-giao=oli] .bia :is(.dn-so,.tq-goi b):not(#_):not(#__){color:#fff!important;-webkit-text-stroke:.14em #b45309;text-shadow:.03em .05em 0 #78350f,.06em .1em 0 #78350f!important}
+/* nút "Đổi môn học" nền trắng: chữ ngọc; vòng % ở Trọng tâm nền ngọc sẫm: chữ trắng trơn */
+:root[data-giao=oli] .bia .doi-mon *:not(#_){color:#0f766e!important}
+:root[data-giao=oli] .bia .tt-tien *:not(#_){color:#fff!important}
 :root[data-giao=oli] .bia :is(h1,h2,.keo-c,.keo-c *):not(#_):not(#__){color:#fff!important;-webkit-text-stroke:.1em #b45309;paint-order:stroke fill;text-shadow:.03em .05em 0 #78350f,.06em .1em 0 #78350f!important}
 :root[data-giao=oli] .bia .nut:not(.dam):not(#_){background:#fff!important;color:#92400e!important;box-shadow:0 3px 0 #b45309!important}
 :root[data-giao=oli] .bia .nut.dam:not(#_){background:linear-gradient(135deg,#14b8a6,#0f766e)!important;color:#fff!important}
-:root[data-giao=oli] .bia :is(input,select):not(#_){background:rgba(255,255,255,.7)!important;color:#422006!important;border-color:#d97706!important}
+:root[data-giao=oli] .bia :is(input,select):not(#_){background:#fff!important;color:#92400e!important;border-color:#d97706!important;color-scheme:light}
 
 /* ===== Trang chủ (chọn môn) ở Lagoon: cân lại màu ===== */
 /* tiêu đề trên khung vàng: chữ trắng viền nâu như tiêu đề khung bìa (không để chữ nâu đặc) */
