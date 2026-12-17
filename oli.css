@@ -128,3 +128,5 @@
 /* nút chính và nút thường: cùng bóng cứng ngọc sẫm như dải đầu trang */
 :root[data-giao=oli] :is(.nut.dam,.loc .nut[aria-pressed=true],.chuong .nut[aria-pressed=true]){box-shadow:0 3px 0 #0b4f4a!important}
 :root[data-giao=oli] .nut:not(.dam):not([aria-pressed=true]){box-shadow:0 2px 0 rgba(15,118,110,.25)}
+/* trang chủ: màu riêng từng môn (thanh tiến độ, nút "Vào học") về tông ngọc */
+:root[data-giao=oli] .chon-o[data-mon]{--m:#0d9488!important}

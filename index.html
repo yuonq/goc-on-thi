@@ -16,8 +16,8 @@
 <link rel="stylesheet" href="tone.css?v=6de9dbe4">
 <link rel="stylesheet" href="pixel-nen.css?v=80ed7198">
 <link rel="stylesheet" href="pixel.css?v=1a1419ab">
-<link rel="stylesheet" href="oli.css?v=e0db072c">
-<link rel="stylesheet" href="cat.css?v=e9a41114">
+<link rel="stylesheet" href="oli.css?v=4c784d13">
+<link rel="stylesheet" href="cat.css?v=d0db3a3f">
 <script>try{const r=document.documentElement,t=localStorage.getItem("tctt_nen"),o=localStorage.getItem("tctt_tone");if(t)r.dataset.theme=t;if(o==="ngoc")r.dataset.tone=o;const g=localStorage.getItem("tctt_giao");if(g==="pixel"){r.dataset.giao="pixel";document.write('<link rel="stylesheet" href="pixel-fonts.css?v=5f02814f">')}else if(g==="oli")r.dataset.giao="oli";else if(g==="cat"){r.dataset.giao="cat";document.write('<link rel="stylesheet" href="cat-fonts.css?v=b57d7937">')}}catch(e){}</script>
 </head>
 <body class="trang-chon">
@@ -54,7 +54,9 @@
 <script>
 (() => { // biểu tượng + tiến độ từng môn (app.js ghi gon_tom_<môn> mỗi lần lưu)
   // logo môn: bản chữ kẹo (img/mon-<môn>-keo.webp, vẽ bằng _tools/logo_mon/ve.html) cho Kính 3D; giao diện Pixel dùng ảnh pixel của chủ web
-  if (document.documentElement.dataset.giao === "pixel") document.querySelectorAll(".chon-logo[data-px]").forEach((i) => { i.src = i.dataset.px; });
+  // Lagoon / Paper Cut: cùng hình đó đổi màu (ve_lagoon.html, ve_paper.html) -> img/mon-<môn>-lagoon.webp, -paper.webp
+  { const g = document.documentElement.dataset.giao, duoi = { oli: "-lagoon", cat: "-paper" }[g];
+    document.querySelectorAll(".chon-logo[data-px]").forEach((i) => { if (g === "pixel") i.src = i.dataset.px; else if (duoi) i.src = i.dataset.px.replace(".webp", duoi + ".webp"); }); }
   document.querySelectorAll(".chon-o[data-mon]").forEach((a) => {
     let t = null; try { t = JSON.parse(localStorage.getItem("gon_tom_" + a.dataset.mon)); } catch (e) {}
     const so = a.querySelector(".chon-so"), th = a.querySelector(".chon-thanh i");

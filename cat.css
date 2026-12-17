@@ -126,3 +126,5 @@
 :root[data-giao=cat] .chon-bia h1 .tu:nth-child(odd){rotate:-3deg}
 :root[data-giao=cat] .chon-bia h1 .tu:nth-child(even){rotate:2.5deg;translate:0 3px}
 :root[data-giao=cat] .chon-bia h1 .tu:nth-child(3n){rotate:-1deg;translate:0 -2px}
+/* trang chủ: màu riêng từng môn (thanh tiến độ, nút "Vào học") về xanh dương cắt giấy */
+:root[data-giao=cat] .chon-o[data-mon]{--m:#1b1fc7!important}
