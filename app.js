@@ -755,7 +755,7 @@
   }
 
   /* ---------------- chọn tông nền: Tối / sáng Ngà, Trà, Sương, Trắng ---------------- */
-  const TONG = [["toi", "Tối", "#0f1b30", "học đêm"], ["nga", "Ngà", "#efe9dc", "dịu mắt nhất"], ["tra", "Trà", "#e3ebe4", "xanh xám"], ["suong", "Sương", "#dfe5ee", "xanh nhạt"],
+  const TONG = [["toi", "Tối", "#0f1b30", "học đêm"], // đã bỏ Ngà / Trà / Sương (khác nhau quá ít); ai từng chọn sẽ về Trắng
     ["ngoc", "Ngọc", "linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px) 0 0/6px 6px,linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px) 0 0/6px 6px,linear-gradient(135deg,#2dd4bf,#0d9488 55%,#115e59)", "ngọc đậm, kẻ ô"], ["trang", "Trắng", "#f4f7fc", "sáng nhất"]];
   function tongHienTai() { const r = document.documentElement; return r.dataset.theme === "dark" ? "toi" : (r.dataset.tone || "trang"); }
   function datTong(t) {
