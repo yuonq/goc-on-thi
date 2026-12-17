@@ -287,3 +287,12 @@
 :root[data-giao=pixel] .ky-luc{font-family:var(--f-tieu);font-weight:400}
 :root[data-giao=pixel] .ky-luc.moi{border-radius:0;border:3px solid var(--px-muc);box-shadow:3px 3px 0 var(--px-muc);background:var(--px-vang);color:#1f2340;animation:px-nhun .5s steps(2) 3}
 :root[data-giao=pixel] .tq-so .ky-luc-n{color:var(--px-cam)!important;font-family:var(--f-tieu)}
+/* bục vinh danh – kiểu pixel */
+:root[data-giao=pixel] .buc-khoi{border-radius:0;border:3px solid var(--px-muc);box-shadow:4px 4px 0 var(--px-muc);font-family:var(--f-tieu);font-weight:400;color:#1f2340}
+:root[data-giao=pixel] .buc1 .buc-khoi{--m1:var(--px-vang);--m2:var(--px-vang)}:root[data-giao=pixel] .buc2 .buc-khoi{--m1:#dfe4f2;--m2:#dfe4f2}:root[data-giao=pixel] .buc3 .buc-khoi{--m1:var(--px-cam);--m2:var(--px-cam)}
+:root[data-giao=pixel] .buc .bxh-av{animation-timing-function:steps(2)}
+:root[data-giao=pixel] .buc1 .bxh-av{box-shadow:4px 4px 0 var(--px-muc);border-color:var(--px-muc)}
+:root[data-giao=pixel] .bxh-mien{animation-timing-function:steps(3)}
+:root[data-giao=pixel] .lap{clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);animation-timing-function:steps(3)}
+:root[data-giao=pixel] .buc-nguoi b{font-family:var(--f-tieu);font-weight:400}
+:root[data-giao=pixel] .bxh-buc.vao .buc-khoi{animation-timing-function:steps(5)}

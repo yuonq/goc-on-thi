@@ -415,8 +415,8 @@
         <div class="tq-mon-o them"><b>+ Môn mới</b><span>Gửi file đề cương / trắc nghiệm của môn khác để thêm vào đây.</span></div></div></section></div>`;
   }
   function veBxh() { // khung bảng xếp hạng; dongbo.js đổ dữ liệu vào .bxh-ds sau mỗi lần vẽ
-    return `<section class="giay tq-khoi tq-bxh" id="bxh"><div class="bxh-dau"><div><h2>Bảng xếp hạng</h2>
-      <p class="nho">Xếp theo số câu đã làm. Mọi người đăng nhập đều có tên trên bảng (bằng biệt danh, không hiện email).</p></div></div>
+    return `<section class="giay tq-khoi tq-bxh" id="bxh"><div class="bxh-dau"><div><h2>Bảng xếp hạng</h2></div></div>
+      <div class="bxh-buc" aria-hidden="true"></div>
       <ol class="bxh-ds"><li class="bxh-trong">${/^https?:$/.test(location.protocol) ? "Đang tải bảng xếp hạng…" : "Bảng xếp hạng chỉ xem được trên bản online."}</li></ol>
       <div class="bxh-chan"></div></section>`;
   }

@@ -122,12 +122,26 @@
     const dong = (x, i) => `<li class="${x.id === nguoi?.uid ? "toi" : ""}${i < 3 ? " top top" + (i + 1) : ""}"><span class="bxh-hang">${i + 1}</span>
       <span class="bxh-ten"><img class="bxh-av${AV_RIENG[x.id] ? " rieng" : ""}" src="${avatar(x.id)}" alt="" loading="lazy">${esc(x.ten)}${x.id === nguoi?.uid ? " <small>(bạn)</small>" : ""}</span>
       <span class="bxh-so"><b>${Math.min(x.lam, TONG)}</b>/${TONG} câu<i style="--p:${TONG ? Math.min(1, x.lam / TONG) : 0}"></i></span></li>`;
+    veBuc(ds, TONG);
     if (bxhDs === null) ol.innerHTML = `<li class="bxh-trong">Đang tải bảng xếp hạng…</li>`;
     else if (!ds.length) ol.innerHTML = `<li class="bxh-trong">Chưa có ai trên bảng. Đăng nhập và làm vài câu để mở màn!</li>`;
     else ol.innerHTML = ds.slice(0, 20).map(dong).join("") + (viTri >= 20 ? `<li class="bxh-cach">…</li>` + dong(ds[viTri], viTri) : "");
     if (chan) chan.innerHTML = nguoi
       ? `<span>Tên trên bảng: <b>${esc(tenCuaToi())}</b></span><button class="nut" data-bxh-ten>Đổi biệt danh</button>`
       : `<span>Đăng nhập Google (nút hình người ở góc trên) để có tên trên bảng.</span><button class="nut dam" data-bxh-vao>Đăng nhập</button>`;
+  }
+  // bục vinh danh top 3 (thứ tự trên bục: hạng 2 – hạng 1 – hạng 3); bục mọc lên một lần mỗi lần tải trang
+  let bucDaVao = false;
+  const VUONG_MIEN = `<svg class="bxh-mien" viewBox="0 0 24 18"><path d="M2 16 L1 4 L7 9 L12 1 L17 9 L23 4 L22 16 Z" fill="#fbbf24" stroke="#92400e" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="11" r="2" fill="#ef4444"/><circle cx="6" cy="12" r="1.4" fill="#3b82f6"/><circle cx="18" cy="12" r="1.4" fill="#3b82f6"/></svg>`;
+  function veBuc(ds, TONG) {
+    const el = document.querySelector("#bxh .bxh-buc"); if (!el) return;
+    const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const o = (x, h) => x
+      ? `<div class="buc buc${h}" style="--d:${h === 1 ? 0.35 : h === 2 ? 0.15 : 0.5}s"><div class="buc-nguoi">${h === 1 ? VUONG_MIEN + '<i class="lap l1"></i><i class="lap l2"></i><i class="lap l3"></i>' : ""}
+          <img class="bxh-av${AV_RIENG[x.id] ? " rieng" : ""}" src="${avatar(x.id)}" alt=""><b>${esc(x.ten)}</b><small>${Math.min(x.lam, TONG)} câu</small></div><div class="buc-khoi"><span>${h}</span></div></div>`
+      : `<div class="buc buc${h} trong" style="--d:${h === 1 ? 0.35 : h === 2 ? 0.15 : 0.5}s"><div class="buc-nguoi"><span class="bxh-av hoi">?</span><b>Chỗ trống</b><small>&nbsp;</small></div><div class="buc-khoi"><span>${h}</span></div></div>`;
+    el.innerHTML = o(ds[1], 2) + o(ds[0], 1) + o(ds[2], 3);
+    if (!bucDaVao) { el.classList.add("vao"); bucDaVao = true; } else el.classList.remove("vao");
   }
   window.__bxhVe = () => { veBxh(); if (Date.now() - bxhLuc > 60000) taiBxh(); };
   window.__bxhThu = (ds) => { bxhDs = ds; bxhLuc = Date.now(); veBxh(); }; // chỉ để kiểm thử giao diện với dữ liệu mẫu
