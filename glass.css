@@ -326,12 +326,15 @@ svg.ic{overflow:visible;filter:drop-shadow(0 2px 3px rgba(30,27,75,.18))}
 /* mục "Câu hay sai" */
 .chip-hs{background:linear-gradient(135deg,#ef4444,#b91c1c)!important;box-shadow:0 8px 18px -10px #b91c1c!important}
 .chip-hs[aria-pressed=true]{outline-color:#fca5a5}
+.chip-co{background:linear-gradient(135deg,#2563eb,#1e40af)!important;box-shadow:0 8px 18px -10px #1e40af!important}
+.chip-co[aria-pressed=true]{outline-color:#93c5fd}
 .tq-hs .hs-dau{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .tq-hs .hs-dau h2{margin:0 0 2px}
 .hs-ds{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
 .hs-ds li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#ef4444 6%,transparent)}
 .hs-so{font-weight:800;color:#dc2626;font-variant-numeric:tabular-nums;font-size:1.1rem;text-align:center}
 .hs-de small{display:block;opacity:.7;font-size:.82rem;margin-top:2px}
+.tq-co .hs-ds li{background:color-mix(in srgb,#2563eb 7%,transparent)}.tq-co .hs-so{color:#2563eb}
 /* gợi ý phím tắt dưới nút chuyển câu (máy tính) */
 .phim-tat{margin:10px 2px 0;font-size:.8rem;opacity:.7;text-align:center}
 .phim-tat kbd{font:inherit;font-size:.76rem;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-bottom-width:2px;margin:0 1px}

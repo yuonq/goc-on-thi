@@ -139,7 +139,7 @@
   try { S = JSON.parse(localStorage.getItem(LS)); } catch {}
   if (!S) { S = moi(); if (MON.id === "tctt") chuyenDuLieuCu(); }
   S = Object.assign(moi(), S);
-  if (S.chap !== -1 && !D.chapters[S.chap]) S.chap = 0;
+  if (S.chap !== -1 && S.chap !== -4 && !D.chapters[S.chap]) S.chap = 0;
   if (MON.chiTN && (S.tab === "ly" || S.tab === "on")) S.tab = "tq"; // môn chỉ có trắc nghiệm
   if (!SETS.some((x) => x.id === S.set)) S.set = "main";
   // Bộ câu hỏi đã bỏ câu lặp trong cùng bộ: chuyển tiến độ cũ (lưu theo vị trí câu) sang vị trí mới.
@@ -169,7 +169,7 @@
     };
     const doi = (o, m) => { const r = {}; for (const k in o || {}) if (m[k] !== undefined) r[m[k]] = o[k]; return r; };
     for (const k of Object.keys(x.bai || {})) {
-      if (/^(TH|TL|HS)\|/.test(k)) { if ((k.startsWith("TH|") && (!x.bai[k].xong || tuV2 || chiThem)) || (k.startsWith("TL|") && (tuV2 || chiThem))) delete x.bai[k]; continue; } // phiên 4 thêm câu vào đề tổng hợp: bỏ lượt cũ (kết quả từng câu đã ghi về chương gốc)
+      if (/^(TH|TL|HS|CO)\|/.test(k)) { if ((k.startsWith("TH|") && (!x.bai[k].xong || tuV2 || chiThem)) || (k.startsWith("TL|") && (tuV2 || chiThem))) delete x.bai[k]; continue; } // phiên 4 thêm câu vào đề tổng hợp: bỏ lượt cũ (kết quả từng câu đã ghi về chương gốc)
       const m = bang(k); if (!m) continue;
       const b = x.bai[k], cu = (b.ds || [])[b.i];
       b.ds = (b.ds || []).map((i) => m[i]).filter((i) => i !== undefined);
@@ -178,7 +178,7 @@
       const moiI = cu !== undefined && m[cu] !== undefined ? b.ds.indexOf(m[cu]) : Math.min(b.i || 0, b.ds.length - 1);
       b.i = Math.max(0, moiI);
     }
-    for (const k of Object.keys(x.kq || {})) { if (/^(TH|TL|HS)\|/.test(k)) continue; const m = bang(k); if (m) x.kq[k] = doi(x.kq[k], m); }
+    for (const k of Object.keys(x.kq || {})) { if (/^(TH|TL|HS|CO)\|/.test(k)) continue; const m = bang(k); if (m) x.kq[k] = doi(x.kq[k], m); }
     x.vIdx = PHIEN_IDX;
     return x;
   }
@@ -195,7 +195,7 @@
   const luu = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} if (window.__dongBo) window.__dongBo();
     clearTimeout(henTom); henTom = setTimeout(() => { try { const k = window.TCTT.tongKet(); localStorage.setItem("gon_tom_" + MON.id, JSON.stringify({ lam: k.lam, dung: k.dung, tong: k.tong, t: Date.now() })); } catch {} }, 600); };
   // cầu nối cho dongbo.js (đồng bộ tài khoản): đọc / thay toàn bộ trạng thái
-  window.TCTT = { lay: () => S, dat: (x) => { S = chuyenChiSo(Object.assign(moi(), x)); luu(); ve(); }, moi, chuyen: chuyenChiSo,
+  window.TCTT = { lay: () => S, dat: (x) => { S = chuyenChiSo(Object.assign(moi(), x)); gomCo(); luu(); ve(); }, moi, chuyen: chuyenChiSo,
     // tóm tắt cho bảng xếp hạng (dongbo.js gửi lên bxh/{uid})
     tongKet: () => D.chapters.reduce((a, c) => { const x = thongKeChuong(c); a.lam += x.lam; a.dung += x.dung; a.tong += x.tong; return a; }, { lam: 0, dung: 0, tong: 0 }) };
 
@@ -269,13 +269,47 @@
     const k = khoaCau(q), x = (S.saiDem = S.saiDem || {})[k] || { s: 0 };
     if (!dung) x.s++; x.l = dung ? 1 : 0; S.saiDem[k] = x;
   }
+  // "Câu gắn cờ": cờ lưu chung cho mọi lượt làm ở S.co["bộ|chương|idx"] = { g: 1 đang gắn / 0 đã gỡ, t: lúc bấm } (giữ mục đã gỡ để đồng bộ không dựng lại cờ cũ)
+  const coCo = (q) => ((S.co || {})[khoaCau(q)] || {}).g === 1;
+  function datCo(q) { const k = khoaCau(q), g = coCo(q) ? 0 : 1; S.co = Object.assign({}, S.co, { [k]: { g, t: Date.now() } }); AM(g ? "mo" : "dong"); veLai(); }
+  function timCau(k) { // "bộ|chương|idx" -> câu kèm nguồn gốc (null nếu câu không còn)
+    const [set, ch, idx] = k.split("|"), c = D.chapters.find((y) => y.id === ch);
+    if (!c || !SETS.some((y) => y.id === set)) return null;
+    const qs = quizOf(c, set), oi = qs.findIndex((q) => String(q.idx) === idx);
+    return oi < 0 ? null : Object.assign({}, qs[oi], { ch, os: set, oi });
+  }
+  // danh sách = câu của lượt đang lưu (b.keys, giữ nguyên thứ tự để vị trí trong b.ds không lệch) + các câu mới gắn cờ sau đó
+  let CO = null, coNguon = [];
+  function coLay() {
+    let b = S.bai["CO|main"];
+    if (CO && coNguon[0] === S.co && coNguon[1] === b) return CO;
+    if (b && !(b.keys || []).every(timCau)) { delete S.bai["CO|main"]; b = undefined; } // có câu đã bị bỏ khỏi bộ đề: lượt cũ lệch vị trí
+    const tt = (q) => D.chapters.findIndex((c) => c.id === q.ch) * 1e6 + SETS.findIndex((x) => x.id === q.os) * 1e5 + q.oi;
+    const ds = Object.keys(S.co || {}).filter((k) => S.co[k].g === 1 && timCau(k)).sort((x, y) => tt(timCau(x)) - tt(timCau(y)));
+    const keys = [...new Set([...((b && b.keys) || []), ...ds])];
+    coNguon = [S.co, b];
+    return (CO = { id: "CO", title: "Câu gắn cờ", quiz: keys.map(timCau), theory: [], map: [], keys, soCo: ds.length });
+  }
+  function gomCo() { // cờ kiểu cũ nằm trong từng lượt làm (b.co): gom về S.co
+    const co = Object.assign({}, S.co); let doi = false;
+    for (const [k, b] of Object.entries(S.bai || {})) {
+      if (!b.co || !Object.keys(b.co).length) continue;
+      const [cid, set] = k.split("|"), c = D.chapters.find((y) => y.id === cid);
+      const qs = cid === "TH" ? thChuong().quiz : cid === "TL" ? tlChuong().quiz : cid === "HS" ? hsChuong().quiz : c && SETS.some((y) => y.id === set) ? quizOf(c, set) : [];
+      for (const i in b.co) { const q = qs[i]; if (!q) continue; const kc = (q.os || set) + "|" + (q.ch || cid) + "|" + q.idx; if (b.co[i] && !co[kc]) co[kc] = { g: 1, t: 1 }; }
+      b.co = {}; doi = true;
+    }
+    if (doi) S.co = co;
+  }
   const coLeak = SETS.some((x) => x.id === "leak");
   const laTH = () => S.chap < 0;            // chương ảo (tổng hợp 8 chương hoặc tổng hợp đề leak)
   const laTL = () => S.chap === -2 && coLeak;
   const laHS = () => S.chap === -3;
-  const chap = () => (laHS() ? hsLay() : laTL() ? tlChuong() : laTH() ? thChuong() : D.chapters[S.chap]);
-  const tenCh = (c) => (c.id === "TH" ? "Tổng hợp 8 chương" : c.id === "TL" ? "Tổng hợp đề leak" : c.id === "HS" ? "Câu hay sai" : "Chương " + c.id);
-  const tenAo = () => (laHS() ? "Câu hay sai" : laTL() ? "Tổng hợp đề leak" : "Tổng hợp 8 chương");
+  const laCo = () => S.chap === -4;
+  const trongDs = (q) => !laCo() || coCo(q); // ở "Câu gắn cờ", câu đã gỡ cờ giữa chừng không tính vào lượt mới
+  const chap = () => (laCo() ? coLay() : laHS() ? hsLay() : laTL() ? tlChuong() : laTH() ? thChuong() : D.chapters[S.chap]);
+  const tenCh = (c) => (c.id === "TH" ? "Tổng hợp 8 chương" : c.id === "TL" ? "Tổng hợp đề leak" : c.id === "HS" ? "Câu hay sai" : c.id === "CO" ? "Câu gắn cờ" : "Chương " + c.id);
+  const tenAo = () => (laCo() ? "Câu gắn cờ" : laHS() ? "Câu hay sai" : laTL() ? "Tổng hợp đề leak" : "Tổng hợp 8 chương");
   const QS = () => quizOf(chap(), S.set);
   const K = () => chap().id + "|" + S.set;
   const bai = () => S.bai[K()];
@@ -292,6 +326,7 @@
   }
   const tron = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const bao = (t) => { $("#bao").textContent = ""; setTimeout(() => ($("#bao").textContent = t), 30); };
+  gomCo(); // gọi sau khi có chamDuoc
   let tam = new Set();     // lựa chọn tạm của câu nhiều đáp án (chế độ luyện tập)
   let anhMo = null;        // câu đang mở ảnh gốc
   let locKq = "het";       // bộ lọc ở màn kết quả
@@ -367,7 +402,8 @@
       `<button class="nut" data-chuong="${i}" aria-pressed="${i === S.chap}" title="${esc(tenC(c))}">Chương ${esc(c.id)}</button>`).join("")}${S.tab === "tn"
       ? `<i class="xuong-dong" aria-hidden="true"></i><button class="nut chip-th" data-chuong="-1" aria-pressed="${S.chap === -1}" title="Đề trộn câu của cả 8 chương">Ôn thi tổng hợp</button>`
         + (coLeak ? `<button class="nut chip-th chip-tl" data-chuong="-2" aria-pressed="${laTL()}" title="Toàn bộ câu Đề leak của 8 chương">Tổng hợp đề leak</button>` : "")
-        + (dsHaySai().length || laHS() ? `<button class="nut chip-th chip-hs" data-chuong="-3" aria-pressed="${laHS()}" title="Các câu bạn đã làm sai từ 2 lần trở lên">Câu hay sai (${dsHaySai().length})</button>` : "") : ""}</nav>`;
+        + (dsHaySai().length || laHS() ? `<button class="nut chip-th chip-hs" data-chuong="-3" aria-pressed="${laHS()}" title="Các câu bạn đã làm sai từ 2 lần trở lên">Câu hay sai (${dsHaySai().length})</button>` : "")
+        + `<button class="nut chip-th chip-co" data-chuong="-4" aria-pressed="${laCo()}" title="Các câu bạn đã bấm Xem lại sau, gom từ mọi chương">Ôn câu gắn cờ (${coLay().soCo})</button>` : ""}</nav>`;
   }
 
   /* ---------------- TỔNG QUAN + TÌM KIẾM ---------------- */
@@ -414,7 +450,7 @@
         ${o(lam, "câu đã làm", `${tong} câu chấm điểm`)}${o(lam ? Math.round((dung / lam) * 100) + "%" : "–", "tỉ lệ đúng", `${dung} câu đúng`)}
         ${o(chuoi, "ngày liên tục", `${(S.ngay || []).length} ngày đã học`)}${D.cards.length ? o(`${S.the.thuoc.length}/${D.cards.length}`, "thẻ đã thuộc", "tab Ôn thi") : ""}
         ${meoTong ? o(`${namTong}/${meoTong}`, "ý trọng tâm đã nắm", "Lý thuyết › Trọng tâm") : ""}</div>
-      ${veBxh()}${veHaySai()}${veNhiet()}<div class="tq-hai">${veDiem()}${veHuy()}</div>
+      ${veBxh()}${veGanCo()}${veHaySai()}${veNhiet()}<div class="tq-hai">${veDiem()}${veHuy()}</div>
       <section class="giay tq-khoi"><h2>Kết quả theo chương</h2><p class="nho">Thanh đậm: tỉ lệ đúng. Thanh nhạt: phần đã làm. ${MON.id === "tctt" ? "Tính cả các bộ đề. " : ""}Bấm một chương để luyện.</p>
         <div class="tq-ds">${cot}</div></section>
       <section class="giay tq-khoi"><h2>Các môn</h2><div class="tq-mon">
@@ -428,6 +464,12 @@
       <div class="bxh-buc" aria-hidden="true"></div>
       <ol class="bxh-ds"><li class="bxh-trong">${/^https?:$/.test(location.protocol) ? "Đang tải bảng xếp hạng…" : "Bảng xếp hạng chỉ xem được trên bản online."}</li></ol>
       <div class="bxh-chan"></div></section>`;
+  }
+  function veGanCo() { // Tổng quan: thẻ ôn lại các câu đã gắn cờ
+    const ds = coLay().quiz.filter(coCo); if (!ds.length) return "";
+    return `<section class="giay tq-khoi tq-hs tq-co"><div class="hs-dau"><div><h2>Câu đã gắn cờ</h2><p class="nho">${ds.length} câu bạn đã bấm “Xem lại sau”, gom từ mọi chương.</p></div>
+      <button class="nut dam" data-on-co>Ôn ${ds.length} câu này</button></div><ol class="hs-ds">${ds.slice(0, 8).map((q) =>
+        `<li><span class="hs-so">${IC.co}</span><span class="hs-de">${esc(q.q.length > 140 ? q.q.slice(0, 140) + "…" : q.q)}<small>Ch.${esc(q.ch)} · ${esc(tenBo(q.os))}</small></span></li>`).join("")}</ol>${ds.length > 8 ? `<p class="nho">Và ${ds.length - 8} câu khác.</p>` : ""}</section>`;
   }
   function veHaySai() { // Tổng quan: các câu sai từ 2 lần trở lên
     const ds = dsHaySai(); if (!ds.length) return "";
@@ -556,7 +598,7 @@
     const luoi = [0, 5, 10].map((v) => `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" class="bd-luoi"/><text x="${l - 8}" y="${y(v) + 4}" class="bd-truc" text-anchor="end">${v}</text>`).join("");
     const duong = L.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.d).toFixed(1)}`).join(" ");
     const ngayS = (p) => { const d = new Date(p.t); return d.getDate() + "/" + (d.getMonth() + 1); };
-    const diem = L.map((p, i) => `<g class="bd-o" tabindex="0" data-goi="${p.c === "TH" ? "Tổng hợp" : p.c === "TL" ? "Đề leak" : p.c === "HS" ? "Câu hay sai" : "Ch." + esc(p.c)} · ${p.k === "thi" ? "Thi thử" : "Luyện tập"} · ${ngayS(p)}: ${String(p.d).replace(".", ",")} điểm (${p.dung}/${p.n} câu)">
+    const diem = L.map((p, i) => `<g class="bd-o" tabindex="0" data-goi="${p.c === "TH" ? "Tổng hợp" : p.c === "TL" ? "Đề leak" : p.c === "HS" ? "Câu hay sai" : p.c === "CO" ? "Câu gắn cờ" : "Ch." + esc(p.c)} · ${p.k === "thi" ? "Thi thử" : "Luyện tập"} · ${ngayS(p)}: ${String(p.d).replace(".", ",")} điểm (${p.dung}/${p.n} câu)">
       <rect x="${x(i) - 14}" y="${t}" width="28" height="${ph}" fill="transparent"/><circle cx="${x(i)}" cy="${y(p.d)}" r="5" class="${p.k === "thi" ? "thi" : ""}"/></g>`).join("");
     const nhan = L.map((p, i) => (i === 0 || i === L.length - 1 || L.length <= 8) ? `<text x="${x(i)}" y="${H - 8}" class="bd-truc" text-anchor="middle">${ngayS(p)}</text>` : "").join("");
     const cuoi = L[L.length - 1], tb = L.reduce((a, p) => a + p.d, 0) / L.length;
@@ -565,7 +607,7 @@
       <svg class="bd" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ điểm ${L.length} lượt gần nhất, trung bình ${tb.toFixed(1)}">${luoi}
         <path d="${duong} L${x(L.length - 1)} ${y(0)} L${x(0)} ${y(0)}Z" class="bd-nen"/><path d="${duong}" class="bd-duong"/>${diem}${nhan}</svg>
       <details class="bd-bang"><summary>Xem dạng bảng</summary><table><thead><tr><th>Ngày</th><th>Chương</th><th>Chế độ</th><th>Đúng</th><th>Điểm</th></tr></thead><tbody>
-        ${L.slice().reverse().map((p) => `<tr><td>${ngayS(p)}</td><td>${p.c === "TH" ? "Tổng hợp" : p.c === "TL" ? "Đề leak" : p.c === "HS" ? "Câu hay sai" : esc(p.c)}</td><td>${p.k === "thi" ? "Thi thử" : "Luyện tập"}</td><td>${p.dung}/${p.n}</td><td>${String(p.d).replace(".", ",")}</td></tr>`).join("")}</tbody></table></details></section>`;
+        ${L.slice().reverse().map((p) => `<tr><td>${ngayS(p)}</td><td>${p.c === "TH" ? "Tổng hợp" : p.c === "TL" ? "Đề leak" : p.c === "HS" ? "Câu hay sai" : p.c === "CO" ? "Câu gắn cờ" : esc(p.c)}</td><td>${p.k === "thi" ? "Thi thử" : "Luyện tập"}</td><td>${p.dung}/${p.n}</td><td>${String(p.d).replace(".", ",")}</td></tr>`).join("")}</tbody></table></details></section>`;
   }
 
   /* ---------------- LÝ THUYẾT ---------------- */
@@ -663,7 +705,7 @@
 
   /* ---------------- TRẮC NGHIỆM: màn bắt đầu ---------------- */
   function veDau() {
-    const c = chap(), qs = QS(), cham = qs.filter(chamDuoc).length, b = bai();
+    const c = chap(), qs = QS().filter(trongDs), cham = qs.filter(chamDuoc).length, b = bai();
     const soCau = soChon() === "het" ? cham : Math.min(cham, +soChon());
     const phut = S.chon.phut[K()] || soCau, tt = demTrangThai();
     if (S.chon.kieu === "sua" && !tt.sai) S.chon.kieu = S.chap === -1 ? "thi" : "luyen";
@@ -676,9 +718,10 @@
     const dang = b && !b.xong ? `<button type="button" class="nut" data-viec="tiep-tuc">Tiếp tục bài đang làm (${daLam(b)}/${b.ds.length})</button>` : "";
     const cu = (b && b.xong ? `<button type="button" class="nut" data-viec="xem-kq">Xem kết quả lần trước</button>` : "")
       + `<button type="button" class="nut nut-dap" data-viec="xem-dap">Xem nhanh đáp án</button>`;
+    if (laCo() && !qs.length) return `${hangChuong()}<section class="giay trong"><p>Chưa có câu nào gắn cờ. Khi làm bài, bấm "Xem lại sau" (phím F) để gắn cờ câu đó.</p>${b ? `<div class="hang">${dang}${b.xong ? `<button type="button" class="nut" data-viec="xem-kq">Xem kết quả lần trước</button>` : ""}</div>` : ""}</section>`;
     return `${hangChuong()}${laTH() ? "" : bo}
       <div class="mo-dau">
-        <div class="bia" data-set="${esc(S.set)}"><span class="ten-bo">${laHS() ? "Các câu bạn đã làm sai từ 2 lần trở lên, câu sai nhiều nhất lên đầu" : laTL() ? "Nguyên bộ Đề leak của 8 chương · gồm cả câu trùng với đề cương" : laTH() ? "Đề trộn từ cả 8 chương · không lặp câu trùng giữa hai bộ đề" : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</span>
+        <div class="bia" data-set="${esc(S.set)}"><span class="ten-bo">${laCo() ? "Các câu bạn đã bấm “Xem lại sau”, gom từ mọi chương và mọi bộ đề" : laHS() ? "Các câu bạn đã làm sai từ 2 lần trở lên, câu sai nhiều nhất lên đầu" : laTL() ? "Nguyên bộ Đề leak của 8 chương · gồm cả câu trùng với đề cương" : laTH() ? "Đề trộn từ cả 8 chương · không lặp câu trùng giữa hai bộ đề" : `Chương ${esc(c.id)} · ${esc(tenBo())}`}</span>
           <h1>${esc(tenC(c))}</h1><span class="so">${qs.length} câu · ${cham} câu chấm điểm</span></div>
         <form class="giay chon" id="chon"><h2>Bạn muốn làm thế nào?</h2>
           <div class="che-do">
@@ -715,7 +758,7 @@
   }
   function demTrangThai() {
     const m = trangThaiCau(), qs = QS(); let sai = 0, chua = 0, dung = 0;
-    qs.forEach((q, i) => { if (!chamDuoc(q)) return; m[i] === 0 ? sai++ : m[i] === 1 ? dung++ : chua++; });
+    qs.forEach((q, i) => { if (!chamDuoc(q) || !trongDs(q)) return; m[i] === 0 ? sai++ : m[i] === 1 ? dung++ : chua++; });
     return { sai, chua, dung };
   }
   function luuKq(m) { // ghi trạng thái đúng/sai; câu của đề tổng hợp ghi ngược về chương gốc
@@ -730,6 +773,10 @@
       return `<div><b>Chương ${esc(c.id)}</b><span>${x.d}/${x.n} đúng</span><i style="--p:${x.d / x.n}"></i></div>`; }).join("")}</div></section>`;
   }
   function batDau(ds) {
+    if (laCo() && !ds) { // lượt mới: lưu kết quả lượt cũ rồi lấy lại đúng các câu đang gắn cờ
+      if (bai()) { luuKq(trangThaiCau()); delete S.bai[K()]; }
+      if (!coLay().soCo) { S.man = "dau"; ve(); scrollTo(0, 0); return; }
+    }
     const qs = QS(); let kieu = ds ? "luyen" : S.chon.kieu;
     const m = trangThaiCau(); luuKq(m); // giữ kết quả lượt cũ trước khi thay
     if (!ds && kieu === "sua") { ds = qs.map((_, i) => i).filter((i) => m[i] === 0); kieu = "luyen"; }
@@ -750,7 +797,7 @@
     const phut = S.chon.phut[K()] || ds.length;
     kyLucMoi = null;
     const cu = bai(); if (cu && !cu.xong && Object.keys(cu.tl).length) luuKq(trangThaiCau()); // lượt cũ chưa nộp: giữ kết quả các câu đã làm
-    S.bai[K()] = { kieu, ds, tron: t, tl: {}, co: {}, i: 0, xong: false, conLai: kieu === "thi" ? phut * 60 : null, het: kieu === "thi" ? Date.now() + phut * 60000 : null };
+    S.bai[K()] = { kieu, ds, keys: laCo() ? coLay().keys : undefined, tron: t, tl: {}, co: {}, i: 0, xong: false, conLai: kieu === "thi" ? phut * 60 : null, het: kieu === "thi" ? Date.now() + phut * 60000 : null };
     S.man = "lam"; tam = new Set(); anhMo = null; tienCu = 0; AM("mo"); ve(); scrollTo(0, 0);
   }
 
@@ -807,7 +854,7 @@
   /* ---------------- TRẮC NGHIỆM: xem nhanh đáp án (ôn lướt trước giờ thi) ---------------- */
   function veDapAn() {
     const c = chap(), qs = QS(), m = trangThaiCau();
-    let ds = qs.map((q, i) => i).filter((i) => qs[i].ans && qs[i].ans.length || qs[i].open || qs[i].memo);
+    let ds = qs.map((q, i) => i).filter((i) => qs[i].ans && qs[i].ans.length || qs[i].open || qs[i].memo).filter((i) => trongDs(qs[i]));
     const soSai = ds.filter((i) => m[i] === 0).length;
     if (S.dapSai) ds = ds.filter((i) => m[i] === 0);
     const dong = (i) => {
@@ -864,7 +911,7 @@
       const q = qs[qi], v = b.tl[qi];
       let c = "";
       if (v) c = !hien || !chamDuoc(q) ? "lam-roi" : dungKhong(q, v) ? "dung" : "sai";
-      return `<button class="s ${c}${b.co[qi] ? " co" : ""}" data-toi="${k}" ${k === b.i && !b.xong ? 'aria-current="true"' : ""} aria-label="Câu ${esc(q.n)}">${esc(q.n)}</button>`;
+      return `<button class="s ${c}${coCo(q) ? " co" : ""}" data-toi="${k}" ${k === b.i && !b.xong ? 'aria-current="true"' : ""} aria-label="Câu ${esc(q.n)}">${esc(q.n)}</button>`;
     }).join("");
     const cg = hien
       ? `<span><i class="s dung"></i>Đúng</span><span><i class="s sai"></i>Sai</span><span><i class="s lam-roi"></i>Đã xem</span><span><i class="s"></i>Chưa làm</span><span><i class="s co"></i>Xem lại sau</span>`
@@ -884,7 +931,7 @@
     if (fx && cls) cls += cls === " c-dung" ? " vui" : " buon";
     let h = `<article class="giay cau${cls}${ngucanh === "lam" && huong ? (huong > 0 ? " vao-phai" : " vao-trai") : ""}" id="cau-${qi}" tabindex="-1">
       <div class="cau-dau"><span class="tc">Câu ${esc(q.n)}</span><span class="nguon">${esc(nguon)}</span>${loai ? `<span class="loai">${loai}</span>` : ""}
-        ${ngucanh === "lam" ? `<button class="nut dau-nut" data-co="${qi}" aria-pressed="${!!b.co[qi]}" aria-label="Xem lại sau">${IC.co}Xem lại sau</button>` : ""}
+        ${ngucanh === "lam" ? `<button class="nut dau-nut" data-co="${qi}" aria-pressed="${coCo(q)}" aria-label="Xem lại sau">${IC.co}Xem lại sau</button>` : ""}
         ${q.img ? `<button class="nut${ngucanh === "lam" ? "" : " dau-nut"}" data-anh="${qi}" aria-pressed="${anhMo === qi}" aria-label="Ảnh gốc">${IC.anh}Ảnh gốc</button>` : ""}</div>
       ${q.dup ? `<p class="trung-voi">${IC.trung}Trùng với: ${q.dup.map((d) => esc(tenDup(d)) + (hien && d.lech ? ' <b class="lech">(đáp án khác)</b>' : "")).join("; ")}</p>` : ""}
       <div class="de"><p class="hoi">${esc(q.q)}</p>`;
@@ -1019,7 +1066,7 @@
     const b = bai(), d = demDiem(b), qs = QS(), c = chap();
     const diem = d.cham ? Math.round((d.dung / d.cham) * 100) / 10 : 0;
     const sai = b.ds.filter((qi) => chamDuoc(qs[qi]) && b.tl[qi] && !dungKhong(qs[qi], b.tl[qi]));
-    const loc = { het: b.ds, sai, chua: b.ds.filter((qi) => !b.tl[qi]), co: b.ds.filter((qi) => b.co[qi]) };
+    const loc = { het: b.ds, sai, chua: b.ds.filter((qi) => !b.tl[qi]), co: b.ds.filter((qi) => coCo(qs[qi])) };
     const ds = loc[locKq] || b.ds;
     const nut = (k, t) => `<button class="nut" data-loc="${k}" aria-pressed="${locKq === k}">${t} (${loc[k].length})</button>`;
     return `${hangChuong()}<section class="bia kq" data-set="${esc(S.set)}"><div class="so"><b>${soDem !== null && !itDong() ? "0" : String(diem).replace(".", ",")}</b><small>/10</small></div>
@@ -1091,15 +1138,16 @@
     if (d.onChuong || d.onNgay) { S.tab = "tn"; S.chap = +(d.onChuong || d.onNgay); S.set = d.onBo || "main"; S.man = "dau"; AM("bam"); ve(); scrollTo(0, 0); return; }
     if (d.diLy) { S.tab = "ly"; S.chap = +d.diLy; S.view = d.diView; AM("bam"); ve(); scrollTo(0, 0); return; }
     if (d.tab) { S.tab = d.tab; theThuTu = null; ve(); scrollTo(0, 0); return; }
-    if (d.chuong) { S.chap = +d.chuong; if (S.chap === -3) { S.set = "main"; lamMoiHs(); } if (laTH()) { S.set = "main"; if (S.chap === -1 && S.chon.kieu === "luyen") S.chon.kieu = "thi"; } S.man = "dau"; anhMo = null; ve(); return; }
+    if (d.chuong) { S.chap = +d.chuong; if (S.chap === -3) { S.set = "main"; lamMoiHs(); } if (laCo()) S.chon.kieu = "luyen"; if (laTH()) { S.set = "main"; if (S.chap === -1 && S.chon.kieu === "luyen") S.chon.kieu = "thi"; } S.man = "dau"; anhMo = null; ve(); return; }
     if (d.onHs !== undefined) { S.tab = "tn"; S.chap = -3; S.set = "main"; lamMoiHs(); S.chon.kieu = "luyen"; S.man = "dau"; AM("bam"); ve(); scrollTo(0, 0); return; }
+    if (d.onCo !== undefined) { S.tab = "tn"; S.chap = -4; S.set = "main"; S.chon.kieu = "luyen"; S.man = "dau"; AM("bam"); ve(); scrollTo(0, 0); return; }
     if (d.onTh !== undefined) { S.tab = "tn"; S.chap = -1; S.set = "main"; S.chon.kieu = "thi"; S.man = "dau"; AM("bam"); ve(); scrollTo(0, 0); return; }
     if (d.bo) { S.set = d.bo; S.man = "dau"; ve(); return; }
     if (d.view) { S.view = d.view; ve(); return; }
     if (d.loc) { locKq = d.loc; veLai(); return; }
     if (d.toi) { if ($("#bang-nho").open) $("#bang-nho").close(); toiCau(+d.toi); return; }
     if (d.o) { chonDap(+d.q, +d.o); return; }
-    if (d.co) { const b = bai(); if (b.co[d.co]) delete b.co[d.co]; else b.co[d.co] = true; AM(b.co[d.co] ? "mo" : "dong"); veLai(); return; }
+    if (d.co) { datCo(QS()[d.co]); return; }
     if (d.td) { const k = chap().id + d.td; S.dong[k] = !S.dong[k]; if (!S.dong[k]) delete S.dong[k];
       t.setAttribute("aria-expanded", !S.dong[k]); const ul = t.nextElementSibling; if (ul) ul.hidden = !!S.dong[k]; AM(S.dong[k] ? "dong" : "mo"); luu(); veDay(); return; }
     if (d.nam) { const id = chap().id, s = new Set(S.nam[id] || []), i = +d.nam;
@@ -1207,7 +1255,7 @@
     else if (e.key === "ArrowLeft") { e.preventDefault(); toiCau(b.i - 1); }
     else if (e.key === "Enter" && q.multi && tam.size) kiemNhieu(qi);
     else if (e.key === "Enter" && !e.target.closest("button,a,summary,label")) { e.preventDefault(); if (b.i < b.ds.length - 1) toiCau(b.i + 1); }
-    else if (e.key.toLowerCase() === "f" && q.opts.length < 6) { b.co[qi] ? delete b.co[qi] : (b.co[qi] = true); AM(b.co[qi] ? "mo" : "dong"); veLai(); }
+    else if (e.key.toLowerCase() === "f" && q.opts.length < 6) datCo(q);
   });
   // đồng hồ thi thử
   setInterval(() => {

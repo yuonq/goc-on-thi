@@ -136,6 +136,7 @@
 :root[data-giao=pixel] .chip-th{background:var(--px-cam)!important;color:#1f2340!important}
 :root[data-giao=pixel] .chip-tl{background:var(--px-tim)!important;color:#fff!important}
 :root[data-giao=pixel] .chip-hs{background:var(--px-do)!important;color:#fff!important}
+:root[data-giao=pixel] .chip-co{background:#2f5bea!important;color:#fff!important}
 :root[data-giao=pixel] :is(.chip-th,.chip-tl,.chip-hs){border:var(--px-vien)!important;box-shadow:0 4px 0 var(--px-muc)!important}
 :root[data-giao=pixel] :is(.chip-th,.chip-tl,.chip-hs)[aria-pressed=true]{outline:3px dashed var(--px-muc)!important;outline-offset:3px}
 :root[data-giao=pixel] .nut:hover svg.ic,:root[data-giao=pixel] .vuong:hover svg.ic{transform:none!important;animation:px-nhun .4s steps(2) infinite}
