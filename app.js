@@ -764,10 +764,10 @@
     if (t !== "toi") { if (t === "trang") delete r.dataset.tone; else r.dataset.tone = t; }
     try { localStorage.setItem("tctt_nen", r.dataset.theme); if (t !== "toi") localStorage.setItem("tctt_tone", t); } catch {}
   }
-  /* ---------- giao diện: Kính 3D (mặc định) / Pixel ---------- */
-  const GIAO = [["kinh", "Kính 3D", "linear-gradient(135deg,#60a5fa,#4f46e5)", "trong, nổi khối"], ["pixel", "Pixel", "repeating-conic-gradient(#ffd23f 0 25%,#ff5fa2 0 50%) 0 0/10px 10px", "8-bit nhí nhảnh"],
-    ["oli", "Bảng kẻ", "linear-gradient(#0d948866 1px,transparent 1px) 0 0/6px 6px,linear-gradient(90deg,#0d948866 1px,#fffdf6 1px) 0 0/6px 6px", "kẻ ô, xanh ngọc"],
-    ["cat", "Cắt giấy", "radial-gradient(circle at 70% 30%,#fbe9b9 0 28%,transparent 29%),#1b1fc7", "chữ cắt dán, xanh dương"]];
+  /* ---------- giao diện: Glass (kinh, mặc định) / Pixel / Lagoon (oli, kẻ ô xanh ngọc) / Paper Cut (cat, chữ cắt dán) ---------- */
+  const GIAO = [["kinh", "Glass", "linear-gradient(135deg,#60a5fa,#4f46e5)", "trong, nổi khối"], ["pixel", "Pixel", "repeating-conic-gradient(#ffd23f 0 25%,#ff5fa2 0 50%) 0 0/10px 10px", "8-bit nhí nhảnh"],
+    ["oli", "Lagoon", "linear-gradient(#0d948866 1px,transparent 1px) 0 0/6px 6px,linear-gradient(90deg,#0d948866 1px,#fffdf6 1px) 0 0/6px 6px", "kẻ ô, xanh ngọc"],
+    ["cat", "Paper Cut", "radial-gradient(circle at 70% 30%,#fbe9b9 0 28%,transparent 29%),#1b1fc7", "chữ cắt dán, xanh dương"]];
   const giaoHienTai = () => document.documentElement.dataset.giao || "kinh";
   function datGiao(g) {
     const r = document.documentElement;
