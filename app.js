@@ -755,7 +755,8 @@
   }
 
   /* ---------------- chọn tông nền: Tối / sáng Ngà, Trà, Sương, Trắng ---------------- */
-  const TONG = [["toi", "Tối", "#0f1b30"], ["nga", "Ngà", "#efe9dc"], ["tra", "Trà", "#e3ebe4"], ["suong", "Sương", "#dfe5ee"], ["ngoc", "Ngọc", "linear-gradient(135deg,#2dd4bf,#0d9488 55%,#115e59)"], ["trang", "Trắng", "#f4f7fc"]];
+  const TONG = [["toi", "Tối", "#0f1b30", "học đêm"], ["nga", "Ngà", "#efe9dc", "dịu mắt nhất"], ["tra", "Trà", "#e3ebe4", "xanh xám"], ["suong", "Sương", "#dfe5ee", "xanh nhạt"],
+    ["ngoc", "Ngọc", "linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px) 0 0/6px 6px,linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px) 0 0/6px 6px,linear-gradient(135deg,#2dd4bf,#0d9488 55%,#115e59)", "ngọc đậm, kẻ ô"], ["trang", "Trắng", "#f4f7fc", "sáng nhất"]];
   function tongHienTai() { const r = document.documentElement; return r.dataset.theme === "dark" ? "toi" : (r.dataset.tone || "trang"); }
   function datTong(t) {
     const r = document.documentElement;
@@ -765,7 +766,7 @@
   }
   /* ---------- giao diện: Kính 3D (mặc định) / Pixel ---------- */
   const GIAO = [["kinh", "Kính 3D", "linear-gradient(135deg,#60a5fa,#4f46e5)", "trong, nổi khối"], ["pixel", "Pixel", "repeating-conic-gradient(#ffd23f 0 25%,#ff5fa2 0 50%) 0 0/10px 10px", "8-bit nhí nhảnh"],
-    ["oli", "Bảng kẻ", "linear-gradient(#16a34a66 1px,transparent 1px) 0 0/6px 6px,linear-gradient(90deg,#16a34a66 1px,#fffdf6 1px) 0 0/6px 6px", "kẻ ô vuông xanh lá"]];
+    ["oli", "Bảng kẻ", "linear-gradient(#0d948866 1px,transparent 1px) 0 0/6px 6px,linear-gradient(90deg,#0d948866 1px,#fffdf6 1px) 0 0/6px 6px", "kẻ ô, xanh ngọc"]];
   const giaoHienTai = () => document.documentElement.dataset.giao || "kinh";
   function datGiao(g) {
     const r = document.documentElement;
@@ -784,7 +785,7 @@
     const hien = tongHienTai();
     const gh = giaoHienTai();
     m.innerHTML = `<b>Giao diện</b>` + GIAO.map(([id, ten, mau, mo]) => `<button role="menuitemradio" aria-checked="${id === gh}" data-giao-chon="${id}"><i style="background:${mau}"></i>${ten}<small>${mo}</small></button>`).join("") +
-      `<b>Tông nền</b>` + TONG.map(([id, ten, mau]) => `<button role="menuitemradio" aria-checked="${id === hien}" data-tong="${id}"><i style="background:${mau}"></i>${ten}${id === "nga" ? "<small>dịu mắt nhất</small>" : ""}</button>`).join("");
+      `<b>Tông nền</b>` + TONG.map(([id, ten, mau, mo]) => `<button role="menuitemradio" aria-checked="${id === hien}" data-tong="${id}"><i style="background:${mau}"></i>${ten}<small>${mo}</small></button>`).join("");
     const r = $("#nut-nen").getBoundingClientRect();
     m.style.top = r.bottom + 8 + "px"; m.style.right = Math.max(8, innerWidth - r.right) + "px";
     document.body.append(m); m.querySelector('[aria-checked="true"]')?.focus();

@@ -5,28 +5,29 @@
    Nền tối: bảng phấn xanh, đường kẻ phấn trắng mờ. */
 
 :root[data-giao=oli]:not(#_){
-  --ol-giay:#fffdf6; --ol-ke:rgba(34,139,84,.16); --ol-ke-dam:rgba(34,139,84,.34); --ol-le:rgba(239,68,68,.45);
-  --ol-la:#16a34a; --ol-la-dam:#15803d; --ol-la-nhat:#dcfce7; --ol-muc:#14532d;
+  --ol-giay:#fffdf6; --ol-ke:rgba(13,148,136,.14); --ol-ke-dam:rgba(13,148,136,.3); --ol-le:rgba(239,68,68,.45);
+  --ol-la:#0d9488; --ol-la-dam:#0f766e; --ol-la-nhat:#ccfbf1; --ol-muc:#134e4a;
   --nen:var(--ol-giay); --giay:#ffffff;
-  --kinh:#ffffff; --kinh-dam:#ffffff; --kinh-vien:rgba(21,128,61,.22); --kinh-ke:rgba(21,128,61,.2);
-  --sang:0 0 0 transparent; --bong:0 1px 0 rgba(20,83,45,.08),0 10px 24px -14px rgba(20,83,45,.35); --bong-nho:0 1px 0 rgba(20,83,45,.08),0 6px 14px -10px rgba(20,83,45,.4);
-  --xanh-1:var(--ol-la); --xanh-2:#22c55e; --tim:#0d9488;
-  --nut-dam:linear-gradient(135deg,#22c55e,#15803d); --hao:0 10px 22px -10px rgba(22,163,74,.6);
+  --kinh:#ffffff; --kinh-dam:#ffffff; --kinh-vien:rgba(15,118,110,.22); --kinh-ke:rgba(15,118,110,.2);
+  --sang:0 0 0 transparent; --bong:0 1px 0 rgba(19,78,74,.08),0 10px 24px -14px rgba(19,78,74,.35); --bong-nho:0 1px 0 rgba(19,78,74,.08),0 6px 14px -10px rgba(19,78,74,.4);
+  --xanh-1:var(--ol-la); --xanh-2:#14b8a6; --tim:#0f766e;
+  --nut-dam:linear-gradient(135deg,#14b8a6,#0f766e); --hao:0 10px 22px -10px rgba(13,148,136,.6);
   --chinh:var(--ol-la); --chinh-nhat:var(--ol-la-nhat); --nhan:var(--ol-la);
-  --chu:#1f2d24; --phu:#5b6b60;
-  --keo-vien:#16a34a; --keo-khoi:#14532d; --keo-ruot:#ffffff; --keo-ruot2:#dcfce7;
-  --dai:linear-gradient(90deg,#166534,#15803d);
+  --chu:#1f2d2b; --phu:#5b6b69;
+  --keo-vien:#0d9488; --keo-khoi:#134e4a; --keo-ruot:#ffffff; --keo-ruot2:#ccfbf1;
+  --dai:linear-gradient(90deg,#0f766e,#0d9488);
+  --n0:rgba(15,118,110,.1); --n1:#99f6e4; --n2:#2dd4bf; --n3:#0d9488; --n4:#115e59;
   color-scheme:light}
 :root[data-giao=oli][data-tone=nga]:not([data-theme=dark]):not(#_){--ol-giay:#f6f0e2}
 :root[data-giao=oli][data-tone=suong]:not([data-theme=dark]):not(#_){--ol-giay:#eef3f8}
 :root[data-giao=oli][data-tone=tra]:not([data-theme=dark]):not(#_){--ol-giay:#eef5ef}
 :root[data-giao=oli][data-theme=dark]:not(#_){
-  --ol-giay:#1d3a2c; --ol-ke:rgba(255,255,255,.07); --ol-ke-dam:rgba(255,255,255,.14); --ol-le:rgba(252,165,165,.3);
-  --ol-la:#4ade80; --ol-la-dam:#22c55e; --ol-la-nhat:#1f4d36; --ol-muc:#052e16;
-  --giay:#234536; --kinh:#234536; --kinh-dam:#28503d; --kinh-vien:rgba(255,255,255,.12); --kinh-ke:rgba(255,255,255,.12);
+  --ol-giay:#123a37; --ol-ke:rgba(255,255,255,.07); --ol-ke-dam:rgba(255,255,255,.14); --ol-le:rgba(252,165,165,.3);
+  --ol-la:#2dd4bf; --ol-la-dam:#14b8a6; --ol-la-nhat:#134e4a; --ol-muc:#042f2e;
+  --giay:#17463f; --kinh:#17463f; --kinh-dam:#1b5049; --kinh-vien:rgba(255,255,255,.12); --kinh-ke:rgba(255,255,255,.12);
   --bong:0 14px 28px -16px rgba(0,0,0,.7); --bong-nho:0 8px 16px -10px rgba(0,0,0,.7);
-  --nut-dam:linear-gradient(135deg,#22c55e,#16a34a); --hao:0 10px 22px -10px rgba(34,197,94,.5);
-  --chu:#eef7f0; --phu:#b4cbbb; --keo-khoi:#052e16;
+  --nut-dam:linear-gradient(135deg,#14b8a6,#0d9488); --hao:0 10px 22px -10px rgba(20,184,166,.5);
+  --chu:#ecfbf8; --phu:#a9cbc5; --keo-khoi:#042f2e;
   color-scheme:dark}
 
 /* ---------- nền: kẻ ô vuông đều ---------- */
@@ -39,7 +40,7 @@
 /* ---------- đầu trang: thanh xanh ngọc ---------- */
 :root[data-giao=oli] .dau{background:linear-gradient(90deg,#0f766e,#0d9488 50%,#14b8a6)!important;border-bottom:3px solid #0b4f4a!important;box-shadow:0 8px 20px -14px rgba(4,47,46,.9)!important}
 :root[data-giao=oli] #thanh{background:linear-gradient(90deg,#0f766e,#0d9488)!important}
-:root[data-giao=oli] .the button[aria-current]{color:#15803d!important;box-shadow:0 6px 14px -8px rgba(0,0,0,.6),inset 0 -2px 0 rgba(22,163,74,.3)!important}
+:root[data-giao=oli] .the button[aria-current]{color:#0f766e!important;box-shadow:0 6px 14px -8px rgba(0,0,0,.6),inset 0 -2px 0 rgba(13,148,136,.3)!important}
 
 /* ---------- khung: tờ giấy trắng ---------- */
 :root[data-giao=oli] :is(.giay,.tq-o,.tq-mon-o,.tim-o,.chon-o){background:var(--kinh)!important;border:1.5px solid var(--kinh-vien)!important;box-shadow:var(--bong)!important}
@@ -50,16 +51,16 @@
 :root[data-giao=oli] .nut.dam{background:var(--nut-dam)!important;color:#fff!important;border-color:transparent!important}
 
 /* ---------- khung bìa (banner): nhãn vở xanh lá có ô li trắng ---------- */
-:root[data-giao=oli] .bia{background:linear-gradient(135deg,#22c55e 0%,#16a34a 40%,#166534 100%)!important;border:0!important;border-radius:16px!important;
-  box-shadow:0 2px 0 #0f3d22,0 22px 40px -22px rgba(20,83,45,.8)!important}
-:root[data-giao=oli] .bia[data-set=tung]{background:linear-gradient(135deg,#2dd4bf,#0d9488 45%,#115e59)!important}
+:root[data-giao=oli] .bia{background:linear-gradient(160deg,#2dd4bf 0%,#14b8a6 25%,#0d9488 55%,#115e59 100%)!important;border:0!important;border-radius:16px!important;
+  box-shadow:0 2px 0 #0b4f4a,0 22px 40px -22px rgba(4,47,46,.8)!important}
+:root[data-giao=oli] .bia[data-set=tung]{background:linear-gradient(160deg,#4ade80,#16a34a 45%,#166534)!important}
 :root[data-giao=oli] .bia::before{background:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px) 0 0/24px 24px!important;-webkit-mask-image:none!important;mask-image:none!important;opacity:1!important}
-:root[data-giao=oli][data-theme=dark] .bia{background:linear-gradient(135deg,#166534,#14532d 55%,#052e16)!important}
+:root[data-giao=oli][data-theme=dark] .bia{background:linear-gradient(160deg,#0f766e,#115e59 55%,#042f2e)!important}
 :root[data-giao=oli] .tq-goi{background:rgba(255,255,255,.14)!important;border:1.5px dashed rgba(255,255,255,.55)!important}
-:root[data-giao=oli] .tq-goi .nut.dam,:root[data-giao=oli] .doi-mon{background:#fff!important;color:#15803d!important}
+:root[data-giao=oli] .tq-goi .nut.dam,:root[data-giao=oli] .doi-mon{background:#fff!important;color:#0f766e!important}
 
 /* nút thường đặt trên khung bìa xanh: nền trắng chữ xanh để luôn đọc rõ */
-:root[data-giao=oli] .bia .nut:not(.dam){background:#fff!important;color:#15803d!important;border-color:transparent!important}
+:root[data-giao=oli] .bia .nut:not(.dam){background:#fff!important;color:#0f766e!important;border-color:transparent!important}
 /* ---------- tiêu đề khung: gạch chân bút dạ quang vàng ---------- */
 :root[data-giao=oli] :is(.tq-khoi h2,.chon h2,.tt-khoi h2,.giay>h2){color:var(--ol-la-dam)!important;
   background:linear-gradient(transparent 62%,rgba(253,224,71,.55) 62%,rgba(253,224,71,.55) 92%,transparent 92%) no-repeat 0 0/100% 100%;display:inline;padding:0 .15em}
@@ -76,7 +77,14 @@
 :root[data-giao=oli] :is(.tq-thanh i,.chon-thanh i,.bxh-so i){background:var(--ol-la)}
 :root[data-giao=oli] .chon-o[data-mon]::before{display:none}
 :root[data-giao=oli] .chon-bay{display:none}
-:root[data-giao=oli] ::selection{background:#fde047;color:#14532d}
+:root[data-giao=oli] ::selection{background:#fde047;color:#134e4a}
 :root[data-giao=oli] :focus-visible{outline:2.5px solid var(--ol-la)!important;outline-offset:2px}
 /* nút đang chọn (chương, bộ đề): nền xanh lá chữ trắng */
 :root[data-giao=oli] :is(.loc .nut[aria-pressed=true],.chuong .nut[aria-pressed=true]){background:var(--nut-dam)!important;color:#fff!important;border-color:transparent!important}
+
+/* các chỗ còn màu xanh dương của Kính 3D: đổi sang ngọc cho đồng bộ */
+:root[data-giao=oli] .cau-dau .tc{background:var(--nut-dam)!important;box-shadow:0 3px 0 #0b4f4a!important}
+:root[data-giao=oli] #thanh .nut{color:#0f766e!important}
+:root[data-giao=oli] #thanh .nut:hover{background:#f0fdfa!important}
+:root[data-giao=oli] .tt-tien{background:conic-gradient(#5eead4 calc(var(--p)*360deg),#ffffff33 0)!important}
+:root[data-giao=oli] .tt-tien::before{background:#115e59!important}
