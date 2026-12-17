@@ -139,18 +139,19 @@
   if (!SETS.some((x) => x.id === S.set)) S.set = "main";
   // Bộ câu hỏi đã bỏ câu lặp trong cùng bộ: chuyển tiến độ cũ (lưu theo vị trí câu) sang vị trí mới.
   // Mỗi câu giữ "idx" gốc nên tính được vị trí cũ -> mới. Bài "Ôn thi tổng hợp" dở dang không chuyển được thì bỏ.
-  // Phiên 3 (17/12/2026): bỏ câu "File của Tùng" trùng Đề cương PDF. Tiến độ phiên 2 lưu theo vị trí cũ:
-  // vị trí cũ -> idx lấy từ EXTRA.sets[tung].v2 (thứ tự idx trước khi bỏ), idx -> vị trí mới. Các bộ khác giữ nguyên.
-  const PHIEN_IDX = 3;
+  // Phiên 3 (17/12/2026): bỏ câu "File của Tùng" trùng Đề cương PDF. Phiên 4: tạo phương án A–D cho câu chỉ có đề
+  // (thêm vài câu Tùng được nhận ra là trùng và bị bỏ). Chỉ bộ Tùng đổi: tiến độ phiên 2/3 lưu theo vị trí cũ,
+  // vị trí cũ -> idx lấy từ EXTRA.sets[tung].lop[phiên], idx -> vị trí mới. Các bộ khác giữ nguyên.
+  const PHIEN_IDX = 4;
   function chuyenChiSo(x) {
     if (!x || x.vIdx === PHIEN_IDX) return x;
-    const tuV2 = x.vIdx === 2;
+    const tuV2 = x.vIdx === 2 || x.vIdx === 3, lopCu = ((SETS.find((y) => y.id === "tung") || {}).lop || {})[x.vIdx] || {};
     const bang = (key) => {
       const [cid, set] = key.split("|"), c = D.chapters.find((y) => y.id === cid);
       if (!c || !SETS.some((y) => y.id === set)) return null;
       const qs = quizOf(c, set);
       if (tuV2) {
-        const cu = set === "tung" && ((SETS.find((y) => y.id === "tung") || {}).v2 || {})[cid]; if (!cu) return null;
+        const cu = set === "tung" && lopCu[cid]; if (!cu) return null;
         const moi = {}; qs.forEach((q, i) => { moi[q.idx] = i; });
         const m = {}; cu.forEach((idx, p) => { if (moi[idx] !== undefined) m[p] = moi[idx]; }); return m;
       }
@@ -159,7 +160,7 @@
     };
     const doi = (o, m) => { const r = {}; for (const k in o || {}) if (m[k] !== undefined) r[m[k]] = o[k]; return r; };
     for (const k of Object.keys(x.bai || {})) {
-      if (/^(TH|TL|HS)\|/.test(k)) { if (k.startsWith("TH|") && !x.bai[k].xong && !tuV2) delete x.bai[k]; continue; } // phiên 3 không đổi đề tổng hợp
+      if (/^(TH|TL|HS)\|/.test(k)) { if (k.startsWith("TH|") && (!x.bai[k].xong || tuV2)) delete x.bai[k]; continue; } // phiên 4 thêm câu vào đề tổng hợp: bỏ lượt cũ (kết quả từng câu đã ghi về chương gốc)
       const m = bang(k); if (!m) continue;
       const b = x.bai[k], cu = (b.ds || [])[b.i];
       b.ds = (b.ds || []).map((i) => m[i]).filter((i) => i !== undefined);
@@ -895,7 +896,8 @@
       }
     }
     if (hien || ((q.memo || q.open) && (v || b.xong))) {
-      if (q.aiAns) h += `<p class="ghi-chu-dap ai">${IC.ai}Đáp án do trợ lý chọn vì file gốc không đánh dấu. Nên đối chiếu giáo trình.</p>`;
+      if (q.aiOpts) h += `<p class="ghi-chu-dap ai">${IC.ai}File gốc chỉ có đề${q.aiAns ? "" : " và đáp án"}: phương án ${q.tf ? "Đúng/Sai" : "A–D"} do trợ lý soạn${q.aiAns ? ", đáp án cũng do trợ lý chọn" : ""}. Nên đối chiếu giáo trình.</p>`;
+      else if (q.aiAns) h += `<p class="ghi-chu-dap ai">${IC.ai}Đáp án do trợ lý chọn vì file gốc không đánh dấu. Nên đối chiếu giáo trình.</p>`;
       if (q.canh) h += `<p class="ghi-chu-dap canh">${IC.canh}${esc(q.canh)}</p>`;
       if (q.dup && q.dup.some((d) => d.lech)) h += `<p class="ghi-chu-dap canh">${IC.canh}Câu trùng ở bộ khác có đáp án khác: ${q.dup.filter((d) => d.lech).map((d) => esc(tenDup(d))).join("; ")}. Nên kiểm tra lại.</p>`;
     }
