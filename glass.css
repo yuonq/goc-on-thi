@@ -340,7 +340,7 @@ svg.ic{overflow:visible;filter:drop-shadow(0 2px 3px rgba(30,27,75,.18))}
 .bxh-dau{display:flex;gap:12px 20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .bxh-dau h2{margin:0 0 2px}.bxh-loc{display:flex;gap:8px;flex-wrap:wrap}
 .bxh-ds{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
-.bxh-ds li{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(120px,190px) 64px;gap:12px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--kinh-dam);border:1px solid var(--kinh-vien)}
+.bxh-ds li{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(120px,220px);gap:12px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--kinh-dam);border:1px solid var(--kinh-vien)}
 .bxh-ds li.bxh-trong,.bxh-ds li.bxh-cach{display:block;text-align:center;color:var(--phu);background:none;border:0}
 .bxh-hang{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--chinh-nhat);color:var(--chinh);font:700 .9rem "Space Grotesk",sans-serif}
 .top1 .bxh-hang{background:#fde047;color:#713f12}.top2 .bxh-hang{background:#e2e8f0;color:#334155}.top3 .bxh-hang{background:#fdba74;color:#7c2d12}
@@ -351,7 +351,7 @@ svg.ic{overflow:visible;filter:drop-shadow(0 2px 3px rgba(30,27,75,.18))}
 .bxh-ds li.toi{border-color:var(--xanh-1);box-shadow:0 0 0 2px color-mix(in srgb,var(--xanh-1) 35%,transparent)}
 .bxh-chan{display:flex;gap:10px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px;font-size:.9rem;color:var(--phu)}
 .bxh-chan b{color:var(--chu)}
-@media(max-width:620px){.bxh-ds li{grid-template-columns:32px minmax(0,1fr) 56px;gap:8px}.bxh-so{grid-column:2/4;grid-row:2}.bxh-pt{grid-row:1;grid-column:3}}
+@media(max-width:620px){.bxh-ds li{grid-template-columns:32px minmax(0,1fr);gap:8px}.bxh-so{grid-column:2;grid-row:2}}
 .bxh-ten{display:flex;align-items:center;gap:10px}
 .bxh-av{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 0;background:#fff;border:2px solid var(--kinh-vien);image-rendering:pixelated}
 .bxh-av.rieng{background:#dbe7ff;image-rendering:auto}

@@ -139,22 +139,31 @@
   if (!SETS.some((x) => x.id === S.set)) S.set = "main";
   // Bộ câu hỏi đã bỏ câu lặp trong cùng bộ: chuyển tiến độ cũ (lưu theo vị trí câu) sang vị trí mới.
   // Mỗi câu giữ "idx" gốc nên tính được vị trí cũ -> mới. Bài "Ôn thi tổng hợp" dở dang không chuyển được thì bỏ.
-  const PHIEN_IDX = 2;
+  // Phiên 3 (17/12/2026): bỏ câu "File của Tùng" trùng Đề cương PDF. Tiến độ phiên 2 lưu theo vị trí cũ:
+  // vị trí cũ -> idx lấy từ EXTRA.sets[tung].v2 (thứ tự idx trước khi bỏ), idx -> vị trí mới. Các bộ khác giữ nguyên.
+  const PHIEN_IDX = 3;
   function chuyenChiSo(x) {
     if (!x || x.vIdx === PHIEN_IDX) return x;
+    const tuV2 = x.vIdx === 2;
     const bang = (key) => {
       const [cid, set] = key.split("|"), c = D.chapters.find((y) => y.id === cid);
       if (!c || !SETS.some((y) => y.id === set)) return null;
       const qs = quizOf(c, set);
+      if (tuV2) {
+        const cu = set === "tung" && ((SETS.find((y) => y.id === "tung") || {}).v2 || {})[cid]; if (!cu) return null;
+        const moi = {}; qs.forEach((q, i) => { moi[q.idx] = i; });
+        const m = {}; cu.forEach((idx, p) => { if (moi[idx] !== undefined) m[p] = moi[idx]; }); return m;
+      }
       if (qs.every((q, i) => q.idx === undefined || q.idx === i)) return null;
       const m = {}; qs.forEach((q, i) => { m[q.idx] = i; }); return m;
     };
     const doi = (o, m) => { const r = {}; for (const k in o || {}) if (m[k] !== undefined) r[m[k]] = o[k]; return r; };
     for (const k of Object.keys(x.bai || {})) {
-      if (/^(TH|TL|HS)\|/.test(k)) { if (k.startsWith("TH|") && !x.bai[k].xong) delete x.bai[k]; continue; }
+      if (/^(TH|TL|HS)\|/.test(k)) { if (k.startsWith("TH|") && !x.bai[k].xong && !tuV2) delete x.bai[k]; continue; } // phiên 3 không đổi đề tổng hợp
       const m = bang(k); if (!m) continue;
       const b = x.bai[k], cu = (b.ds || [])[b.i];
       b.ds = (b.ds || []).map((i) => m[i]).filter((i) => i !== undefined);
+      if (!b.ds.length) { delete x.bai[k]; continue; } // mọi câu của lượt đều đã bị bỏ
       b.tl = doi(b.tl, m); b.co = doi(b.co, m); b.tron = doi(b.tron, m);
       const moiI = cu !== undefined && m[cu] !== undefined ? b.ds.indexOf(m[cu]) : Math.min(b.i || 0, b.ds.length - 1);
       b.i = Math.max(0, moiI);
@@ -401,10 +410,8 @@
         <div class="tq-mon-o them"><b>+ Môn mới</b><span>Gửi file đề cương / trắc nghiệm của môn khác để thêm vào đây.</span></div></div></section></div>`;
   }
   function veBxh() { // khung bảng xếp hạng; dongbo.js đổ dữ liệu vào .bxh-ds sau mỗi lần vẽ
-    const theo = localStorage.getItem("tctt_bxh") === "pt" ? "pt" : "lam";
     return `<section class="giay tq-khoi tq-bxh" id="bxh"><div class="bxh-dau"><div><h2>Bảng xếp hạng</h2>
-      <p class="nho">Mọi người đăng nhập đều có tên trên bảng (bằng biệt danh, không hiện email). Xếp theo tỉ lệ đúng: cần làm từ 20 câu.</p></div>
-      <div class="loc bxh-loc" role="group" aria-label="Xếp theo"><button class="nut" data-bxh="lam" aria-pressed="${theo === "lam"}">Số câu đã làm</button><button class="nut" data-bxh="pt" aria-pressed="${theo === "pt"}">Tỉ lệ đúng</button></div></div>
+      <p class="nho">Xếp theo số câu đã làm. Mọi người đăng nhập đều có tên trên bảng (bằng biệt danh, không hiện email).</p></div></div>
       <ol class="bxh-ds"><li class="bxh-trong">${/^https?:$/.test(location.protocol) ? "Đang tải bảng xếp hạng…" : "Bảng xếp hạng chỉ xem được trên bản online."}</li></ol>
       <div class="bxh-chan"></div></section>`;
   }

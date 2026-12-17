@@ -85,8 +85,8 @@
     try {
       const { F, db } = await nap();
       const q = (f) => F.getDocs(F.query(F.collection(db, "bxh"), F.orderBy(f, "desc"), F.limit(200)));
-      const [a, b] = await Promise.all([q("lam"), q("pt")]);
-      const m = new Map(); for (const d of [...a.docs, ...b.docs]) m.set(d.id, { id: d.id, ...d.data() });
+      const a = await q("lam");
+      const m = new Map(); for (const d of a.docs) m.set(d.id, { id: d.id, ...d.data() });
       bxhDs = [...m.values()]; bxhLuc = Date.now();
     } catch (e) { bxhDs = bxhDs || []; bxhLuc = Date.now(); console.warn("bxh", e); }
     bxhDangTai = false; veBxh();
@@ -110,21 +110,18 @@
   function veBxh() {
     const ol = document.querySelector("#bxh .bxh-ds"), chan = document.querySelector("#bxh .bxh-chan"); if (!ol) return;
     const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    const theo = localStorage.getItem("tctt_bxh") === "pt" ? "pt" : "lam";
     let ds = (bxhDs || []).filter((x) => x.lam > 0);
     if (nguoi) { // dòng của mình lấy số mới nhất trên máy, khỏi chờ tải lại
       const k = window.TCTT.tongKet(), toi = { id: nguoi.uid, ten: tenCuaToi(), lam: k.lam, dung: k.dung, tong: k.tong, pt: k.lam ? Math.round((k.dung / k.lam) * 1000) / 10 : 0 };
       ds = ds.filter((x) => x.id !== nguoi.uid); if (toi.lam > 0) ds.push(toi);
     }
-    if (theo === "pt") ds = ds.filter((x) => x.lam >= 20).sort((a, b) => b.pt - a.pt || b.lam - a.lam);
-    else ds.sort((a, b) => b.lam - a.lam || b.pt - a.pt);
+    ds.sort((a, b) => b.lam - a.lam || (a.t?.seconds ?? 0) - (b.t?.seconds ?? 0)); // chỉ xếp theo số câu đã làm; bằng nhau thì ai đạt trước đứng trên
     const viTri = nguoi ? ds.findIndex((x) => x.id === nguoi.uid) : -1;
     const dong = (x, i) => `<li class="${x.id === nguoi?.uid ? "toi" : ""}${i < 3 ? " top top" + (i + 1) : ""}"><span class="bxh-hang">${i + 1}</span>
       <span class="bxh-ten"><img class="bxh-av${AV_RIENG[x.id] ? " rieng" : ""}" src="${avatar(x.id)}" alt="" loading="lazy">${esc(x.ten)}${x.id === nguoi?.uid ? " <small>(bạn)</small>" : ""}</span>
-      <span class="bxh-so"><b>${x.lam}</b>/${x.tong} câu<i style="--p:${x.tong ? Math.min(1, x.lam / x.tong) : 0}"></i></span>
-      <span class="bxh-pt">${x.pt}%<small>đúng</small></span></li>`;
+      <span class="bxh-so"><b>${x.lam}</b>/${x.tong} câu<i style="--p:${x.tong ? Math.min(1, x.lam / x.tong) : 0}"></i></span></li>`;
     if (bxhDs === null) ol.innerHTML = `<li class="bxh-trong">Đang tải bảng xếp hạng…</li>`;
-    else if (!ds.length) ol.innerHTML = `<li class="bxh-trong">${theo === "pt" ? "Chưa ai làm đủ 20 câu." : "Chưa có ai trên bảng. Đăng nhập và làm vài câu để mở màn!"}</li>`;
+    else if (!ds.length) ol.innerHTML = `<li class="bxh-trong">Chưa có ai trên bảng. Đăng nhập và làm vài câu để mở màn!</li>`;
     else ol.innerHTML = ds.slice(0, 20).map(dong).join("") + (viTri >= 20 ? `<li class="bxh-cach">…</li>` + dong(ds[viTri], viTri) : "");
     if (chan) chan.innerHTML = nguoi
       ? `<span>Tên trên bảng: <b>${esc(tenCuaToi())}</b></span><button class="nut" data-bxh-ten>Đổi biệt danh</button>`
@@ -133,11 +130,8 @@
   window.__bxhVe = () => { veBxh(); if (Date.now() - bxhLuc > 60000) taiBxh(); };
   window.__bxhThu = (ds) => { bxhDs = ds; bxhLuc = Date.now(); veBxh(); }; // chỉ để kiểm thử giao diện với dữ liệu mẫu
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-bxh],[data-bxh-ten],[data-bxh-vao]"); if (!t) return;
-    if (t.dataset.bxh) {
-      localStorage.setItem("tctt_bxh", t.dataset.bxh);
-      t.parentElement.querySelectorAll("[data-bxh]").forEach((b) => b.setAttribute("aria-pressed", String(b === t))); veBxh();
-    } else if ("bxhVao" in t.dataset) nut.click();
+    const t = e.target.closest("[data-bxh-ten],[data-bxh-vao]"); if (!t) return;
+    if ("bxhVao" in t.dataset) nut.click();
     else moTen();
   });
   const hopTen = document.createElement("dialog"); hopTen.className = "hop-tk giay"; document.body.append(hopTen);
