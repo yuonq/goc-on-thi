@@ -104,6 +104,12 @@
 :root[data-giao=oli] .chu-px i:nth-of-type(even){transform:rotate(4deg) translateY(-2px)}
 :root[data-giao=oli] .chu-px i:nth-of-type(n+4):nth-of-type(-n+5){color:#ccfbf1}
 :root[data-giao=oli] .hieu:hover .chu-px i{transform:translateY(-3px)}
+/* logo chuyển động: chữ dập dềnh như sóng (lệch nhịp theo --n), quyển sách lắc như thuyền. Dùng translate/rotate riêng để không đè độ nghiêng đặt bằng transform */
+:root[data-giao=oli] .chu-px i{animation:ol-song 2.8s ease-in-out calc(var(--n) * .18s - 3s) infinite;will-change:translate,rotate}
+:root[data-giao=oli] .chu-px svg{animation:ol-thuyen 4.2s ease-in-out infinite}
+@keyframes ol-song{0%,100%{translate:0 3px;rotate:-3deg}50%{translate:0 -5px;rotate:3deg}}
+@keyframes ol-thuyen{0%,100%{translate:0 1px;rotate:-6deg}50%{translate:0 -3px;rotate:8deg}}
+@media(prefers-reduced-motion:reduce){:root[data-giao=oli] .chu-px :is(i,svg){animation:none}}
 @media(max-width:720px){:root[data-giao=oli] .chu-px{font-size:1.7rem}:root[data-giao=oli] .chu-px svg{width:30px;height:30px;margin-right:6px}}
 
 /* biểu tượng kẹo: viền xanh→tím, ruột xanh dương, bóng chàm  =>  viền ngọc, ruột ngọc nhạt, bóng ngọc sẫm
