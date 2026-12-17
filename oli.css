@@ -180,3 +180,6 @@
 :root[data-giao=oli][data-theme=dark] .chon-them:not(#_){background:rgba(23,70,63,.5)!important;border-color:#2dd4bf88!important}
 :root[data-giao=oli][data-theme=dark] .chon-them *:not(#_){color:#ccfbf1!important}
 :root[data-giao=oli][data-theme=dark]{background:#123a37}
+/* màn kết quả trên khung vàng: điểm (8,1/10) và các số Đúng/Sai… chữ trắng viền nâu như tiêu đề, không để đen chìm */
+:root[data-giao=oli] .kq :is(.so b,.so small,dd):not(#_):not(#__){color:#fff!important;-webkit-text-stroke:.1em #b45309;paint-order:stroke fill;text-shadow:.03em .05em 0 #78350f,.06em .1em 0 #78350f!important}
+:root[data-giao=oli] .kq .so b:not(#_):not(#__){-webkit-text-stroke-width:.08em}
