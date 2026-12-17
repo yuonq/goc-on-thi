@@ -74,6 +74,7 @@
       },
     };
     return (ten, ...x) => {
+      try { window.PX_VUI && window.PX_VUI(ten, ...x); } catch {} // nhân vật pixel phản ứng (pixel-vui.js), chạy cả khi tắt tiếng
       if (localStorage.getItem("tctt_am") === "tat") return;
       const B = document.documentElement.dataset.giao === "pixel" ? PX : P;
       try { B[ten] && B[ten](...x); } catch {}
