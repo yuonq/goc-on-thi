@@ -142,11 +142,15 @@
   // Phiên 3 (17/12/2026): bỏ câu "File của Tùng" trùng Đề cương PDF. Phiên 4: tạo phương án A–D cho câu chỉ có đề
   // (thêm vài câu Tùng được nhận ra là trùng và bị bỏ). Chỉ bộ Tùng đổi: tiến độ phiên 2/3 lưu theo vị trí cũ,
   // vị trí cũ -> idx lấy từ EXTRA.sets[tung].lop[phiên], idx -> vị trí mới. Các bộ khác giữ nguyên.
-  const PHIEN_IDX = 4;
+  // Phiên 5: thêm câu mới vào CUỐI các chương Đề leak (file 197C) -> vị trí câu trong chương không đổi,
+  // chỉ đề ghép nhiều chương (TH, TL) bị lệch: bỏ lượt cũ của hai đề này.
+  const PHIEN_IDX = 5;
   function chuyenChiSo(x) {
     if (!x || x.vIdx === PHIEN_IDX) return x;
+    const chiThem = x.vIdx === 4;
     const tuV2 = x.vIdx === 2 || x.vIdx === 3, lopCu = ((SETS.find((y) => y.id === "tung") || {}).lop || {})[x.vIdx] || {};
     const bang = (key) => {
+      if (chiThem) return null;
       const [cid, set] = key.split("|"), c = D.chapters.find((y) => y.id === cid);
       if (!c || !SETS.some((y) => y.id === set)) return null;
       const qs = quizOf(c, set);
@@ -160,7 +164,7 @@
     };
     const doi = (o, m) => { const r = {}; for (const k in o || {}) if (m[k] !== undefined) r[m[k]] = o[k]; return r; };
     for (const k of Object.keys(x.bai || {})) {
-      if (/^(TH|TL|HS)\|/.test(k)) { if (k.startsWith("TH|") && (!x.bai[k].xong || tuV2)) delete x.bai[k]; continue; } // phiên 4 thêm câu vào đề tổng hợp: bỏ lượt cũ (kết quả từng câu đã ghi về chương gốc)
+      if (/^(TH|TL|HS)\|/.test(k)) { if ((k.startsWith("TH|") && (!x.bai[k].xong || tuV2 || chiThem)) || (k.startsWith("TL|") && (tuV2 || chiThem))) delete x.bai[k]; continue; } // phiên 4 thêm câu vào đề tổng hợp: bỏ lượt cũ (kết quả từng câu đã ghi về chương gốc)
       const m = bang(k); if (!m) continue;
       const b = x.bai[k], cu = (b.ds || [])[b.i];
       b.ds = (b.ds || []).map((i) => m[i]).filter((i) => i !== undefined);
