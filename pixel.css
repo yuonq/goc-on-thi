@@ -215,74 +215,62 @@
 :root[data-giao=pixel] .menu-tong i{border:3px solid var(--px-muc)!important;box-shadow:none!important}
 :root[data-giao=pixel] :is(.huy-bao,.goi-y) b{font-family:var(--f-tieu)!important;font-weight:400!important}
 
-/* ---------- dưới đáy: dải cỏ + sân khấu cho 2 nhân vật (pixel-vui.js) ---------- */
-.px-dat,.px-troi{display:none}
-:root[data-giao=pixel]{--px-nv-h:76px}
+/* ---------- dưới đáy: dải cỏ + góc học tập của hai bạn (pixel-vui.js, ảnh cắt bằng _tools/cat_goc.py) ---------- */
+.px-dat,.px-lop{display:none}
+:root[data-giao=pixel]{--px-goc-h:150px}
 :root[data-giao=pixel] .px-dat{display:block;position:fixed;left:6px;right:6px;bottom:6px;height:var(--px-dat-h);z-index:55;pointer-events:none;
   background:var(--px-u-dat) 0 0/32px 36px repeat-x;border-top:3px solid var(--px-muc)}
-:root[data-giao=pixel] .px-dat::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:calc(var(--px-nv-h) + 22px);
-  background:linear-gradient(to top,var(--px-nen) 45%,transparent);pointer-events:none}
-:root[data-giao=pixel] body{padding-bottom:calc(var(--px-dat-h) + var(--px-nv-h) + 20px)!important}
-:root[data-giao=pixel] .px-san{position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:200px;overflow:hidden}
-:root[data-giao=pixel] :is(.px-vai,.px-vat){position:absolute;left:0;bottom:0}
-:root[data-giao=pixel] .px-than{position:relative}
-/* nhân vật: dải 4 khung bước (img/px-*-di.png, sinh bởi _tools/cat_nhanvat.py); --ti = rộng/cao một khung */
-:root[data-giao=pixel] .px-hinh{display:block;--rong:calc(var(--px-nv-h) * var(--ti));width:var(--rong);height:var(--px-nv-h);
-  background:var(--anh) 0 0/calc(var(--rong) * 4) 100% no-repeat;image-rendering:auto}
-:root[data-giao=pixel] .px-nu .px-hinh{--ti:.4133;--anh:url(img/px-nu-di.png)}
-:root[data-giao=pixel] .px-nam .px-hinh{--ti:.3933;--anh:url(img/px-nam-di.png)}
-:root[data-giao=pixel] .chay .px-hinh{animation:px-buoc-nv .5s steps(4) infinite}
-:root[data-giao=pixel] .chay-nhanh .px-hinh{animation:px-buoc-nv .32s steps(4) infinite}
-@keyframes px-buoc-nv{to{background-position-x:calc(var(--rong) * -4)}}
-/* súng đồ chơi: chỉ hiện khi đang bắn */
-:root[data-giao=pixel] .px-sung{display:none;position:absolute;right:-14px;top:44%;width:24px;height:12px;background:var(--px-u-sung) 0 0/24px 12px}
-:root[data-giao=pixel] .cam-sung .px-sung{display:block;animation:px-giat-sung .45s steps(2) infinite}
-@keyframes px-giat-sung{50%{transform:translateX(-3px)}}
-/* khủng long */
-:root[data-giao=pixel] .px-kl-hinh{display:block;width:72px;height:60px;background:var(--px-u-kl) 0 0/144px 60px}
-:root[data-giao=pixel] .px-kl.chay .px-kl-hinh,:root[data-giao=pixel] .px-kl.chay-nhanh .px-kl-hinh{animation:px-buoc-kl .22s steps(2) infinite}
-@keyframes px-buoc-kl{to{background-position:-144px 0}}
-/* bong bóng thoại */
-:root[data-giao=pixel] .px-noi{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-30%);white-space:nowrap;
-  font:400 .9rem/1.2 var(--f-tieu);color:#1f2340;background:#fff;border:3px solid var(--px-muc);padding:4px 8px;box-shadow:3px 3px 0 var(--px-muc);
-  animation:px-noi-vao .25s steps(3)}
-:root[data-giao=pixel] .px-noi::after{content:"";position:absolute;left:14px;top:100%;width:8px;height:8px;background:#fff;border:3px solid var(--px-muc);border-top:0;border-left:0;
-  transform:translateY(-4px) rotate(45deg) scale(.8)}
-:root[data-giao=pixel] .px-vai .px-noi{bottom:calc(var(--px-nv-h) + 12px)}
-:root[data-giao=pixel] .px-kl .px-noi{bottom:72px;background:var(--px-do);color:#fff}
-:root[data-giao=pixel] .px-kl .px-noi::after{background:var(--px-do)}
-@keyframes px-noi-vao{from{transform:translateX(-30%) translateY(8px);opacity:0}}
-/* vật phụ */
-:root[data-giao=pixel] .px-chan svg.ic{width:40px;height:40px;display:block}
-:root[data-giao=pixel] .px-slime{width:44px;height:28px;background:var(--px-u-slime) 0 0/44px 28px;animation:px-nhun .5s steps(2) infinite}
-:root[data-giao=pixel] .px-slime.do{background-image:var(--px-u-slime2)}
-:root[data-giao=pixel] .px-dan{width:10px;height:6px;bottom:calc(var(--px-nv-h) * .48);background:var(--px-vang);border:2px solid var(--px-muc)}
-:root[data-giao=pixel] .px-diem{bottom:40px;font:400 1.1rem/1 var(--f-tieu);color:#1f2340;background:var(--px-vang);border:3px solid var(--px-muc);padding:3px 6px;
-  animation:px-bay-len .9s steps(6) forwards}
-:root[data-giao=pixel] .px-tim-to{bottom:calc(var(--px-nv-h) + 4px);width:28px;height:28px;background:var(--px-u-tim) 0 0/28px 28px;animation:px-bay-len 1.3s steps(8) forwards}
-@keyframes px-bay-len{0%{margin-bottom:0;opacity:0}15%{opacity:1}80%{opacity:1}100%{margin-bottom:46px;opacity:0}}
-:root[data-giao=pixel] .px-troi{display:block;position:absolute;top:92px;right:6px;width:96px;height:96px;z-index:-1;pointer-events:none;
-  background:var(--px-u-troi) 0 0/96px 96px;will-change:transform;animation:px-troi 3s steps(2) infinite}
-@keyframes px-troi{50%{transform:translateY(-6px)}}
-:root[data-giao=pixel][data-theme=dark] .px-troi{filter:grayscale(1) brightness(1.3);opacity:.6}  /* ban đêm: thành trăng */
+:root[data-giao=pixel] body{padding-bottom:calc(var(--px-dat-h) + var(--px-goc-h) + 12px)!important}
+/* mỗi góc là một ảnh tĩnh, chỉ dao động tại chỗ */
+:root[data-giao=pixel] .px-lop{display:block;position:fixed;left:6px;right:6px;bottom:calc(6px + var(--px-dat-h) - 10px);height:0;z-index:-1;pointer-events:none}
+:root[data-giao=pixel] .px-goc{position:absolute;bottom:0;height:var(--px-goc-h);aspect-ratio:var(--ti)}
+:root[data-giao=pixel] .px-goc-nu{left:10px;--ti:.95}
+:root[data-giao=pixel] .px-goc-nam{right:10px;--ti:.9346}
+:root[data-giao=pixel] .px-cho{left:calc(10px + var(--px-goc-h) * .95 + 6px);height:calc(var(--px-goc-h) * .72);--ti:.9227}
+:root[data-giao=pixel] .px-anh{position:absolute;inset:0;background:center/contain no-repeat;transform-origin:50% 100%;will-change:transform}
+:root[data-giao=pixel] .px-goc-nu .px-anh{background-image:url(img/px-goc-nu.png);animation:px-tho 4.2s ease-in-out infinite}
+:root[data-giao=pixel] .px-goc-nam .px-anh{background-image:url(img/px-goc-nam.png);animation:px-tho 4.6s ease-in-out -2s infinite}
+:root[data-giao=pixel] .px-cho .px-anh{background-image:url(img/px-cho.png);animation:px-cho 1.8s steps(2) infinite}
+@keyframes px-tho{50%{transform:scaleY(1.012)}}
+@keyframes px-cho{50%{transform:translateY(-2px)}}
+:root[data-giao=pixel] .px-cho.nhay .px-anh{animation:px-cho-nhay .6s steps(4)}
+:root[data-giao=pixel] .px-cho.lac .px-anh{animation:px-cho-lac .6s steps(6)}
+@keyframes px-cho-nhay{40%{transform:translateY(-16px)}}
+@keyframes px-cho-lac{20%,60%{transform:rotate(-4deg)}40%,80%{transform:rotate(4deg)}}
+/* ánh đèn bàn, hơi bốc từ cốc, sao lấp lánh */
+:root[data-giao=pixel] .px-den{position:absolute;width:44%;aspect-ratio:1;translate:-50% -30%;border-radius:50%;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,224,130,.55),rgba(255,224,130,0) 65%);animation:px-den 3.4s ease-in-out infinite}
+@keyframes px-den{50%{opacity:.45}}
+:root[data-giao=pixel] .px-hoi{position:absolute;width:3px;height:6px;background:#fff;box-shadow:0 0 0 1px rgba(31,35,64,.25);opacity:0;animation:px-hoi 2.4s steps(6) infinite}
+@keyframes px-hoi{0%{opacity:0;transform:translateY(0)}30%{opacity:.9}100%{opacity:0;transform:translateY(-14px)}}
+:root[data-giao=pixel] .px-sao{position:absolute;width:15px;height:15px;translate:-50% -50%;background:var(--px-u-sao) 0 0/15px 15px;animation:px-sao 3.4s steps(2) infinite}
+@keyframes px-sao{0%,60%{opacity:0;transform:scale(.6)}70%,90%{opacity:1;transform:scale(1)}}
+/* phản ứng khi làm bài */
+:root[data-giao=pixel] .px-noi{position:absolute;translate:-50% 0;white-space:nowrap;
+  font:400 .9rem/1.2 var(--f-tieu);color:#1f2340;background:#fff;border:3px solid var(--px-muc);padding:3px 8px;box-shadow:3px 3px 0 var(--px-muc);
+  animation:px-noi 1.1s steps(6) forwards}
+@keyframes px-noi{0%{opacity:0;transform:translateY(6px)}15%,80%{opacity:1;transform:none}100%{opacity:0}}
+:root[data-giao=pixel] .px-tim-to{position:absolute;width:28px;height:28px;translate:-50% 0;background:var(--px-u-tim) 0 0/28px 28px;animation:px-bay-len 1.4s steps(8) forwards}
+@keyframes px-bay-len{0%{transform:none;opacity:0}15%,75%{opacity:1}100%{transform:translateY(-40px);opacity:0}}
+:root[data-giao=pixel][data-theme=dark] .px-den{background:radial-gradient(circle,rgba(255,214,102,.8),rgba(255,214,102,0) 65%)}
 :root[data-giao=pixel] .phao-cv{z-index:56}
 
 /* ---------- chuyển động bậc thang ---------- */
 :root[data-giao=pixel] :is(#man.vao>*,.vao-phai,.vao-trai,.o.no,.o.lac,.cau.vui,.cau.buon,.giai.truot,.huy-bao,.goi-y){animation-timing-function:steps(4)!important}
 @media(prefers-reduced-motion:reduce){
-  :root[data-giao=pixel] :is(.chu-px i,.keo-c,svg.ic,.px-troi,.px-dat *){animation:none!important}
-  :root[data-giao=pixel] .px-san{display:none}
+  :root[data-giao=pixel] :is(.chu-px i,.keo-c,svg.ic,.px-dat *,.px-lop *){animation:none!important}
+  :root[data-giao=pixel] :is(.px-hoi,.px-sao){display:none}
   :root[data-giao=pixel] body::before{animation:none!important}}
 @media(max-width:720px){
-  :root[data-giao=pixel]{--px-dat-h:24px;--px-nv-h:54px}
+  :root[data-giao=pixel]{--px-dat-h:24px;--px-goc-h:84px}
   :root[data-giao=pixel] .px-noi{font-size:.75rem}
+  :root[data-giao=pixel] .px-sao{display:none}
   :root[data-giao=pixel] body::after{border-width:4px}
   :root[data-giao=pixel] .px-dat{left:4px;right:4px;bottom:4px;background-size:22px 24px}
-  :root[data-giao=pixel] .px-troi{display:none}
   :root[data-giao=pixel] .chu-px{font-size:1.6rem;padding:8px 8px 8px 0}:root[data-giao=pixel] .px-logo-ic{width:26px!important;height:26px!important;margin-right:6px}
   :root[data-giao=pixel] .the button{font-size:.85rem!important}
   :root[data-giao=pixel] .cau-dau .nut{font-size:0!important}}
-@media print{:root[data-giao=pixel] :is(.px-dat,.px-troi){display:none!important}:root[data-giao=pixel] body::after{display:none!important}}
+@media print{:root[data-giao=pixel] :is(.px-dat,.px-lop){display:none!important}:root[data-giao=pixel] body::after{display:none!important}}
 /* bảng xếp hạng */
 :root[data-giao=pixel] .bxh-ds li:not(.bxh-trong):not(.bxh-cach){background:var(--px-mat)!important;border:3px solid var(--px-muc)!important;box-shadow:3px 3px 0 var(--px-muc)!important}
 :root[data-giao=pixel] .bxh-ds li.toi{background:var(--px-xanh-nhat)!important}
