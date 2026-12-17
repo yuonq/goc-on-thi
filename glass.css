@@ -398,5 +398,27 @@ a.tq-mon-o{text-decoration:none;color:inherit;cursor:pointer}a.tq-mon-o:hover{bo
   color:#1e3a8a;background:#fff;box-shadow:0 6px 18px -6px rgba(15,23,42,.45),inset 0 -2px 0 rgba(30,58,138,.12);transition:transform .15s,box-shadow .15s}
 .doi-mon b{font-weight:800;font-size:1.15rem}
 .doi-mon span{font-size:1.3rem;line-height:1;transition:transform .15s}
-.doi-mon:hover{transform:translateY(-2px);box-shadow:0 10px 22px -8px rgba(15,23,42,.55)}.doi-mon:hover span{transform:translateX(4px)}
+.doi-mon:hover{transform:translateY(-2px);box-shadow:0 10px 22px -8px rgba(15,23,42,.55)}.doi-mon:hover span{transform:translateX(-4px)}
 @media(max-width:620px){.doi-mon{font-size:1rem;padding:10px 16px}.doi-mon b{font-size:1.06rem}}
+/* màn hình chính "Chọn môn học" (chon_mon.html -> index.html) */
+.trang-chon .dau .hieu{text-decoration:none;color:inherit}
+.chon-mon{max-width:880px;margin:0 auto;padding:28px 20px 120px}
+.chon-bia{display:block;text-align:center;padding:38px 28px}
+.chon-bia h1{font-size:clamp(1.9rem,4.6vw,2.9rem);margin:6px 0 10px}
+.chon-bia p{opacity:.92;margin:0 auto;max-width:560px}
+.chon-luoi{display:grid;gap:16px;margin-top:22px}
+.chon-o{position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ic chu di" "ic tien di";align-items:center;gap:6px 18px;
+  padding:20px 24px;border-radius:22px;text-decoration:none;color:inherit;background:var(--kinh);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  border:1.5px solid var(--kinh-ke);box-shadow:var(--sang),var(--hao);transition:transform .18s,border-color .18s,box-shadow .18s}
+.chon-o[data-mon]:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--m) 60%,transparent)}
+.chon-o[data-mon]:hover .chon-di{transform:translateX(5px);background:var(--m);color:#fff}
+.chon-ic{grid-area:ic;width:64px;height:64px;display:grid;place-items:center;border-radius:18px;background:color-mix(in srgb,var(--m) 16%,transparent)}
+.chon-ic svg{width:42px;height:42px}
+.chon-chu{grid-area:chu;display:grid;gap:3px}.chon-chu b{font-size:1.35rem;font-family:"Space Grotesk",var(--f-chu,sans-serif)}.chon-chu small{color:var(--phu);font-size:.92rem}
+.chon-tien{grid-area:tien;display:grid;gap:6px}.chon-so{font-size:.86rem;color:var(--phu)}.chon-so b{color:var(--m);font-size:1rem}
+.chon-thanh{height:7px;border-radius:9px;background:color-mix(in srgb,var(--m) 14%,transparent);overflow:hidden}
+.chon-thanh i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--m);border-radius:inherit}
+.chon-di{grid-area:di;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;font-size:1.4rem;color:var(--m);background:color-mix(in srgb,var(--m) 12%,transparent);transition:transform .18s,background .18s,color .18s}
+.chon-o.cuoi::after{content:"Học gần đây";position:absolute;top:-10px;right:22px;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--m);color:#fff}
+.chon-them{display:block;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-style:dashed;box-shadow:none}
+@media(max-width:620px){.chon-mon{padding:18px 14px 110px}.chon-bia{padding:28px 18px}.chon-o{padding:16px;gap:4px 12px}.chon-ic{width:52px;height:52px}.chon-ic svg{width:34px;height:34px}.chon-chu b{font-size:1.15rem}.chon-di{width:38px;height:38px}}

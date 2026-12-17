@@ -5,7 +5,7 @@
   // Môn đang mở: trang chính là Tài chính – Tiền tệ; trang khác (vd thue.html) khai báo window.MON trong file dữ liệu của môn.
   // Mỗi môn có kho tiến độ riêng (ls), tài liệu đồng bộ riêng (tienDo) và bảng xếp hạng riêng (bxh, xem dongbo.js).
   const MON = window.MON = Object.assign({ id: "tctt", ten: "Tài chính – Tiền tệ", ls: "tctt2", tienDo: "tien_do", bxh: "bxh", chiTN: false, ngayThi: "2026-12-19" }, window.MON || {});
-  const DS_MON = [{ id: "tctt", ten: "Tài chính – Tiền tệ", url: "./", mo: "Lý thuyết, trắc nghiệm, thẻ ôn" }, { id: "thue", ten: "Thuế", url: "thue.html", mo: "Trắc nghiệm đề thi các năm" }];
+  const DS_MON = [{ id: "tctt", ten: "Tài chính – Tiền tệ", url: "tctt.html", mo: "Lý thuyết, trắc nghiệm, thẻ ôn" }, { id: "thue", ten: "Thuế", url: "thue.html", mo: "Trắc nghiệm đề thi các năm" }];
   const SETS = [{ id: "main", name: MON.id === "tctt" ? "Đề cương PDF" : "Đề thi các năm" }].concat((window.EXTRA && window.EXTRA.sets) || []);
   const CHU = "ABCDEFGH";
   const $ = (s, r = document) => r.querySelector(s);
@@ -191,7 +191,9 @@
       for (const [i, v] of Object.entries(m)) if (v === 0 && qs[i]) S.saiDem[set + "|" + cid + "|" + qs[i].idx] = { s: 1, l: 0 };
     }
   }
-  const luu = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} if (window.__dongBo) window.__dongBo(); };
+  let henTom = 0; // tóm tắt tiến độ cho màn hình chọn môn (index.html đọc gon_tom_<môn>)
+  const luu = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} if (window.__dongBo) window.__dongBo();
+    clearTimeout(henTom); henTom = setTimeout(() => { try { const k = window.TCTT.tongKet(); localStorage.setItem("gon_tom_" + MON.id, JSON.stringify({ lam: k.lam, dung: k.dung, tong: k.tong, t: Date.now() })); } catch {} }, 600); };
   // cầu nối cho dongbo.js (đồng bộ tài khoản): đọc / thay toàn bộ trạng thái
   window.TCTT = { lay: () => S, dat: (x) => { S = chuyenChiSo(Object.assign(moi(), x)); luu(); ve(); }, moi, chuyen: chuyenChiSo,
     // tóm tắt cho bảng xếp hạng (dongbo.js gửi lên bxh/{uid})
@@ -401,7 +403,7 @@
         <span class="tq-thanh"><i style="--p:${x.pt === null ? 0 : x.pt / 100}"></i><i class="lam" style="--p:${x.tong ? x.lam / x.tong : 0}"></i></span>
         <span class="tq-so">${x.pt === null ? "–" : x.pt + "%"}<small>${x.lam}/${x.tong} câu</small>${(() => { const k = kyLucChuong(x.c); return k ? `<small class="ky-luc-n">Kỷ lục ${soVN(k.d)}</small>` : ""; })()}</span></button>`).join("");
     return `<div class="tq">
-      <section class="bia tq-bia"><div><span class="ten-bo">Góc Ôn Thi · Môn đang học</span><div class="mon-dau"><h1>${esc(MON.ten)}</h1>${DS_MON.filter((x) => x.id !== MON.id).map((x) => `<a class="doi-mon" href="${x.url}">Chuyển sang môn <b>${esc(x.ten)}</b><span aria-hidden="true">→</span></a>`).join("")}</div>
+      <section class="bia tq-bia"><div><span class="ten-bo">Góc Ôn Thi · Môn đang học</span><div class="mon-dau"><h1>${esc(MON.ten)}</h1><a class="doi-mon" href="./"><span aria-hidden="true">←</span>Đổi <b>môn học</b></a></div>
         <p>${chuoi ? `${IC.lua} Bạn đã học <b>${chuoi} ngày liên tục</b>. Giữ chuỗi nhé!` : "Hôm nay chưa học. Làm vài câu để bắt đầu chuỗi ngày học."}</p>${veDemNguoc()}</div>
         <div class="tq-goi"><span>Nên ôn tiếp</span><b>Chương ${esc(yeu.c.id)}</b><small>${yeu.pt === null ? "chưa làm câu nào" : "đúng " + yeu.pt + "%"}</small>
         <button class="nut dam" data-on-ngay="${yeu.i}">Ôn ngay</button></div></section>

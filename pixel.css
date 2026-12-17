@@ -300,3 +300,11 @@
 :root[data-giao=pixel] .doi-mon{border-radius:0;border:3px solid var(--px-muc);box-shadow:4px 4px 0 var(--px-muc);background:var(--px-vang);color:#1f2340;font-family:var(--f-tieu);font-weight:400}
 :root[data-giao=pixel] .doi-mon b{font-weight:400}
 :root[data-giao=pixel] .doi-mon:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--px-muc)}
+/* màn hình chọn môn – kiểu pixel */
+:root[data-giao=pixel] .chon-o{border-radius:0;border:3px solid var(--px-muc);box-shadow:5px 5px 0 var(--px-muc);background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-giao=pixel] .chon-o[data-mon]:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--px-muc)}
+:root[data-giao=pixel] .chon-ic,:root[data-giao=pixel] .chon-di,:root[data-giao=pixel] .chon-thanh,:root[data-giao=pixel] .chon-thanh i{border-radius:0}
+:root[data-giao=pixel] .chon-chu b{font-family:var(--f-tieu);font-weight:400}
+:root[data-giao=pixel] .chon-o.cuoi::after{border-radius:0;border:2px solid var(--px-muc);font-family:var(--f-tieu);font-weight:400}
+:root[data-giao=pixel] .chon-them{box-shadow:none;border-style:dashed;background:transparent}
+:root[data-giao=pixel][data-theme=dark] .chon-o{background:#1f2340}
