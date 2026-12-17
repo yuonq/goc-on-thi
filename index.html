@@ -11,12 +11,14 @@
 <link rel="stylesheet" href="glass.css?v=3eef1c0a">
 <link rel="stylesheet" href="type.css?v=afa3b188">
 <link rel="stylesheet" href="keo.css?v=42f07e73">
-<link rel="stylesheet" href="tone.css?v=21de5dc9">
-<script>try{const r=document.documentElement,t=localStorage.getItem("tctt_nen"),o=localStorage.getItem("tctt_tone")||"nga";if(t)r.dataset.theme=t;if(o!=="trang")r.dataset.tone=o}catch(e){}</script>
+<link rel="stylesheet" href="tone.css?v=aa596388">
+<link rel="stylesheet" href="pixel-nen.css?v=f79952b0">
+<link rel="stylesheet" href="pixel.css?v=1fde7f5f">
+<script>try{const r=document.documentElement,t=localStorage.getItem("tctt_nen"),o=localStorage.getItem("tctt_tone")||"nga";if(t)r.dataset.theme=t;if(o!=="trang")r.dataset.tone=o;if(localStorage.getItem("tctt_giao")==="pixel"){r.dataset.giao="pixel";document.write('<link rel="stylesheet" href="pixel-fonts.css?v=522e45f9">')}}catch(e){}</script>
 </head>
 <body>
 <header class="dau"><div>
-  <button class="hieu" data-viec="ve-dau"><span class="chu"><img class="chu-ve" src="logo-chu.svg?v=4f25c8df" alt="Góc Ôn Thi" width="206" height="62"><small>Góc Ôn Thi · Tài chính – Tiền tệ</small></span></button>
+  <button class="hieu" data-viec="ve-dau"><span class="chu"><img class="chu-ve" src="logo-chu.svg?v=4f25c8df" alt="Góc Ôn Thi" width="206" height="62"><span class="chu-px" aria-hidden="true"><i style="--c:#ffd23f;--n:0">G</i><i style="--c:#ff8fc8;--n:1">ó</i><i style="--c:#7ee8ff;--n:2">c</i><b></b><i style="--c:#39d98a;--n:3">Ô</i><i style="--c:#ffd23f;--n:4">n</i><b></b><i style="--c:#ff9f43;--n:5">T</i><i style="--c:#7ee8ff;--n:6">h</i><i style="--c:#ff8fc8;--n:7">i</i></span><small>Góc Ôn Thi · Tài chính – Tiền tệ</small></span></button>
   <nav class="the" id="the" aria-label="Phần ôn tập">
     <button data-tab="tq">Tổng quan</button>
     <button data-tab="ly">Lý thuyết</button>
@@ -25,7 +27,7 @@
   </nav>
   <button class="nut vuong" id="nut-am" data-viec="doi-am" aria-label="Bật/tắt âm thanh"></button>
   <button class="nut vuong" id="nut-tk" aria-label="Tài khoản và đồng bộ" title="Đăng nhập để đồng bộ tiến độ"><svg class="ic ic-nguoi" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-nguoi"/></svg><span class="tk-anh"></span></button>
-  <button class="nut vuong" id="nut-nen" data-viec="doi-nen" aria-label="Chọn tông nền" aria-haspopup="menu"></button>
+  <button class="nut vuong" id="nut-nen" data-viec="doi-nen" aria-label="Chọn giao diện và tông nền" aria-haspopup="menu"></button>
 </div></header>
 <section id="thanh" aria-label="Tiến độ làm bài"></section>
 <main id="man"></main>
@@ -40,7 +42,8 @@
 <script src="giaithich.js?v=57ac6c10"></script>
 <script src="trich.js?v=01a4186a"></script>
 <script src="icons.js?v=deec365e"></script>
-<script src="app.js?v=6cd50e31"></script>
+<script src="pixel-icons.js?v=b7361018"></script>
+<script src="app.js?v=dda7eeb2"></script>
 <script src="dongbo.js?v=d3c03aa8"></script>
 </body>
 </html>

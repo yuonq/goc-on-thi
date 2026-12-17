@@ -53,7 +53,31 @@
         else [523, 466, 415, 349].forEach((f, i) => not(f, i * 0.14, 0.22, { type: "triangle", vol: 0.1 }));
       },
     };
-    return (ten, ...x) => { if (localStorage.getItem("tctt_am") === "tat") return; try { P[ten] && P[ten](...x); } catch {} };
+    // giao diện Pixel: âm thanh 8-bit (sóng vuông, chuỗi nốt nhanh như máy chơi game cũ)
+    const vu = (ds, buoc, dai, vol = 0.05, type = "square") => ds.forEach((f, i) => not(f, i * buoc, dai, { type, vol }));
+    const PX = {
+      bam: () => not(1800, 0, 0.03, { type: "square", vol: 0.035 }),
+      chon: () => vu([523, 784], 0.05, 0.06, 0.055),
+      chuyen: () => vu([660, 880, 1175], 0.03, 0.04, 0.03),
+      dung: () => { not(988, 0, 0.08, { type: "square", vol: 0.06 }); not(1319, 0.08, 0.34, { type: "square", vol: 0.06 }); }, // tiếng nhặt xu
+      sai: () => { not(330, 0, 0.1, { type: "square", vol: 0.06 }); not(220, 0.1, 0.26, { type: "square", vol: 0.06, den: 110 }); },
+      lat: () => vu([392, 523, 659, 784], 0.035, 0.05, 0.07, "triangle"),
+      mo: () => vu([262, 330, 392, 523], 0.05, 0.06, 0.045),
+      dong: () => vu([523, 392, 262], 0.04, 0.05, 0.04),
+      thuoc: () => vu([1047, 1319, 1568, 2093], 0.06, 0.07, 0.045), // tiếng thêm mạng
+      chua: () => vu([392, 294], 0.08, 0.1, 0.045),
+      tich: () => not(2000, 0, 0.02, { type: "square", vol: 0.03 }),
+      het: () => vu([523, 392, 330, 262], 0.14, 0.14, 0.05),
+      ketQua: (diem) => {
+        if (diem >= 5) { vu([523, 659, 784, 1047], 0.1, 0.1, 0.05); vu([784, 1047], 0.12, 0.12, 0.05); not(1319, 0.68, 0.5, { type: "square", vol: 0.05 }); }
+        else vu([392, 370, 349, 330], 0.18, 0.2, 0.05);
+      },
+    };
+    return (ten, ...x) => {
+      if (localStorage.getItem("tctt_am") === "tat") return;
+      const B = document.documentElement.dataset.giao === "pixel" ? PX : P;
+      try { B[ten] && B[ten](...x); } catch {}
+    };
   })();
   const itDong = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   // pháo giấy vẽ trên MỘT canvas cố định dùng chung: không thêm/bớt phần tử DOM mỗi lần bắn,
@@ -62,7 +86,8 @@
   function phaoGiay(x, y, so = 14, rong = 1) { // pháo giấy nhỏ tại (x, y)
     if (itDong()) return;
     if (!phaoCv) { phaoCv = document.createElement("canvas"); phaoCv.className = "phao-cv"; phaoCv.setAttribute("aria-hidden", "true"); document.body.appendChild(phaoCv); }
-    const mau = ["#f59e0b", "#22c55e", "#3b82f6", "#ec4899", "#a855f7", "#14b8a6"], t0 = performance.now();
+    const mau = document.documentElement.dataset.giao === "pixel" ? ["#ffd23f", "#39d98a", "#3ec1ff", "#ff5fa2", "#a66cff", "#ff9f43"]
+      : ["#f59e0b", "#22c55e", "#3b82f6", "#ec4899", "#a855f7", "#14b8a6"], t0 = performance.now();
     for (let i = 0; i < so; i++) {
       const goc = Math.random() * Math.PI * 2, xa = (40 + Math.random() * 90) * rong;
       phaoDs.push({ x, y, dx: Math.cos(goc) * xa, dy: Math.sin(goc) * xa - 40 * rong, r: Math.random() * 12 - 6, mau: mau[i % mau.length], t0: t0 + Math.random() * 60 });
@@ -73,12 +98,18 @@
     const cv = phaoCv, dpr = devicePixelRatio || 1, W = innerWidth, H = innerHeight;
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
     const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    const D = 1100, de = (k) => 1 - Math.pow(1 - k, 3);
+    const D = 1100, de = (k) => 1 - Math.pow(1 - k, 3), pixel = document.documentElement.dataset.giao === "pixel";
     phaoDs = phaoDs.filter((p) => now - p.t0 < D);
     for (const p of phaoDs) {
       const k = Math.max(0, (now - p.t0) / D), e = de(k);
       g.save(); g.globalAlpha = k < .7 ? 1 : 1 - (k - .7) / .3;
-      g.translate(p.x + p.dx * e, p.y + (p.dy + 140) * e - 140 * e * (1 - k)); g.rotate(p.r * k);
+      const px = p.x + p.dx * e, py = p.y + (p.dy + 140) * e - 140 * e * (1 - k);
+      if (pixel) { // giao diện Pixel: ô vuông có viền, bám lưới 4px, nhấp nháy khi sắp tắt
+        if (k > .7 && Math.floor(now / 80) % 2) { g.restore(); continue; }
+        g.globalAlpha = 1; g.translate(Math.round(px / 4) * 4, Math.round(py / 4) * 4);
+        g.fillStyle = "#2b1d4a"; g.fillRect(-5, -5, 10, 10); g.fillStyle = p.mau; g.fillRect(-3, -3, 6, 6); g.restore(); continue;
+      }
+      g.translate(px, py); g.rotate(p.r * k);
       g.fillStyle = p.mau; g.fillRect(-4, -6, 8, 12); g.restore();
     }
     if (phaoDs.length) requestAnimationFrame(vePhao); else { phaoChay = false; g.clearRect(0, 0, W, H); }
@@ -690,19 +721,37 @@
     if (t !== "toi") { if (t === "trang") delete r.dataset.tone; else r.dataset.tone = t; }
     try { localStorage.setItem("tctt_nen", r.dataset.theme); if (t !== "toi") localStorage.setItem("tctt_tone", t); } catch {}
   }
+  /* ---------- giao diện: Kính 3D (mặc định) / Pixel ---------- */
+  const GIAO = [["kinh", "Kính 3D", "linear-gradient(135deg,#60a5fa,#4f46e5)", "trong, nổi khối"], ["pixel", "Pixel", "repeating-conic-gradient(#ffd23f 0 25%,#ff5fa2 0 50%) 0 0/10px 10px", "8-bit nhí nhảnh"]];
+  const giaoHienTai = () => document.documentElement.dataset.giao === "pixel" ? "pixel" : "kinh";
+  function datGiao(g) {
+    const r = document.documentElement;
+    if (g === "pixel") {
+      r.dataset.giao = "pixel";
+      if (!document.querySelector('link[href^="pixel-fonts.css"]')) document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="pixel-fonts.css">');
+    } else delete r.dataset.giao;
+    window.IC_GIAO && window.IC_GIAO(g);
+    try { localStorage.setItem("tctt_giao", g); } catch {}
+  }
   function moTong() {
     let m = $("#menu-tong");
     if (m) { m.remove(); return; }
     m = document.createElement("div"); m.id = "menu-tong"; m.className = "menu-tong giay"; m.setAttribute("role", "menu");
     const hien = tongHienTai();
-    m.innerHTML = `<b>Tông nền</b>` + TONG.map(([id, ten, mau]) => `<button role="menuitemradio" aria-checked="${id === hien}" data-tong="${id}"><i style="background:${mau}"></i>${ten}${id === "nga" ? "<small>dịu mắt nhất</small>" : ""}</button>`).join("");
+    const gh = giaoHienTai();
+    m.innerHTML = `<b>Giao diện</b>` + GIAO.map(([id, ten, mau, mo]) => `<button role="menuitemradio" aria-checked="${id === gh}" data-giao-chon="${id}"><i style="background:${mau}"></i>${ten}<small>${mo}</small></button>`).join("") +
+      `<b>Tông nền</b>` + TONG.map(([id, ten, mau]) => `<button role="menuitemradio" aria-checked="${id === hien}" data-tong="${id}"><i style="background:${mau}"></i>${ten}${id === "nga" ? "<small>dịu mắt nhất</small>" : ""}</button>`).join("");
     const r = $("#nut-nen").getBoundingClientRect();
     m.style.top = r.bottom + 8 + "px"; m.style.right = Math.max(8, innerWidth - r.right) + "px";
     document.body.append(m); m.querySelector('[aria-checked="true"]')?.focus();
     const dong = (e) => { if (!m.contains(e.target) && !e.target.closest("#nut-nen")) { m.remove(); removeEventListener("pointerdown", dong, true); } };
     addEventListener("pointerdown", dong, true);
     m.addEventListener("keydown", (e) => { if (e.key === "Escape") { m.remove(); $("#nut-nen").focus(); } });
-    m.addEventListener("click", (e) => { const t = e.target.closest("[data-tong]"); if (!t) return; datTong(t.dataset.tong); m.remove(); removeEventListener("pointerdown", dong, true); veLai(); });
+    m.addEventListener("click", (e) => {
+      const g = e.target.closest("[data-giao-chon]"), t = e.target.closest("[data-tong]"); if (!t && !g) return;
+      if (g) { datGiao(g.dataset.giaoChon); AM("lat"); } else datTong(t.dataset.tong);
+      m.remove(); removeEventListener("pointerdown", dong, true); veLai();
+    });
   }
 
   /* ---------------- TRẮC NGHIỆM: xem nhanh đáp án (ôn lướt trước giờ thi) ---------------- */
