@@ -899,7 +899,7 @@
     const b = bai(), n = b.ds.length;
     if (!n) return `<p class="giay trong">Không có câu nào. <button class="nut" data-viec="chon-lai">Quay lại</button></p>`;
     b.i = Math.min(b.i, n - 1);
-    return `${hangChuong()}<div class="lam"><div>${theCau(b, b.ds[b.i], "lam")}
+    return `${hangChuong()}<div class="lam"><div><label class="nut"><input type="checkbox" id="tu-chuyen-cau" ${S.chon.tuChuyen ? "checked" : ""}> Tự chuyển câu</label>${theCau(b, b.ds[b.i], "lam")}
       <div class="dieu"><button class="nut" data-viec="truoc" ${b.i ? "" : "disabled"}>Câu trước</button>
       <button class="nut mo-bang" data-viec="mo-bang">${IC.luoi}${b.i + 1}/${n}</button>
       <button class="nut dam tiep" data-viec="tiep" ${b.i < n - 1 ? "" : "disabled"}>Câu tiếp</button></div>
@@ -1011,12 +1011,22 @@
       if (b.kieu === "luyen") bao(dungKhong(q, key) ? "Chính xác" : "Chưa đúng, đáp án " + q.ans.map((k) => chuHien(q, b, qi, k)).join(", "));
     }
     vuaChon = qi; veLai();
+    if (!q.multi) henChuyenCau(b);
   }
   function kiemNhieu(qi) { // chấm câu nhiều đáp án (chế độ luyện tập)
     const b = bai(), q = QS()[qi]; if (!tam.size) return;
     b.tl[qi] = [...tam].sort().join(","); tam = new Set(); hoatDong();
     if (chamDuoc(q)) ghiSai(q, dungKhong(q, b.tl[qi]));
     AM(dungKhong(q, b.tl[qi]) ? "dung" : "sai"); vuaChon = +qi; veLai();
+    henChuyenCau(b);
+  }
+  function henChuyenCau(b) {
+    const nut = $("#tu-chuyen-cau");
+    if (!nut?.checked || b.i >= b.ds.length - 1) return;
+    const i = b.i;
+    setTimeout(() => {
+      if (nut.isConnected && nut.checked && !b.xong && b.i === i) toiCau(i + 1);
+    }, 900);
   }
   function veLai() { const y = scrollY; ve(); scrollTo(0, y); }
   // giaithich.js tải async (không chặn lần vẽ đầu): tải xong mà đang ở màn làm bài/kết quả thì vẽ lại để hiện giải thích
@@ -1207,6 +1217,9 @@
     }
   });
   document.addEventListener("change", (e) => {
+    if (e.target.id === "tu-chuyen-cau") {
+      S.chon.tuChuyen = e.target.checked; luu(); return;
+    }
     const f = e.target.form; if (!f || f.id !== "chon") return;
     S.chon.kieu = f.kieu.value; S.chon.xaoCau = f.xaoCau.checked; S.chon.xaoDap = f.xaoDap.checked;
     if (laTH()) S.chon.soTH = f.so.value; else S.chon.so = f.so.value; S.chon.uuTien = f.uuTien.checked;
