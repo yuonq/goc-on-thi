@@ -3,84 +3,214 @@ window.GIAI = {"main|I|0":{"d":"Muốn đo và so sánh giá cả, tiền phải
 
 Object.assign(window.GIAI, {
   "main|VI|22": {
-    "d": "Khi hàng dư thừa, nới lỏng tài khóa và tăng lương có thể nâng sức mua. Mua tạm trữ rút hàng khỏi thị trường trước mắt. Tăng thuế sản xuất có thể làm nhà sản xuất giảm lượng cung. Theo cách lập luận của đề, cả bốn biện pháp đều tác động đến khoảng cách cung cầu."
+    "d": "Khi hàng dư thừa, nới lỏng tài khóa và tăng lương có thể nâng sức mua. Mua tạm trữ rút hàng khỏi thị trường trước mắt. Tăng thuế sản xuất có thể làm nhà sản xuất giảm lượng cung. Theo cách lập luận của đề, cả bốn biện pháp đều tác động đến khoảng cách cung cầu.",
+    "s": {
+      "A": "Thiếu (2) tăng lương để nâng sức mua và (4) tăng thuế sản xuất để hạn chế cung.",
+      "B": "Thiếu (4), biện pháp tác động từ phía cung.",
+      "C": "Thiếu (1) và (2), hai biện pháp có thể làm cầu tăng."
+    }
   },
   "main|VI|35": {
     "d": "Theo cách phân cấp của Luật Ngân sách nhà nước 2015 mà đáp án sử dụng, các khoản thuế ở khâu xuất nhập khẩu nêu trong phương án này thuộc ngân sách trung ương. Cần phân biệt với thuế giá trị gia tăng thu từ hoạt động trong nước.",
-    "nghi": "Câu này dùng quy định cũ. Khi áp dụng từ năm ngân sách 2026, đối chiếu Luật Ngân sách nhà nước 89/2025/QH15 về phân chia thuế giá trị gia tăng."
+    "nghi": "Câu này dùng quy định cũ. Khi áp dụng từ năm ngân sách 2026, đối chiếu Luật Ngân sách nhà nước 89/2025/QH15 về phân chia thuế giá trị gia tăng.",
+    "s": {
+      "A": "Chú ý «trong nước». Đề theo quy định cũ hỏi về thuế ở khâu nhập khẩu.",
+      "C": "«Lệ phí trước bạ» thuộc nguồn thu địa phương theo cách phân cấp của đề.",
+      "D": "«Trừ dầu khí» loại đúng trường hợp đặc biệt cần phân biệt với thuế tài nguyên thông thường."
+    }
   },
   "main|VI|84": {
     "d": "Đề chọn tăng lãi suất, nhưng chỉ riêng việc tăng thu và giảm chi chưa đủ để suy ra kết quả đó. Hai biện pháp này thường làm giảm tổng cầu và nhu cầu vay của Chính phủ. Áp lực tăng lãi suất thường xuất hiện khi Chính phủ tăng vay trong nước để bù bội chi.",
-    "nghi": "Đáp án B của đề cần đối chiếu lại với giảng viên."
+    "nghi": "Đáp án B của đề cần đối chiếu lại với giảng viên.",
+    "s": {
+      "A": "«Kích thích» ngược với tác động thu hẹp tổng cầu của tăng thu, giảm chi.",
+      "C": "«Tăng tiêu dùng» ngược chiều tác động khi tăng thuế làm giảm thu nhập khả dụng.",
+      "D": "«Giảm thất nghiệp» không phải hệ quả điển hình khi cầu hàng hóa và nhu cầu tuyển dụng giảm."
+    }
   },
   "main|VI|85": {
-    "d": "Bội chi được tính cho một kỳ ngân sách. Ví dụ, nếu các khoản thu dùng để cân đối là 100 và các khoản chi tương ứng là 110 thì bội chi là 10. Đi vay là một cách tài trợ phần thiếu hụt đó."
+    "d": "Bội chi được tính cho một kỳ ngân sách. Ví dụ, nếu các khoản thu dùng để cân đối là 100 và các khoản chi tương ứng là 110 thì bội chi là 10. Đi vay là một cách tài trợ phần thiếu hụt đó.",
+    "s": {
+      "A": "Đảo «thu vượt chi» thành «chi vượt thu». Thu vượt chi là thặng dư.",
+      "B": "«Tích lũy đến một thời điểm» mô tả số dư nợ. Bội chi đo phần thiếu hụt trong một kỳ.",
+      "D": "«Khoản vay» là nguồn bù đắp. Đại lượng cần tìm là phần chi vượt thu."
+    }
   },
   "main|VI|86": {
     "d": "Trong tình huống đề giả định, bên chuyển quyền kê khai và nộp tiền cho Nhà nước, còn bên nhận tài sản gánh số thuế qua giá thanh toán. Khi xét giao dịch thực tế cần xác định sắc thuế, nghĩa vụ pháp lý và bên thực sự gánh chi phí.",
-    "nghi": "Đề chưa nêu sắc thuế và điều kiện chuyển gánh nặng thuế."
+    "nghi": "Đề chưa nêu sắc thuế và điều kiện chuyển gánh nặng thuế.",
+    "s": {
+      "A": "Theo giả định của đề, sửa người «chịu thuế» thành bên nhận tài sản.",
+      "C": "Hai vai bị đảo. Theo đề, bên chuyển giao nộp thuế, bên nhận gánh chi phí.",
+      "D": "Theo giả định của đề, sửa người «nộp thuế» thành bên chuyển giao."
+    }
   },
   "main|VI|87": {
-    "d": "Tiền lương và kinh phí hoạt động giáo dục, y tế, quốc phòng là ví dụ về chi duy trì hoạt động thường xuyên. Nghĩa vụ trả nợ được theo dõi riêng, trong đó cần phân biệt tiền trả lãi với tiền hoàn trả gốc vay."
+    "d": "Tiền lương và kinh phí hoạt động giáo dục, y tế, quốc phòng là ví dụ về chi duy trì hoạt động thường xuyên. Nghĩa vụ trả nợ được theo dõi riêng, trong đó cần phân biệt tiền trả lãi với tiền hoàn trả gốc vay.",
+    "s": {
+      "A": "Chú ý chữ «không». Trả lương là ví dụ điển hình của chi thường xuyên.",
+      "B": "Kinh phí vận hành thường xuyên cho quốc phòng, an ninh vẫn thuộc nhóm đang xét.",
+      "C": "Kinh phí hoạt động của trường học, bệnh viện là chi thường xuyên."
+    }
   },
   "main|VI|88": {
-    "d": "Một ngân hàng thương mại tự vay thì ngân hàng có nghĩa vụ hoàn trả. Phạm vi nợ công gồm nợ Chính phủ, nợ được Chính phủ bảo lãnh và nợ chính quyền địa phương. Nợ của ngân hàng trong câu hỏi không có điều kiện bảo lãnh này."
+    "d": "Một ngân hàng thương mại tự vay thì ngân hàng có nghĩa vụ hoàn trả. Phạm vi nợ công gồm nợ Chính phủ, nợ được Chính phủ bảo lãnh và nợ chính quyền địa phương. Nợ của ngân hàng trong câu hỏi không có điều kiện bảo lãnh này.",
+    "s": {
+      "A": "Nợ của «Chính phủ» nằm trong phạm vi nợ công. Đề hỏi chủ thể nằm ngoài phạm vi đó.",
+      "C": "«Chính quyền địa phương» là một trong các chủ thể có nợ thuộc nợ công.",
+      "D": "Chú ý «được Chính phủ bảo lãnh». Chính điều kiện này đưa khoản vay vào phạm vi nợ công."
+    }
   },
   "main|VI|89": {
-    "d": "Người mua thanh toán giá có thuế giá trị gia tăng khi mua hàng. Bên bán kê khai thuế đầu ra và thực hiện nghĩa vụ nộp thuế. Cơ chế thu qua giao dịch này là đặc trưng của thuế gián thu."
+    "d": "Người mua thanh toán giá có thuế giá trị gia tăng khi mua hàng. Bên bán kê khai thuế đầu ra và thực hiện nghĩa vụ nộp thuế. Cơ chế thu qua giao dịch này là đặc trưng của thuế gián thu.",
+    "s": {
+      "B": "«Thu nhập doanh nghiệp» lấy thu nhập tính thuế của doanh nghiệp làm căn cứ. Đề hỏi thuế tính vào giá giao dịch.",
+      "C": "«Thu nhập cá nhân» đánh vào thu nhập của cá nhân. Hãy tìm thuế người mua trả trong giá hàng.",
+      "D": "«Tài sản» là căn cứ đánh thuế khác với giá trị tăng thêm của hàng hóa, dịch vụ."
+    }
   },
   "main|VI|90": {
-    "d": "Khi suy thoái, lợi nhuận và thu nhập giảm làm số thu thuế giảm, trong khi nhu cầu hỗ trợ thất nghiệp có thể tăng. Bội chi vì thế phát sinh theo chu kỳ kinh tế ngay cả khi Nhà nước không chủ động đổi chính sách."
+    "d": "Khi suy thoái, lợi nhuận và thu nhập giảm làm số thu thuế giảm, trong khi nhu cầu hỗ trợ thất nghiệp có thể tăng. Bội chi vì thế phát sinh theo chu kỳ kinh tế ngay cả khi Nhà nước không chủ động đổi chính sách.",
+    "s": {
+      "A": "Đổi cả hai cụm: «cơ cấu» thành «chu kỳ», «chủ động» thành «bị động».",
+      "B": "«Bị động» đúng. Chỉ cần đổi «cơ cấu» thành «chu kỳ» vì nguyên nhân là suy thoái.",
+      "C": "«Chu kỳ» đúng. Đổi «chủ động» thành «bị động» vì đề không nêu quyết định tăng chi hay giảm thuế."
+    }
   },
   "main|VI|92": {
-    "d": "Câu hỏi yêu cầu tìm nhận định sai. Nghĩa vụ như nộp thuế được xác lập bằng pháp luật, nên không thể coi thỏa thuận tự nguyện là cơ sở chung cho mọi quyền và nghĩa vụ trong khu vực công."
+    "d": "Câu hỏi yêu cầu tìm nhận định sai. Nghĩa vụ như nộp thuế được xác lập bằng pháp luật, nên không thể coi thỏa thuận tự nguyện là cơ sở chung cho mọi quyền và nghĩa vụ trong khu vực công.",
+    "s": {
+      "A": "«Quyền lực nhà nước» là đặc điểm đúng. Đề yêu cầu tìm nhận định KHÔNG đúng.",
+      "B": "«Cung cấp hàng hóa, dịch vụ công» đúng với chức năng của khu vực công, nên loại.",
+      "D": "«Chịu sự chi phối của nhà nước» là đặc điểm đúng, nên không đáp ứng yêu cầu tìm ý sai."
+    }
   },
   "main|VI|94": {
-    "d": "Nếu giá tăng do nguyên liệu đắt lên, trợ giá đầu vào có thể giảm chi phí của nhà sản xuất và hạn chế việc chuyển chi phí sang giá bán. Hiệu quả phụ thuộc vào nguyên nhân lạm phát. Tăng đầu tư công hoặc tăng lương còn có thể làm tổng cầu tăng."
+    "d": "Nếu giá tăng do nguyên liệu đắt lên, trợ giá đầu vào có thể giảm chi phí của nhà sản xuất và hạn chế việc chuyển chi phí sang giá bán. Hiệu quả phụ thuộc vào nguyên nhân lạm phát. Tăng đầu tư công hoặc tăng lương còn có thể làm tổng cầu tăng.",
+    "s": {
+      "A": "«Tăng chi đầu tư» có thể làm tổng cầu tăng trước mắt. Đề nhắm đến giảm chi phí sản xuất.",
+      "C": "«Tăng lương» tác động trước hết đến thu nhập và sức mua, chưa xử lý nguyên nhân chi phí đầu vào tăng.",
+      "D": "«Giảm thuế tiêu dùng» có thể làm giá sau thuế giảm, nhưng khác với cơ chế trợ giá đầu vào mà đáp án xét."
+    }
   },
   "main|VI|95": {
-    "d": "Nguyên tắc trong đề yêu cầu nguồn thu từ thuế, phí và lệ phí đủ trang trải chi thường xuyên và còn phần dành cho đầu tư. Vì vậy cân đối ngân sách không đồng nghĩa với yêu cầu tổng thu luôn bằng tổng chi trong từng năm."
+    "d": "Nguyên tắc trong đề yêu cầu nguồn thu từ thuế, phí và lệ phí đủ trang trải chi thường xuyên và còn phần dành cho đầu tư. Vì vậy cân đối ngân sách không đồng nghĩa với yêu cầu tổng thu luôn bằng tổng chi trong từng năm.",
+    "s": {
+      "A": "«Phải bằng» quá tuyệt đối. Ngân sách có thể bội chi trong giới hạn cho phép.",
+      "B": "Đổi mục đích vay bù bội chi từ «chi thường xuyên» sang «chi đầu tư phát triển».",
+      "D": "Sai cả dấu so sánh lẫn đối tượng. Đổi «bằng chi đầu tư phát triển» thành «lớn hơn chi thường xuyên»."
+    }
   },
   "main|VI|96": {
-    "d": "Ưu đãi thuế làm tăng lợi nhuận sau thuế của dự án. Nhà đầu tư tự quyết định chuyển vốn vào lĩnh vực ưu tiên, nên Nhà nước tác động gián tiếp. Khi ngân sách cấp tiền xây công trình, Nhà nước trực tiếp phân bổ vốn."
+    "d": "Ưu đãi thuế làm tăng lợi nhuận sau thuế của dự án. Nhà đầu tư tự quyết định chuyển vốn vào lĩnh vực ưu tiên, nên Nhà nước tác động gián tiếp. Khi ngân sách cấp tiền xây công trình, Nhà nước trực tiếp phân bổ vốn.",
+    "s": {
+      "B": "«Cấp vốn trực tiếp» cho công trình chính là phân bổ trực tiếp.",
+      "C": "«Chi trả lương» là ngân sách trả tiền trực tiếp cho người hưởng.",
+      "D": "«Góp vốn» là Nhà nước trực tiếp bỏ vốn. Ưu đãi thuế mới tác động qua quyết định của nhà đầu tư."
+    }
   },
   "main|VI|97": {
-    "d": "Nếu Chính phủ quyết định tăng chi mà nguồn thu không tăng tương ứng, phần thiếu hụt phát sinh từ chính sách chi. Bội chi này mang tính chủ động và cơ cấu, khác với phần thâm hụt tự phát khi nền kinh tế suy thoái."
+    "d": "Nếu Chính phủ quyết định tăng chi mà nguồn thu không tăng tương ứng, phần thiếu hụt phát sinh từ chính sách chi. Bội chi này mang tính chủ động và cơ cấu, khác với phần thâm hụt tự phát khi nền kinh tế suy thoái.",
+    "s": {
+      "A": "Giữ «mức độ động viên», đổi «chính sách chi» thành «chính sách thu». Động viên là huy động tiền vào ngân sách.",
+      "B": "Đổi «thắt chặt» thành «mở rộng». Tăng chi hoặc giảm thuế có thể làm bội chi tăng khi các yếu tố khác giữ nguyên.",
+      "C": "Đổi đúng một cụm: «nhỏ hơn» thành «lớn hơn». Hai vế vẫn là thu từ thuế, phí, lệ phí và chi thường xuyên."
+    }
   },
   "tung|VI|17": {
-    "d": "Khi chi ngân sách, Nhà nước phân bổ kinh phí cho từng nhiệm vụ rồi sử dụng kinh phí để thực hiện nhiệm vụ đó, chẳng hạn cấp tiền cho trường công trả lương. Huy động và tập trung tiền vào quỹ thuộc khâu thu."
+    "d": "Khi chi ngân sách, Nhà nước phân bổ kinh phí cho từng nhiệm vụ rồi sử dụng kinh phí để thực hiện nhiệm vụ đó, chẳng hạn cấp tiền cho trường công trả lương. Huy động và tập trung tiền vào quỹ thuộc khâu thu.",
+    "s": {
+      "A": "«Tạo lập» nói về hình thành quỹ. Khâu chi là «phân phối và sử dụng».",
+      "C": "«Huy động và tập trung» đưa tiền vào quỹ. Đề hỏi khâu sử dụng tiền trong quỹ.",
+      "D": "«Kiểm tra, giám sát» là hoạt động theo dõi. Đổi thành «phân phối và sử dụng»."
+    }
   },
   "leak|VI|3": {
-    "d": "Chính quyền địa phương vay và Chính phủ vay để bù bội chi đều làm phát sinh nghĩa vụ nợ công. Khoản vay tự chịu trách nhiệm của ngân hàng thương mại hoặc hộ dân là nghĩa vụ của chính người vay."
+    "d": "Chính quyền địa phương vay và Chính phủ vay để bù bội chi đều làm phát sinh nghĩa vụ nợ công. Khoản vay tự chịu trách nhiệm của ngân hàng thương mại hoặc hộ dân là nghĩa vụ của chính người vay.",
+    "s": {
+      "B": "Bỏ (4): nợ của dân cư do người dân tự trả.",
+      "C": "Bỏ (2): ngân hàng thương mại tự chịu trách nhiệm về khoản vay riêng.",
+      "D": "Bỏ cả (2) nợ ngân hàng thương mại và (4) nợ dân cư. Giữ (1), (3)."
+    }
   },
   "leak|VI|4": {
-    "d": "Nghĩa vụ thuế có thể phát sinh với cả tổ chức lẫn cá nhân khi họ đáp ứng điều kiện của từng sắc thuế. Chẳng hạn, người có thu nhập chịu thuế có thể phải nộp thuế dù không kinh doanh. Điều này không có nghĩa ai cũng phải nộp mọi loại thuế."
+    "d": "Nghĩa vụ thuế có thể phát sinh với cả tổ chức lẫn cá nhân khi họ đáp ứng điều kiện của từng sắc thuế. Chẳng hạn, người có thu nhập chịu thuế có thể phải nộp thuế dù không kinh doanh. Điều này không có nghĩa ai cũng phải nộp mọi loại thuế.",
+    "s": {
+      "B": "«Kinh doanh» thu hẹp phạm vi: người làm công vẫn có thể phải nộp thuế thu nhập.",
+      "C": "«Khu vực tư nhân» bỏ sót các chủ thể khác có nghĩa vụ thuế.",
+      "D": "«Khu vực nhà nước» bỏ sót doanh nghiệp tư nhân và cá nhân thuộc diện chịu thuế."
+    }
   },
   "leak|VI|7": {
-    "d": "Sau khi nộp thuế, một người không có quyền yêu cầu Nhà nước cung cấp riêng cho mình dịch vụ bằng đúng số tiền đã nộp. Tiền thuế được tập trung để tài trợ các nhiệm vụ và dịch vụ công chung."
+    "d": "Sau khi nộp thuế, một người không có quyền yêu cầu Nhà nước cung cấp riêng cho mình dịch vụ bằng đúng số tiền đã nộp. Tiền thuế được tập trung để tài trợ các nhiệm vụ và dịch vụ công chung.",
+    "s": {
+      "A": "Thêm chữ «không» trước «mang tính hoàn trả trực tiếp».",
+      "B": "Sai ở «tùy thuộc vào từng loại». Không hoàn trả trực tiếp là đặc điểm chung của thuế.",
+      "C": "«Thỏa thuận» không quyết định nghĩa vụ thuế hay quyền nhận lại số tiền tương ứng."
+    }
   },
   "leak|VI|8": {
-    "d": "Lương là khoản phải trả định kỳ để bộ máy và đơn vị sự nghiệp duy trì hoạt động. Ví dụ, tiền lương hằng tháng của giáo viên trường công thuộc chi thường xuyên, còn xây thêm trường là đầu tư phát triển."
+    "d": "Lương là khoản phải trả định kỳ để bộ máy và đơn vị sự nghiệp duy trì hoạt động. Ví dụ, tiền lương hằng tháng của giáo viên trường công thuộc chi thường xuyên, còn xây thêm trường là đầu tư phát triển.",
+    "s": {
+      "B": "«Hỗ trợ» khác tiền công trả cho người đang thực hiện nhiệm vụ thường xuyên.",
+      "C": "«Trả nợ» đòi hỏi có khoản vay trước đó. Trả lương phát sinh từ công việc.",
+      "D": "«Đầu tư phát triển» dùng để hình thành hoặc tăng năng lực tài sản. Đề chỉ nêu lương định kỳ."
+    }
   },
   "leak|VI|10": {
-    "d": "Xây dựng một tuyến đường hình thành tài sản hạ tầng phục vụ nhiều năm, nên vốn xây dựng thuộc chi đầu tư phát triển. Kinh phí vận hành thường ngày của cơ quan quản lý đường có mục đích khác."
+    "d": "Xây dựng một tuyến đường hình thành tài sản hạ tầng phục vụ nhiều năm, nên vốn xây dựng thuộc chi đầu tư phát triển. Kinh phí vận hành thường ngày của cơ quan quản lý đường có mục đích khác.",
+    "s": {
+      "A": "«Dự trữ» là tích trữ nguồn lực. Xây đường tạo tài sản hạ tầng.",
+      "B": "Phân biệt «xây dựng» với vận hành đường hiện có. Xây mới là đầu tư phát triển.",
+      "D": "«Hỗ trợ» không diễn đạt việc ngân sách trực tiếp đầu tư xây công trình."
+    }
   },
   "leak|VI|11": {
-    "d": "Nhà nước dùng quyền lực chính trị để ban hành luật thuế và yêu cầu người thuộc diện chịu thuế thực hiện nghĩa vụ. Quyền thu thuế không phụ thuộc vào việc Nhà nước có sở hữu tài sản hay thu nhập bị đánh thuế hay không."
+    "d": "Nhà nước dùng quyền lực chính trị để ban hành luật thuế và yêu cầu người thuộc diện chịu thuế thực hiện nghĩa vụ. Quyền thu thuế không phụ thuộc vào việc Nhà nước có sở hữu tài sản hay thu nhập bị đánh thuế hay không.",
+    "s": {
+      "A": "«Sở hữu» phù hợp khi Nhà nước nhận lợi tức từ vốn của mình. Thu thuế dựa trên quyền lực chính trị.",
+      "C": "Đổi «quyền lực xã hội» thành «quyền lực chính trị», thể hiện qua việc ban hành và thi hành luật thuế.",
+      "D": "«Quyền sử dụng» tài sản không tạo ra quyền bắt buộc người khác nộp thuế."
+    }
   },
   "leak|VI|12": {
-    "d": "Thuế trực thu đánh trực tiếp vào thu nhập hoặc tài sản của đối tượng chịu thuế. Ví dụ, thuế thu nhập cá nhân căn cứ vào thu nhập tính thuế của cá nhân đó. Tính lũy thoái không phải dấu hiệu nhận diện loại thuế này."
+    "d": "Thuế trực thu đánh trực tiếp vào thu nhập hoặc tài sản của đối tượng chịu thuế. Ví dụ, thuế thu nhập cá nhân căn cứ vào thu nhập tính thuế của cá nhân đó. Tính lũy thoái không phải dấu hiệu nhận diện loại thuế này.",
+    "s": {
+      "A": "Đổi «độc lập» thành «thường trùng nhau» khi phân biệt người nộp và người chịu thuế trực thu.",
+      "B": "«Không phụ thuộc» quá tuyệt đối: thuế thu nhập được tính dựa trên thu nhập tính thuế.",
+      "C": "«Lũy thoái» mô tả phân bố gánh nặng thuế, không phải tiêu chí xác định trực thu."
+    }
   },
   "leak|VI|13": {
-    "d": "Tài chính công bảo đảm kinh phí trả lương, mua sắm và vận hành cho hệ thống cơ quan, tổ chức nhà nước. Tòa án chỉ là một ví dụ trong phạm vi này, nên chọn phương án bao quát cả khu vực."
+    "d": "Tài chính công bảo đảm kinh phí trả lương, mua sắm và vận hành cho hệ thống cơ quan, tổ chức nhà nước. Tòa án chỉ là một ví dụ trong phạm vi này, nên chọn phương án bao quát cả khu vực.",
+    "s": {
+      "A": "«Nền tảng chính trị» quá trừu tượng. Đề hỏi những cơ quan, tổ chức cần kinh phí hoạt động.",
+      "B": "«Tòa án» chỉ là một cơ quan. Mở rộng thành các cơ quan, tổ chức thuộc khu vực nhà nước.",
+      "C": "«Doanh nghiệp nhà nước» chỉ một nhóm chủ thể. Phạm vi đề hỏi bao quát cả hệ thống cơ quan nhà nước."
+    }
   },
   "leak|VI|14": {
-    "d": "Mức độ động viên cho biết Nhà nước huy động bao nhiêu nguồn lực vào ngân sách, thuộc chính sách thu. Chính sách chi quyết định ngân sách sẽ chi bao nhiêu, cho nhiệm vụ gì và nhằm đạt mục tiêu nào."
+    "d": "Mức độ động viên cho biết Nhà nước huy động bao nhiêu nguồn lực vào ngân sách, thuộc chính sách thu. Chính sách chi quyết định ngân sách sẽ chi bao nhiêu, cho nhiệm vụ gì và nhằm đạt mục tiêu nào.",
+    "s": {
+      "B": "«Quy mô chi» trả lời chi bao nhiêu, nên thuộc chính sách chi. Đề hỏi yếu tố nằm ngoài.",
+      "C": "«Phạm vi chi» trả lời ngân sách chi cho những nhiệm vụ nào, nên thuộc chính sách chi.",
+      "D": "«Mục tiêu chi» trả lời chi để đạt kết quả gì, nên thuộc chính sách chi."
+    }
   },
   "leak|VI|18": {
-    "d": "Phát hành thêm tiền có thể cung cấp phương tiện thanh toán nhanh để xử lý thiếu hụt trước mắt. Nếu lượng tiền tăng nhanh hơn sản lượng, sức ép lạm phát sẽ tăng. Vì vậy tốc độ huy động là ưu điểm, còn khả năng phát hành có giới hạn kinh tế."
+    "d": "Phát hành thêm tiền có thể cung cấp phương tiện thanh toán nhanh để xử lý thiếu hụt trước mắt. Nếu lượng tiền tăng nhanh hơn sản lượng, sức ép lạm phát sẽ tăng. Vì vậy tốc độ huy động là ưu điểm, còn khả năng phát hành có giới hạn kinh tế.",
+    "s": {
+      "A": "«Tỷ giá giảm» không phải hệ quả chắc chắn của phát hành tiền. Ưu điểm đề hỏi là tốc độ huy động.",
+      "B": "«Không giới hạn» bỏ qua sức ép lạm phát khi lượng tiền tăng nhanh hơn sản lượng.",
+      "D": "«Tăng giá trị đồng nội tệ» không phải ưu điểm tất yếu. Phát hành thêm còn có thể làm giảm sức mua."
+    }
   },
   "leak|VI|19": {
-    "d": "Câu hỏi yêu cầu tên nhóm thuế. Thuế đánh trực tiếp vào thu nhập hoặc giá trị tài sản thuộc nhóm thuế trực thu. Thuế thu nhập cá nhân và thuế tài sản là từng sắc thuế cụ thể trong nhóm."
+    "d": "Câu hỏi yêu cầu tên nhóm thuế. Thuế đánh trực tiếp vào thu nhập hoặc giá trị tài sản thuộc nhóm thuế trực thu. Thuế thu nhập cá nhân và thuế tài sản là từng sắc thuế cụ thể trong nhóm.",
+    "s": {
+      "B": "Đổi «gián thu» thành «trực thu»: căn cứ đề nêu là thu nhập hoặc tài sản.",
+      "C": "«Thu nhập cá nhân» chỉ là một sắc thuế. Đề hỏi tên nhóm gồm nhiều sắc thuế.",
+      "D": "«Thuế tài sản» chỉ bao quát vế tài sản, bỏ sót vế thu nhập."
+    }
   }
 });
