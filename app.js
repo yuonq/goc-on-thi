@@ -988,6 +988,7 @@
     const kd = (x) => (x.set === "pdf" ? "main" : x.set) + "|" + x.chap + "|" + x.idx; // câu trùng ở bộ khác đã có giải thích -> mượn phần "vì sao đúng"
     if (!g) { const d = (q.dup || []).find((x) => G[kd(x)]); if (d) { g = G[kd(d)]; chiDung = true; } }
     if (!g) return "";
+    if (!chiDung && g.y) return `<div class="vi-sao"><p class="vs-tg">Vì sao?</p><ul>${g.y.map((lyDo, i) => `<li><b>Ý (${i + 1})</b> · ${esc(lyDo)}</li>`).join("")}</ul>${g.nghi ? `<p class="vs-nghi">${esc(g.nghi)}</p>` : ""}</div>`;
     const chon = new Set(v ? v.split(",") : []);
     const sai = chiDung ? [] : Object.keys(g.s || {}).filter((k) => q.opts.some((o) => o[0] === k) && !q.ans.includes(k))
       .map((k) => [chuHien(q, b, qi, k), k]).sort((x, y) => x[0].localeCompare(y[0]));
