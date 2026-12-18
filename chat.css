@@ -8,8 +8,16 @@
 .chat-khung{position:fixed;right:20px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:58;width:370px;height:min(540px,calc(100dvh - 120px));padding:0;display:flex;flex-direction:column;overflow:hidden;background:var(--giay)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:var(--bong);animation:chat-len .22s ease-out}
 .chat-khung[hidden],.chat-cham[hidden]{display:none}
 @keyframes chat-len{from{opacity:0;transform:translateY(16px)}}
-.chat-khung>header{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:14px 14px 10px 18px;border-bottom:1px solid var(--ke)}
-.chat-khung h2{margin:0;font-size:1.15rem}
+.chat-khung>header{display:flex;gap:10px;justify-content:flex-end;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ke)}
+.chat-khung>header{position:relative}
+.chat-khung h2{position:absolute;left:50%;transform:translateX(-50%);margin:0;font-size:clamp(1rem,4vw,1.25rem);font-weight:750;letter-spacing:-.025em;line-height:1.2}
+.chat-khung .chat-gear{font:22px/1 system-ui}
+#chat-tuy-chinh{padding:12px 16px;border-bottom:1px solid var(--ke)}
+.chat-biet-danh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.chat-biet-danh span{overflow-wrap:anywhere}
+.chat-biet-danh[hidden],#chat-tuy-chinh[hidden]{display:none}
+#chat-tuy-chinh label{display:flex;align-items:center;gap:8px;cursor:pointer}
+@media(max-width:340px){.chat-khung h2{position:static;transform:none;margin-right:auto}}
 .chat-khung header p,.chat-khung footer p{margin:2px 0 0;font-size:.8rem;line-height:1.4;color:var(--phu)}
 .chat-khung header .nut{flex:none;width:40px;height:40px;min-height:0;padding:0}
 .chat-ds{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:12px 14px;display:flex;flex-direction:column;gap:2px}

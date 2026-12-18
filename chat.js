@@ -17,11 +17,29 @@
   const khung = document.createElement("section");
   khung.className = "chat-khung giay"; khung.hidden = true; khung.setAttribute("role", "dialog"); khung.setAttribute("aria-label", "Chat chung");
   khung.innerHTML = `<header><h2>Chat chung</h2>
+      <button type="button" class="nut vuong chat-gear" aria-label="Tùy chỉnh chat" title="Tùy chỉnh chat" aria-controls="chat-tuy-chinh" aria-expanded="false">⚙</button>
       <button type="button" class="nut vuong" data-chat="dong" aria-label="Đóng khung chat">${window.IC.sai}</button></header>
+    <div id="chat-tuy-chinh" hidden>
+      <div class="chat-biet-danh"><span>Biệt danh: <b></b></span><button class="nut" type="button" data-chat="ten">Đổi biệt danh</button></div>
+      <label><input type="checkbox"> Tắt thông báo chat</label>
+    </div>
     <ol class="chat-ds" aria-live="polite" tabindex="0" aria-label="Tin nhắn"></ol>
     <p class="chat-loi" role="status" hidden></p><footer></footer>`;
   document.body.append(khung, nut);
   const ds = khung.querySelector(".chat-ds"), chan = khung.querySelector("footer"), oLoi = khung.querySelector(".chat-loi");
+
+  const gear = khung.querySelector(".chat-gear"), menu = khung.querySelector("#chat-tuy-chinh");
+  const mute = menu.querySelector("input"), muteKey = "gon_chat_tat_thong_bao";
+  try { mute.checked = localStorage.getItem(muteKey) === "1"; } catch {}
+  mute.addEventListener("change", () => {
+    try { localStorage.setItem(muteKey, mute.checked ? "1" : "0"); } catch {}
+    nut.querySelector(".chat-cham").hidden = true;
+  });
+  function tuyChinh(open) {
+    menu.hidden = !open;
+    gear.setAttribute("aria-expanded", String(open));
+  }
+  gear.addEventListener("click", () => tuyChinh(menu.hidden));
 
   let tin = null, huy = null, mo = false, choDen = 0, hLoi = 0, lanTai = 0;
   const loi = (m) => { oLoi.textContent = m; oLoi.hidden = !m; clearTimeout(hLoi); if (m) hLoi = setTimeout(() => (oLoi.hidden = true), 5000); };
@@ -40,12 +58,12 @@
       const docs = s.docs;
       const a = docs.map((d) => { const x = d.data({ serverTimestamps: "estimate" }); return { id: d.id, uid: x.uid, ten: x.ten, nd: x.nd, t: x.t ? x.t.toMillis() : Date.now() }; }).reverse();
       const toi = TK.nguoi(), cuoi = a[a.length - 1];
-      if (!rong) { nut.querySelector(".chat-cham").hidden = !(cuoi && cuoi.t > daXem() && cuoi.uid !== (toi && toi.uid)); return; }
+      if (!rong) { nut.querySelector(".chat-cham").hidden = !(!mute.checked && cuoi && cuoi.t > daXem() && cuoi.uid !== (toi && toi.uid)); return; }
       const coMoi = !dau && s.docChanges().some((c) => c.type === "added" && !c.doc.metadata.hasPendingWrites && c.doc.data().uid !== (toi && toi.uid));
       tin = a; veDs();
       if (dau) ds.scrollTop = ds.scrollHeight;
       dau = false;
-      ghiXem(); if (coMoi) am("tich");
+      ghiXem(); if (coMoi && !mute.checked) am("tich");
 
     }, (e) => { console.warn("chat", e); if (rong) { if (!tin) ds.innerHTML = `<li class="chat-trong">Chưa tải được tin nhắn.</li>`; loi("Lỗi chat: " + (e.code || e.message)); } });
   }
@@ -64,9 +82,11 @@
   }
   function veChan() { // ô nhập (đã đăng nhập) hoặc lời mời đăng nhập; giữ nguyên chữ đang gõ
     const cu = chan.querySelector("textarea"), dang = cu ? cu.value : "", focus = cu && cu === document.activeElement;
+    const nhomTen = menu.querySelector(".chat-biet-danh");
+    nhomTen.hidden = !TK.nguoi();
+    nhomTen.querySelector("b").textContent = TK.nguoi() ? TK.ten() : "";
     chan.innerHTML = TK.nguoi()
-      ? `<form><textarea rows="1" maxlength="${DAI}" placeholder="Nhắn gì đó…" aria-label="Nội dung tin nhắn" enterkeyhint="send"></textarea><button class="nut dam" type="submit">Gửi</button></form>
-        <p>Tên hiện: <b>${esc(TK.ten())}</b> <button type="button" data-chat="ten">Đổi tên</button></p>`
+      ? `<form><textarea rows="1" maxlength="${DAI}" placeholder="Nhắn gì đó…" aria-label="Nội dung tin nhắn" enterkeyhint="send"></textarea><button class="nut dam" type="submit">Gửi</button></form>`
       : `<button type="button" class="nut dam" data-chat="vao">Đăng nhập Google để nhắn</button><p>Người khác chỉ thấy biệt danh, không thấy tên thật hay email.</p>`;
     const o = chan.querySelector("textarea"); if (o) { o.value = dang; caoO(o); if (focus) o.focus(); }
   }
@@ -97,7 +117,7 @@
     if (mo === v) return; mo = v; khung.hidden = !v; nut.setAttribute("aria-expanded", String(v)); nut.setAttribute("aria-label", v ? "Đóng khung chat" : "Mở khung chat chung");
     document.body.classList.toggle("chat-mo", v); am(v ? "mo" : "dong");
     if (v) { nut.querySelector(".chat-cham").hidden = true; veDs(); veChan(); ds.scrollTop = ds.scrollHeight; const o = chan.querySelector("textarea"); if (o && matchMedia("(pointer:fine)").matches) o.focus(); }
-    else { ghiXem(); tin = null; nut.focus(); }
+    else { tuyChinh(false); ghiXem(); tin = null; nut.focus(); }
     nghe().catch(() => v && loi("Không tải được chat (kiểm tra mạng)."));
   }
   nut.addEventListener("click", () => bat(!mo));
@@ -109,7 +129,8 @@
   khung.addEventListener("input", (e) => { if (e.target.tagName === "TEXTAREA") caoO(e.target); });
   khung.addEventListener("keydown", (e) => {
     e.stopPropagation(); // phím tắt làm bài (A–D, mũi tên, F…) không chạy khi đang ở trong khung chat
-    if (e.key === "Escape") bat(false);
+    if (e.key === "Escape" && !menu.hidden) { tuyChinh(false); gear.focus(); }
+    else if (e.key === "Escape") bat(false);
     else if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.target.tagName === "TEXTAREA") { e.preventDefault(); gui(); }
   });
   TK.khiDoi(() => { if (mo) { veDs(); veChan(); } });
