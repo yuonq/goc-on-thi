@@ -1026,7 +1026,7 @@
     const i = b.i;
     setTimeout(() => {
       if (nut.isConnected && nut.checked && !b.xong && b.i === i) toiCau(i + 1);
-    }, 900);
+    }, 350);
   }
   function veLai() { const y = scrollY; ve(); scrollTo(0, y); }
   // giaithich.js tải async (không chặn lần vẽ đầu): tải xong mà đang ở màn làm bài/kết quả thì vẽ lại để hiện giải thích
