@@ -16,10 +16,8 @@
   nut.innerHTML = `${window.IC.chat}<i class="chat-cham" hidden></i>`;
   const khung = document.createElement("section");
   khung.className = "chat-khung giay"; khung.hidden = true; khung.setAttribute("role", "dialog"); khung.setAttribute("aria-label", "Chat chung");
-  khung.innerHTML = `<header><div><h2>Chat chung</h2><p>Ai đang vào web cũng đọc được, đừng gửi thông tin cá nhân. Tin nhắn được lưu để mọi người xem lại.</p></div>
+  khung.innerHTML = `<header><h2>Chat chung</h2>
       <button type="button" class="nut vuong" data-chat="dong" aria-label="Đóng khung chat">${window.IC.sai}</button></header>
-    <button type="button" class="nut" data-chat="moi" hidden>Về tin mới nhất</button>
-    <button type="button" class="nut" data-chat="cu" hidden>Xem tin cũ hơn</button>
     <ol class="chat-ds" aria-live="polite" tabindex="0" aria-label="Tin nhắn"></ol>
     <p class="chat-loi" role="status" hidden></p><footer></footer>`;
   document.body.append(khung, nut);
@@ -33,38 +31,30 @@
     return d.toLocaleString("vi-VN", hn ? { hour: "2-digit", minute: "2-digit" } : { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }); };
 
   /* ---- theo dõi tin ---- */
-  let sauTin = null, cuoiTrang = null;
-  const xemMoi = khung.querySelector('[data-chat="moi"]');
-  const xemCu = khung.querySelector('[data-chat="cu"]');
   async function nghe() {
     const lan = ++lanTai; if (huy) { huy(); huy = null; }
     const rong = mo; let dau = true;
     const { F, db } = await TK.nap(); if (lan !== lanTai) return;
-    const trang = rong && sauTin ? [F.startAfter(sauTin)] : [];
-    huy = F.onSnapshot(F.query(F.collection(db, "chat"), F.orderBy("t", "desc"), ...trang, F.limit(rong ? SO_TIN : 1)), (s) => {
+    huy = F.onSnapshot(F.query(F.collection(db, "chat"), F.orderBy("t", "desc"), F.limit(rong ? SO_TIN : 1)), (s) => {
       if (lan !== lanTai) return;
       const docs = s.docs;
       const a = docs.map((d) => { const x = d.data({ serverTimestamps: "estimate" }); return { id: d.id, uid: x.uid, ten: x.ten, nd: x.nd, t: x.t ? x.t.toMillis() : Date.now() }; }).reverse();
       const toi = TK.nguoi(), cuoi = a[a.length - 1];
       if (!rong) { nut.querySelector(".chat-cham").hidden = !(cuoi && cuoi.t > daXem() && cuoi.uid !== (toi && toi.uid)); return; }
       const coMoi = !dau && s.docChanges().some((c) => c.type === "added" && !c.doc.metadata.hasPendingWrites && c.doc.data().uid !== (toi && toi.uid));
-      cuoiTrang = docs[docs.length - 1];
-      xemCu.hidden = docs.length < SO_TIN;
-      xemCu.disabled = false;
-      xemMoi.hidden = !sauTin;
       tin = a; veDs();
       if (dau) ds.scrollTop = ds.scrollHeight;
       dau = false;
-      if (!sauTin) { ghiXem(); if (coMoi) am("tich"); }
+      ghiXem(); if (coMoi) am("tich");
 
-    }, (e) => { console.warn("chat", e); if (rong) { xemCu.disabled = false; if (!tin) ds.innerHTML = `<li class="chat-trong">Chưa tải được tin nhắn.</li>`; loi("Lỗi chat: " + (e.code || e.message)); } });
+    }, (e) => { console.warn("chat", e); if (rong) { if (!tin) ds.innerHTML = `<li class="chat-trong">Chưa tải được tin nhắn.</li>`; loi("Lỗi chat: " + (e.code || e.message)); } });
   }
 
   /* ---- vẽ ---- */
   function veDs() {
     const oDay = ds.scrollHeight - ds.scrollTop - ds.clientHeight < 60, toi = TK.nguoi(), uid = toi && toi.uid;
     if (!tin) { ds.innerHTML = `<li class="chat-trong">Đang tải tin nhắn…</li>`; return; }
-    if (!tin.length) { ds.innerHTML = `<li class="chat-trong">${sauTin ? "Đã đến đầu lịch sử chat." : "Phòng chat chưa có tin nhắn. Mở lời trước đi!"}</li>`; return; }
+    if (!tin.length) { ds.innerHTML = `<li class="chat-trong">Phòng chat chưa có tin nhắn. Mở lời trước đi!</li>`; return; }
     ds.innerHTML = tin.map((x, i) => {
       const tr = tin[i - 1], noi = tr && tr.uid === x.uid && tr.ten === x.ten && x.t - tr.t < 3e5, cua = x.uid === uid;
       return `<li class="${cua ? "toi" : ""}${noi ? " noi" : ""}">${noi ? "" : `<img class="bxh-av" src="${esc(TK.avatar(String(x.uid)))}" alt=""><p class="chat-ten"><b>${esc(x.ten)}</b>${x.uid === CHU_WEB ? ` <span class="chat-chu">Chủ web</span>` : ""}<time>${gio(x.t)}</time></p>`}
@@ -107,13 +97,13 @@
     if (mo === v) return; mo = v; khung.hidden = !v; nut.setAttribute("aria-expanded", String(v)); nut.setAttribute("aria-label", v ? "Đóng khung chat" : "Mở khung chat chung");
     document.body.classList.toggle("chat-mo", v); am(v ? "mo" : "dong");
     if (v) { nut.querySelector(".chat-cham").hidden = true; veDs(); veChan(); ds.scrollTop = ds.scrollHeight; const o = chan.querySelector("textarea"); if (o && matchMedia("(pointer:fine)").matches) o.focus(); }
-    else { ghiXem(); tin = null; sauTin = cuoiTrang = null; xemCu.hidden = xemMoi.hidden = true; nut.focus(); }
+    else { ghiXem(); tin = null; nut.focus(); }
     nghe().catch(() => v && loi("Không tải được chat (kiểm tra mạng)."));
   }
   nut.addEventListener("click", () => bat(!mo));
   khung.addEventListener("click", (e) => {
     const b = e.target.closest("[data-chat]"); if (!b) return;
-    ({ moi: () => { sauTin = null; xemCu.disabled = true; nghe().catch(() => loi("Chưa tải được tin mới.")); }, cu: () => { if (!cuoiTrang) return; xemCu.disabled = true; sauTin = cuoiTrang; nghe().catch(() => { xemCu.disabled = false; loi("Chưa tải được tin cũ."); }); }, dong: () => bat(false), vao: TK.moDangNhap, ten: TK.doiTen, xoa: () => xoa(b) })[b.dataset.chat]();
+    ({ dong: () => bat(false), vao: TK.moDangNhap, ten: TK.doiTen, xoa: () => xoa(b) })[b.dataset.chat]();
   });
   khung.addEventListener("submit", (e) => { e.preventDefault(); gui(); });
   khung.addEventListener("input", (e) => { if (e.target.tagName === "TEXTAREA") caoO(e.target); });
