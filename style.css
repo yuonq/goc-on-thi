@@ -397,3 +397,5 @@ dialog[open]{animation:mo .2s ease-out}
 .gat-cau input:checked+span::after{transform:translateX(12px)}
 .gat-cau input:focus-visible+span{outline:2px solid currentColor;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.gat-cau span::after{transition:transform .15s}}
+
+.tq-thieu{padding:0 10px 8px;font-size:.9rem}.tq-thieu summary{cursor:pointer}.tq-thieu div{margin-top:.6rem}.tq-thieu ul{margin:.3rem 0;padding-left:1.4rem}.tq-thieu li{margin:.25rem 0}

@@ -419,13 +419,16 @@
   }
   function thongKeChuong(c) { // mỗi câu tính theo lần làm gần nhất: kết quả đã lưu (S.kq) + lượt đang làm, nên làm lại không bị về 0
     let lam = 0, dung = 0, tong = 0;
+    const chua = [];
     for (const st of SETS) {
       const k = c.id + "|" + st.id, qs = quizOf(c, st.id); tong += qs.filter(chamDuoc).length;
       const m = Object.assign({}, (S.kq || {})[k]), b = S.bai[k];
       if (b) for (const [qi, v] of Object.entries(b.tl)) { const q = qs[qi]; if (q && chamDuoc(q) && v && v !== "R") m[qi] = dungKhong(q, v) ? 1 : 0; }
+      const thieu = qs.filter((q, qi) => chamDuoc(q) && !Object.hasOwn(m, qi));
+      if (thieu.length) chua.push({ ten: st.name, cau: thieu });
       for (const [qi, v] of Object.entries(m)) { if (!qs[qi] || !chamDuoc(qs[qi])) continue; lam++; if (v === 1) dung++; }
     }
-    return { lam, dung, tong, pt: lam ? Math.round((dung / lam) * 100) : null };
+    return { lam, dung, tong, chua, pt: lam ? Math.round((dung / lam) * 100) : null };
   }
   function veTq() {
     const tk = D.chapters.map((c, i) => ({ c, i, ...thongKeChuong(c) }));
@@ -438,8 +441,10 @@
     const o = (so, nhan, phu) => `<div class="tq-o"><b>${so}</b><span>${nhan}</span>${phu ? `<small>${phu}</small>` : ""}</div>`;
     const cot = tk.map((x) => `<button class="tq-cot" data-on-chuong="${x.i}" style="--m:var(--m${x.i % 8})">
         <span class="tq-ten">Chương ${esc(x.c.id)}<small>${esc(tenC(x.c))}</small></span>
-        <span class="tq-thanh"><i style="--p:${x.pt === null ? 0 : x.pt / 100}"></i><i class="lam" style="--p:${x.tong ? x.lam / x.tong : 0}"></i></span>
-        <span class="tq-so">${x.pt === null ? "–" : x.pt + "%"}<small>${x.lam}/${x.tong} câu</small>${(() => { const k = kyLucChuong(x.c); return k ? `<small class="ky-luc-n">Kỷ lục ${soVN(k.d)}</small>` : ""; })()}</span></button>`).join("");
+        <span class="tq-thanh"><i style="--p:${x.tong ? x.lam / x.tong : 0}"></i></span>
+        <span class="tq-so">${x.tong ? Math.floor(100 * x.lam / x.tong) : 0}%<small>${x.lam}/${x.tong} đã làm</small>${x.pt === null ? "" : `<small>Đúng ${x.pt}%</small>`}${(() => { const k = kyLucChuong(x.c); return k ? `<small class="ky-luc-n">Kỷ lục ${soVN(k.d)}</small>` : ""; })()}</span></button>
+        ${x.chua.length ? `<details class="tq-thieu"><summary>Còn ${x.tong - x.lam} câu chưa làm</summary>
+          ${x.chua.map((bo) => `<div><strong>${esc(bo.ten)}</strong><ul>${bo.cau.map((q) => `<li>Câu ${esc(q.n)} · ${esc(q.q)}</li>`).join("")}</ul></div>`).join("")}</details>` : ""}`).join("");
     return `<div class="tq">
       <section class="bia tq-bia"><div><span class="ten-bo">Góc Ôn Thi · Môn đang học</span><div class="mon-dau"><h1>${esc(MON.ten)}</h1><a class="doi-mon" href="./"><span aria-hidden="true">←</span>Đổi <b>môn học</b></a></div>
         <p>${chuoi ? `${IC.lua} Bạn đã học <b>${chuoi} ngày liên tục</b>. Giữ chuỗi nhé!` : "Hôm nay chưa học. Làm vài câu để bắt đầu chuỗi ngày học."}</p>${veDemNguoc()}</div>
@@ -453,7 +458,7 @@
         ${o(chuoi, "ngày liên tục", `${(S.ngay || []).length} ngày đã học`)}${D.cards.length ? o(`${S.the.thuoc.length}/${D.cards.length}`, "thẻ đã thuộc", "tab Ôn thi") : ""}
         ${meoTong ? o(`${namTong}/${meoTong}`, "ý trọng tâm đã nắm", "Lý thuyết › Trọng tâm") : ""}</div>
       ${veBxh()}${veGanCo()}${veHaySai()}${veNhiet()}<div class="tq-hai">${veDiem()}${veHuy()}</div>
-      <section class="giay tq-khoi"><h2>Kết quả theo chương</h2><p class="nho">Thanh đậm: tỉ lệ đúng. Thanh nhạt: phần đã làm. ${MON.id === "tctt" ? "Tính cả các bộ đề. " : ""}Bấm một chương để luyện.</p>
+      <section class="giay tq-khoi"><h2>Kết quả theo chương</h2><p class="nho">Thanh tiến độ cho biết phần câu đã làm. Tỉ lệ đúng tính trên các câu đã trả lời. ${MON.id === "tctt" ? "Tính cả các bộ đề. " : ""}Bấm một chương để luyện.</p>
         <div class="tq-ds">${cot}</div></section>
       <section class="giay tq-khoi"><h2>Các môn</h2><div class="tq-mon">
         ${DS_MON.map((x) => x.id === MON.id
