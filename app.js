@@ -899,7 +899,7 @@
     const b = bai(), n = b.ds.length;
     if (!n) return `<p class="giay trong">Không có câu nào. <button class="nut" data-viec="chon-lai">Quay lại</button></p>`;
     b.i = Math.min(b.i, n - 1);
-    return `${hangChuong()}<div class="lam"><div><label class="nut"><input type="checkbox" id="tu-chuyen-cau" ${S.chon.tuChuyen ? "checked" : ""}> Tự chuyển câu</label>${theCau(b, b.ds[b.i], "lam")}
+    return `${hangChuong()}<div class="lam"><div>${theCau(b, b.ds[b.i], "lam")}
       <div class="dieu"><button class="nut" data-viec="truoc" ${b.i ? "" : "disabled"}>Câu trước</button>
       <button class="nut mo-bang" data-viec="mo-bang">${IC.luoi}${b.i + 1}/${n}</button>
       <button class="nut dam tiep" data-viec="tiep" ${b.i < n - 1 ? "" : "disabled"}>Câu tiếp</button></div>
@@ -933,7 +933,7 @@
     if (fx && cls) cls += cls === " c-dung" ? " vui" : " buon";
     let h = `<article class="giay cau${cls}${ngucanh === "lam" && huong ? (huong > 0 ? " vao-phai" : " vao-trai") : ""}" id="cau-${qi}" tabindex="-1">
       <div class="cau-dau"><span class="tc">Câu ${esc(q.n)}</span><span class="nguon">${esc(nguon)}</span>${loai ? `<span class="loai">${loai}</span>` : ""}
-        ${ngucanh === "lam" ? `<button class="nut dau-nut" data-co="${qi}" aria-pressed="${coCo(q)}" aria-label="Xem lại sau">${IC.co}Xem lại sau</button>` : ""}
+        ${ngucanh === "lam" ? `<span class="cau-cong-cu"><label class="gat-cau"><input type="checkbox" role="switch" id="tu-chuyen-cau" ${S.chon.tuChuyen ? "checked" : ""}><span aria-hidden="true"></span>Tự chuyển câu</label><button class="nut" data-co="${qi}" aria-pressed="${coCo(q)}" aria-label="Xem lại sau">${IC.co}Xem lại sau</button></span>` : ""}
         ${q.img ? `<button class="nut${ngucanh === "lam" ? "" : " dau-nut"}" data-anh="${qi}" aria-pressed="${anhMo === qi}" aria-label="Ảnh gốc">${IC.anh}Ảnh gốc</button>` : ""}</div>
       ${q.dup ? `<p class="trung-voi">${IC.trung}Trùng với: ${q.dup.map((d) => esc(tenDup(d)) + (hien && d.lech ? ' <b class="lech">(đáp án khác)</b>' : "")).join("; ")}</p>` : ""}
       <div class="de"><p class="hoi">${esc(q.q)}</p>`;

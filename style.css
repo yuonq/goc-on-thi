@@ -387,3 +387,13 @@ dialog[open]{animation:mo .2s ease-out}
   .chuong{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}
   .chuong.het{-webkit-mask-image:none;mask-image:none}
 }
+
+.cau-cong-cu{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.gat-cau{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:40px;cursor:pointer;font-size:.8rem;font-weight:600;white-space:nowrap}
+.gat-cau input{position:absolute;opacity:0;width:1px;height:1px}
+.gat-cau span{display:inline-block;width:30px;height:18px;border-radius:12px;background:#657384;position:relative}
+.gat-cau span::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;background:white;border-radius:50%}
+.gat-cau input:checked+span{background:#087653}
+.gat-cau input:checked+span::after{transform:translateX(12px)}
+.gat-cau input:focus-visible+span{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.gat-cau span::after{transition:transform .15s}}
