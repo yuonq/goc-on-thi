@@ -333,7 +333,7 @@ Object.assign(window.GIAI, {
     "s": {
       "A": "Bỏ (3). Giá thành riêng lẻ chưa đủ để xác định nghĩa vụ thuế.",
       "C": "Bỏ (2), (3), chọn (1), (4). Giá thành tự nó không xác định tiền trả nhà đầu tư hay số thuế phải nộp.",
-      "D": "Ảnh gốc mờ nên chưa thể chỉ ra chữ sai trong phương án này. Có thể đối chiếu với hai ý xác định được là (1) và (4)."
+      "D": "Ý (2) sai vì tiền trả cho nhà đầu tư phụ thuộc vào hợp đồng hoặc quyết định phân phối lợi nhuận."
     }
   },
   "leak|VII|21": {
