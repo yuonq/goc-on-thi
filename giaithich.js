@@ -214,3 +214,142 @@ Object.assign(window.GIAI, {
     }
   }
 });
+
+Object.assign(window.GIAI, {
+  "leak|VII|0": {
+    "d": "Giá trị doanh nghiệp phản ánh lợi ích mà nhà đầu tư kỳ vọng trong tương lai. Theo đề, mục tiêu này gắn với lợi ích nhà đầu tư, chiến lược dài hạn và bảo toàn vốn. Ý (4) là nhiệm vụ riêng, tùy loại doanh nghiệp.",
+    "s": {
+      "A": "Thay (4) bằng (1): còn thiếu lợi ích của nhà đầu tư.",
+      "C": "Thay (4) bằng (2): còn thiếu chiến lược dài hạn.",
+      "D": "Thay (4) bằng (3): còn thiếu bảo toàn vốn."
+    }
+  },
+  "leak|VII|1": {
+    "d": "Theo cách phân loại của đề, thương hiệu và lợi thế kinh doanh có giá trị dù không có hình thái vật chất. Việc ghi nhận chúng là tài sản cố định trên sổ kế toán còn phụ thuộc điều kiện ghi nhận.",
+    "s": {
+      "A": "Thay (1) bằng (3). Hàng tồn kho là tài sản lưu động.",
+      "B": "Thay (4) bằng (3). Máy móc là tài sản hữu hình.",
+      "D": "Bỏ (1). Hàng tồn kho có hình thái vật chất."
+    }
+  },
+  "leak|VII|2": {
+    "d": "Khi phát hành thêm cổ phiếu để huy động tiền, doanh nghiệp tăng vốn chủ sở hữu. Nếu nợ giữ nguyên, tỷ lệ nợ trên tổng nguồn vốn giảm.",
+    "s": {
+      "A": "Bỏ (1), (2) và thêm (4). Cổ tức không tạo lá chắn thuế như lãi vay, còn phát hành cổ phiếu có thể mất thời gian.",
+      "C": "Giữ (4), thay (1) bằng (3). Lợi thế ở đây là cải thiện hệ số nợ.",
+      "D": "Bỏ (2). Tốc độ huy động phụ thuộc thủ tục và khả năng tìm người mua."
+    }
+  },
+  "leak|VII|6": {
+    "d": "Huy động vốn, phân bổ vốn cho dự án và sử dụng tiền thu được đều là quyết định về nguồn lực tài chính.",
+    "s": {
+      "A": "Máy móc là tài sản được mua bằng vốn. Chỗ trống hỏi về nguồn lực dùng để tài trợ việc mua.",
+      "C": "Nhân công thuộc nguồn nhân lực. Tiền để trả lương mới thuộc nguồn lực tài chính.",
+      "D": "Nguyên vật liệu là đầu vào sản xuất. Khoản vốn dành để mua vật liệu mới thuộc phạm vi câu hỏi."
+    }
+  },
+  "leak|VII|7": {
+    "d": "Số khấu hao phụ thuộc vào giá trị phải khấu hao và thời gian sử dụng hữu ích. Rà soát các căn cứ này giúp phân bổ chi phí phù hợp qua các kỳ.",
+    "s": {
+      "A": "Đánh giá lại không đồng nghĩa với quyết định tăng đầu tư vào tài sản cố định.",
+      "B": "Đổi «thu hồi vốn nhanh» thành «tính khấu hao chính xác». Ghi nhận khấu hao tự nó không làm tiền về nhanh hơn.",
+      "C": "Sai loại tài sản: đề hỏi tài sản cố định, còn phương án nói tài sản lưu động."
+    }
+  },
+  "leak|VII|8": {
+    "d": "Máy cũ vẫn chạy như trước nhưng có thể mất giá khi xuất hiện máy mới rẻ hơn. Phần giảm do yếu tố kinh tế, công nghệ là hao mòn vô hình.",
+    "s": {
+      "A": "Bỏ chữ «sử dụng». Máy vẫn dùng được dù giá trị giảm.",
+      "C": "Hình thức bên ngoài có thể nguyên vẹn dù máy mất giá.",
+      "D": "Năng lực sản xuất có thể giữ nguyên. Đại lượng giảm theo định nghĩa là giá trị."
+    }
+  },
+  "leak|VII|9": {
+    "d": "Tài sản cố định phục vụ nhiều chu kỳ. Mỗi kỳ, một phần giá trị được phân bổ vào chi phí qua khấu hao và được thu hồi dần qua doanh thu khi sản phẩm bán được.",
+    "s": {
+      "A": "Đổi «một lần toàn bộ» thành «dần từng phần».",
+      "C": "«Tăng lên nhờ bảo dưỡng» mô tả sai cơ chế. Bảo dưỡng chủ yếu duy trì khả năng hoạt động.",
+      "D": "Đổi «không được thu hồi» thành «được thu hồi dần» qua nhiều chu kỳ."
+    }
+  },
+  "leak|VII|10": {
+    "d": "Sử dụng làm các bộ phận bị mài mòn, còn môi trường có thể gây gỉ hoặc xuống cấp. Chất lượng ban đầu ảnh hưởng tốc độ hao mòn vật chất.",
+    "s": {
+      "A": "Thiếu (3). Cùng điều kiện sử dụng, vật liệu kém bền có thể xuống cấp nhanh hơn.",
+      "C": "Thiếu (1), tác động trực tiếp của quá trình sử dụng.",
+      "D": "Thay (4) bằng (1). Thị hiếu thay đổi có thể làm tài sản mất giá dù còn nguyên vẹn."
+    }
+  },
+  "leak|VII|11": {
+    "d": "Đề phân nhóm các yếu tố ảnh hưởng đến tài chính. Chính sách kinh tế và chu kỳ tăng trưởng là hai yếu tố môi trường vĩ mô. Đặc điểm ngành và hình thức pháp lý được xét ở nhóm riêng.",
+    "s": {
+      "A": "Thay (1) bằng (3). Đặc điểm kỹ thuật của ngành khác với chu kỳ của nền kinh tế.",
+      "C": "Bỏ (4). Hình thức pháp lý là đặc điểm tổ chức của doanh nghiệp.",
+      "D": "Giữ (3), bỏ (1), (4) và thêm (2), chính sách kinh tế của Nhà nước."
+    }
+  },
+  "leak|VII|12": {
+    "d": "Doanh nghiệp giữ tiền để thanh toán hằng ngày, dự phòng khi dòng tiền hụt và chớp cơ hội như được giảm giá nếu trả ngay.",
+    "s": {
+      "A": "Thiếu (1): vẫn cần tiền để trả lương hoặc thanh toán nhà cung cấp.",
+      "C": "Thiếu (3): tiền sẵn có giúp doanh nghiệp tận dụng cơ hội sinh lời.",
+      "D": "Thay (4) bằng (2). «Cất trữ» chỉ mô tả hành vi giữ tiền, còn dự phòng rủi ro giải thích mục đích."
+    }
+  },
+  "leak|VII|16": {
+    "d": "Lợi nhuận kế toán của một kỳ có thể tăng dù tiền bán hàng chưa thu được hoặc doanh nghiệp đã cắt chi phí cần cho tương lai. Vì vậy cần xét cả dòng tiền, chất lượng lợi nhuận và chiến lược dài hạn.",
+    "s": {
+      "B": "Thay (1) bằng (3). Lợi nhuận cao vẫn có thể đi cùng thiếu tiền mặt.",
+      "C": "Thay (1) bằng (2). Chạy theo lợi nhuận hiện tại có thể làm doanh nghiệp bỏ qua đầu tư dài hạn.",
+      "D": "Thay (1) bằng (4). Một con số lợi nhuận đẹp có thể che khuất tổn thất kinh tế thực."
+    }
+  },
+  "leak|VII|17": {
+    "d": "Tỷ lệ vay phù hợp phụ thuộc vào độ ổn định của dòng tiền, rủi ro kinh doanh và chi phí vốn. Doanh nghiệp có doanh thu bấp bênh khó gánh cùng mức nợ với doanh nghiệp có dòng tiền ổn định.",
+    "s": {
+      "A": "Sai ở «100%»: dùng toàn bộ vốn chủ không mặc nhiên tối ưu.",
+      "C": "Sai ở «50%»: không có tỷ lệ cố định cho mọi doanh nghiệp.",
+      "D": "Sai ở «100% nợ»: nghĩa vụ trả nợ làm tăng rủi ro khi doanh thu giảm."
+    }
+  },
+  "leak|VII|18": {
+    "d": "Theo cách so sánh của đề, số vốn chủ có thể huy động phụ thuộc khả năng góp vốn và lợi nhuận giữ lại. Nhu cầu đầu tư có thể vượt quá số vốn này.",
+    "s": {
+      "A": "«Chủ nợ» gắn với đi vay. Chủ sở hữu góp vốn với tư cách nhà đầu tư.",
+      "B": "Chi phí vốn chủ có thể cao, nhưng phụ thuộc mức sinh lời nhà đầu tư yêu cầu. Đề chọn hạn chế về quy mô.",
+      "C": "Mất thời gian có thể đúng khi phát hành cổ phiếu, nhưng không mô tả mọi nguồn vốn chủ, chẳng hạn lợi nhuận giữ lại."
+    }
+  },
+  "leak|VII|19": {
+    "d": "Theo ý của đề, vay nợ cho phép huy động thêm vốn khi vốn chủ chưa đủ. Từ «đầy đủ» cần hiểu có điều kiện vì bên cho vay vẫn xét hạn mức và khả năng trả nợ.",
+    "s": {
+      "A": "Đổi «không phải hoàn trả» thành «vẫn phải hoàn trả theo cam kết», kể cả khi kinh doanh kém hiệu quả.",
+      "B": "Nợ vay thường có chi phí lãi và nghĩa vụ thanh toán đúng hạn.",
+      "D": "Mục đích dùng vốn có thể bị ràng buộc trong hợp đồng vay, nên quyền chủ động sử dụng không phải ưu điểm chung."
+    }
+  },
+  "leak|VII|20": {
+    "d": "So sánh giá thành với giá bán giúp đánh giá hiệu quả. So sánh giá thành thực tế với kế hoạch giúp phát hiện chi phí vượt dự toán. Hai tác dụng này tương ứng với (1) và (4).",
+    "s": {
+      "A": "Bỏ (3). Giá thành riêng lẻ chưa đủ để xác định nghĩa vụ thuế.",
+      "C": "Bỏ (2), (3), chọn (1), (4). Giá thành tự nó không xác định tiền trả nhà đầu tư hay số thuế phải nộp.",
+      "D": "Ảnh gốc mờ nên chưa thể chỉ ra chữ sai trong phương án này. Có thể đối chiếu với hai ý xác định được là (1) và (4)."
+    }
+  },
+  "leak|VII|21": {
+    "d": "Đưa tài sản phù hợp vào hoạt động giúp giảm phần vốn nằm ở máy móc nhàn rỗi và tăng mức khai thác tài sản hiện có.",
+    "s": {
+      "B": "Đổi «giảm» thành «tăng» tỷ trọng tài sản đang dùng.",
+      "C": "Đổi «chưa dùng» thành «đang dùng».",
+      "D": "Đổi «không dùng» thành «đang dùng»."
+    }
+  },
+  "leak|VII|22": {
+    "d": "Từ cần chú ý là «trực tiếp». Theo cách phân loại của đề, hình thức pháp lý chủ yếu quy định trách nhiệm của chủ sở hữu và cách huy động vốn. Đặc điểm ngành, chu kỳ kinh tế và chính sách vĩ mô tác động trực tiếp đến tính khả thi của dự án.",
+    "s": {
+      "A": "Đặc điểm kỹ thuật quyết định loại thiết bị và quy mô vốn dự án cần. Đây là tác động trực tiếp.",
+      "B": "Tăng trưởng hay suy thoái làm thay đổi lượng hàng dự kiến bán được và dòng tiền dự án.",
+      "D": "Chính sách vĩ mô có thể thay đổi chi phí vốn hoặc dòng tiền sau thuế, tác động trực tiếp đến quyết định đầu tư."
+    }
+  }
+});
